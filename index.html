@@ -36,7 +36,7 @@
     .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:176px;display:flex;flex-direction:column;transition:.2s;position:relative}.tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--primary) 40%,var(--line))}.tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.tool-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface2);color:var(--primary)}.tool-icon svg{width:21px}.tag{font-size:10px;font-weight:800;letter-spacing:.4px;padding:5px 8px;border-radius:99px;background:var(--soft);color:var(--primary)}.tag.ai{background:#f4eaff;color:#a34acb}.tool-card h3{font-size:15px;margin:0 0 5px}.tool-card p{font-size:12px;color:var(--muted);margin:0 0 15px;line-height:1.5}.tool-open{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--primary);font-size:12px;font-weight:800}.tool-open span:last-child{font-size:18px}
     .promo{background:linear-gradient(120deg,#211c54,#4936a8 55%,#6c4ad5);border-radius:25px;padding:34px 38px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.promo:after{content:"";width:320px;height:320px;border-radius:50%;position:absolute;right:18%;top:-120px;background:radial-gradient(circle,#ffffff1c,transparent 68%);pointer-events:none}.promo h2{font:700 27px "Space Grotesk";margin:0 0 7px}.promo p{color:#d9d5ff;margin:0;font-size:14px;max-width:530px}.promo .btn{background:#fff;color:#4635ad;box-shadow:none;white-space:nowrap;z-index:1}
     .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px}.feature-icon{color:var(--primary);margin-bottom:14px}.feature-icon svg{width:24px}.feature h3{font-size:15px;margin:0 0 7px}.feature p{font-size:13px;color:var(--muted);margin:0}
-    .ad-slot{border:1px dashed var(--line);border-radius:13px;min-height:90px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;letter-spacing:.5px;margin:24px auto;max-width:970px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+    .ad-slot{border:1px dashed var(--line);border-radius:13px;min-height:76px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;letter-spacing:.5px;margin:18px auto;max-width:920px;background:color-mix(in srgb,var(--surface) 65%,transparent)}
     footer{border-top:1px solid var(--line);padding:36px 0 25px;margin-top:35px;background:var(--surface)}.footer-main{display:flex;justify-content:space-between;gap:30px;padding-bottom:27px}.footer-brand{max-width:320px}.footer-brand p{color:var(--muted);font-size:13px;margin:12px 0}.footer-links{display:flex;gap:55px}.footer-col strong{display:block;font-size:12px;margin-bottom:12px}.footer-col a{display:block;color:var(--muted);font-size:12px;margin:8px 0}.footer-bottom{border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
     .modal-backdrop{position:fixed;inset:0;background:#08101fcc;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}.modal-backdrop.show{display:flex}.modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 100px #0005}.modal-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:2}.modal-head h2{font:700 21px "Space Grotesk";margin:0}.modal-body{padding:23px}.field{margin-bottom:16px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);outline:0}.field textarea{min-height:115px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6658e81c}.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{background:var(--surface2);border:1px solid var(--line);padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:15px;min-height:44px}.hint{font-size:11px;color:var(--muted);margin-top:6px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap}.upload{display:block;padding:23px;border:1px dashed var(--primary);border-radius:14px;text-align:center;background:var(--soft);color:var(--primary);font-size:13px;font-weight:700;cursor:pointer}.upload input{display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172033;color:#fff;padding:11px 17px;border-radius:12px;font-size:12px;z-index:100;transition:.25s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:17px}
     .mobile-nav{display:none}
@@ -363,6 +363,120 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
 @media(max-width:1040px){.nav{gap:13px;font-size:13px}}
 @media(max-width:650px){.lang-trigger{height:36px;padding:0 8px}.lang-menu{right:-42px;width:205px}}
 </style>
+
+<style id="ma22-tool-stage-and-guide">
+/* Spacious, authentic tool view inside modal without breaking existing design */
+.modal-backdrop.show .modal.tool-stage-modal {
+  width: min(920px, 96vw);
+  max-height: 92vh;
+  border-radius: 22px;
+}
+.tool-guide-bar {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface2);
+  overflow: hidden;
+}
+.tool-guide-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  transition: background .18s ease, color .18s ease;
+}
+.tool-guide-trigger:hover {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface2));
+  color: var(--primary);
+}
+.tool-guide-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tool-guide-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--primary);
+  display: inline-grid;
+  place-items:center;
+  flex-shrink: 0;
+}
+.tool-guide-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.tool-guide-chev {
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform .2s ease;
+}
+.tool-guide-trigger[aria-expanded="true"] .tool-guide-chev {
+  transform: rotate(180deg);
+}
+.tool-guide-panel {
+  display: none;
+  padding: 12px 15px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.tool-guide-panel.open {
+  display: block;
+  animation: rise .18s ease-out;
+}
+.tool-guide-panel ol {
+  margin: 6px 0 10px;
+  padding-left: 18px;
+}
+.tool-guide-panel li {
+  margin: 4px 0;
+}
+.tool-guide-faq-title {
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.tool-guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+}
+.tool-guide-link {
+  color: var(--primary);
+  font-weight: 700;
+  word-break: break-all;
+}
+@media (max-width: 650px) {
+  .modal-backdrop.show .modal.tool-stage-modal {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -487,6 +601,18 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
       <div class="feature-grid"><article class="feature"><div class="feature-icon" data-ic="user"></div><h3>Accounts & saved history <span class="tag">SOON</span></h3><p>Sign in to keep your recent tools and settings across devices.</p></article><article class="feature"><div class="feature-icon" data-ic="heart"></div><h3>Cloud sync <span class="tag">SOON</span></h3><p>Sync favourites and history across all your devices.</p></article><article class="feature"><div class="feature-icon" data-ic="star"></div><h3>Ratings & reviews <span class="tag">SOON</span></h3><p>Community ratings on every tool, backed by a shared database.</p></article><article class="feature"><div class="feature-icon" data-ic="chart"></div><h3>Smart analytics <span class="tag">SOON</span></h3><p>Privacy-friendly usage insights to improve the most-used tools.</p></article><article class="feature"><div class="feature-icon" data-ic="ai"></div><h3>More AI tools <span class="tag">SOON</span></h3><p>Grammar fixer, email replies, caption writer and more, fully automated.</p></article><article class="feature"><div class="feature-icon" data-ic="globe"></div><h3>Full tool translations <span class="tag">SOON</span></h3><p>Every tool name and label in Urdu, Hindi and Arabic.</p></article></div>
     </section>
 
+    <section class="section" id="faq">
+      <div class="section-head"><div><h2>Frequently Asked Questions (FAQs)</h2><p>Clear answers about using ma22 tools, privacy, sign-up, and ads.</p></div><span class="textlink">Help & Info</span></div>
+      <div class="feature-grid">
+        <article class="feature"><h3>Are ma22 tools free to use?</h3><p>Yes. All core tools on ma22 are free to use directly in your browser without paying or signing up.</p></article>
+        <article class="feature"><h3>Do I need an account or sign-up?</h3><p>No sign-up is required to use any tool, copy text, or download results. Sign-up is optional for saving local profile preferences.</p></article>
+        <article class="feature"><h3>Are my files and inputs safe?</h3><p>Browser-based image, text, and calculation tools process data locally on your device whenever supported, helping protect your privacy.</p></article>
+        <article class="feature"><h3>Can I share a direct link to a single tool?</h3><p>Yes. Every tool has its own direct link so you or others can open that exact tool immediately and still browse all other tools.</p></article>
+        <article class="feature"><h3>How do ads work on ma22?</h3><p>When Google AdSense is enabled after approval, clean and limited ad placements help support free tools without cluttering the workspace.</p></article>
+        <article class="feature"><h3>How can I request a tool or contact support?</h3><p>Use the Community forms on this page or reach out via the official contact email listed in the Contact page (hello.ma22team@gmail.com).</p></article>
+      </div>
+    </section>
+
     <section class="section" id="about">
       <div class="section-head"><div><h2>Tools made for real work</h2><p>A clean experience focused on usefulness, speed and clarity.</p></div></div>
       <div class="feature-grid">
@@ -504,7 +630,7 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
     <div class="footer-main">
       <div class="footer-brand"><a class="brand" href="#"><span class="brandmark" data-ic="logo"></span>ma22<span style="color:var(--primary)">.</span></a><p>A practical collection of online utilities to make everyday digital work easier.</p></div>
       <div class="footer-links">
-        <div class="footer-col"><strong>Explore</strong><a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#ai-tools">AI Tools</a></div>
+        <div class="footer-col"><strong>Explore</strong><a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#ai-tools">AI Tools</a><a href="#faq">FAQs</a></div>
         <div class="footer-col"><strong>Information</strong><a href="#" data-page="about">About Us</a><a href="#" data-page="privacy">Privacy Policy</a><a href="#" data-page="terms">Terms of Use</a><a href="#" data-page="contact">Contact</a></div>
       </div>
     </div>
@@ -721,17 +847,68 @@ document.getElementById("year").textContent=new Date().getFullYear();
 const backdrop=document.getElementById("modalBackdrop"),body=document.getElementById("modalBody"),title=document.getElementById("modalTitle"),modalShare=document.getElementById("modalShare");
 let currentToolId = null;
 
-function showModal(t,html,shareToolId=null){
+const modalEl = document.querySelector("#modalBackdrop .modal");
+let _historyPushedForModal = false;
+let _suppressPopstate = false;
+
+function buildToolUrl(toolId){
+  const base = (location.origin && location.origin !== "null")
+    ? (location.origin + location.pathname)
+    : location.pathname;
+  return base + "#tool=" + encodeURIComponent(toolId);
+}
+
+function renderToolEnglishGuide(t){
+  const toolLabel = escapeHtml(t.name);
+  const catLabel = escapeHtml(CN[t.cat] || "Utility");
+  const shareUrl = escapeHtml(buildToolUrl(t.id));
+  return `
+    <div class="tool-guide-bar">
+      <button type="button" class="tool-guide-trigger" id="toolGuideBtn" aria-expanded="false" aria-controls="toolGuidePanel">
+        <span class="tool-guide-left">
+          <span class="tool-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <span>How to use</span>
+        </span>
+        <span class="tool-guide-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="tool-guide-panel" id="toolGuidePanel" lang="en">
+        <div><strong>How to use ${toolLabel} (${catLabel}):</strong></div>
+        <ol>
+          <li>Enter your text, numbers, topic, or upload your file in the input field above.</li>
+          <li>Adjust any available options or settings to match what you need.</li>
+          <li>Click the action button to generate or process your result, then copy or download it.</li>
+        </ol>
+        <div class="tool-guide-faq-title">Quick FAQ</div>
+        <div><strong>Is ${toolLabel} free?</strong> Yes, you can use it directly in your browser with no setup required for standard tools.</div>
+        <div><strong>Are my files safe?</strong> Browser-based file and text actions run locally on your device whenever supported.</div>
+        <div class="tool-guide-meta">
+          <span>Direct link: <span class="tool-guide-link">${shareUrl}</span></span>
+        </div>
+      </div>
+    </div>`;
+}
+
+function showModal(t,html,shareToolId=null,pushStep=true){
   title.textContent=t;
   body.innerHTML=html;
+  if(modalEl) modalEl.classList.toggle("tool-stage-modal", Boolean(shareToolId));
   backdrop.classList.add("show");
   document.body.style.overflow="hidden";
+  if(pushStep && window.history && history.pushState){
+    try{
+      const nextHash = shareToolId ? ("#tool=" + encodeURIComponent(shareToolId)) : (location.hash || "#modal");
+      history.pushState({ ma22Modal: true, toolId: shareToolId || null }, "", nextHash);
+      _historyPushedForModal = true;
+    }catch(e){}
+  }
   if(modalShare){
     if(shareToolId){
       modalShare.hidden = false;
       modalShare.innerHTML = ic("share");
       modalShare.onclick = ()=>{
-        const url = location.origin + location.pathname + "#tool=" + encodeURIComponent(shareToolId);
+        const url = buildToolUrl(shareToolId);
         if(navigator.share){
           navigator.share({title: t + " — ma22", url}).catch(()=>{});
         }else if(navigator.clipboard){
@@ -746,11 +923,21 @@ function showModal(t,html,shareToolId=null){
   }
 }
 
-function closeModal(){
+function closeModal(fromPopstate=false){
+  const wasOpen = backdrop.classList.contains("show");
   backdrop.classList.remove("show");
+  if(modalEl) modalEl.classList.remove("tool-stage-modal");
   body.innerHTML="";
   document.body.style.overflow="";
   if(modalShare) modalShare.hidden = true;
+  if(wasOpen && !fromPopstate && _historyPushedForModal && window.history && history.back){
+    _historyPushedForModal = false;
+    _suppressPopstate = true;
+    try{ history.back(); }catch(e){}
+    setTimeout(()=>{ _suppressPopstate = false; }, 120);
+  }else if(fromPopstate){
+    _historyPushedForModal = false;
+  }
 }
 document.getElementById("modalClose").onclick=closeModal;
 backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
@@ -1105,8 +1292,17 @@ function openTool(id){
       break;
   }
 
-  html += renderRatingBar(t.id) + renderRelated(t);
-  showModal(t.name, html, t.id);
+  html += renderToolEnglishGuide(t) + renderRatingBar(t.id) + renderRelated(t);
+  showModal(t.name, html, t.id, true);
+  const guideBtn = document.getElementById("toolGuideBtn");
+  const guidePanel = document.getElementById("toolGuidePanel");
+  if(guideBtn && guidePanel){
+    guideBtn.onclick = ()=>{
+      const expanded = guideBtn.getAttribute("aria-expanded") === "true";
+      guideBtn.setAttribute("aria-expanded", String(!expanded));
+      guidePanel.classList.toggle("open", !expanded);
+    };
+  }
   bindToolHandlers(t);
 }
 
@@ -1881,22 +2077,24 @@ if(feedbackForm){
 }
 
 /* Footer Legal & Information Pages */
+const CONTACT_EMAIL = "hello.ma22team@gmail.com";
+
 const INFO_PAGES = {
   about: {
     title: "About ma22",
-    html: `<p><strong>ma22</strong> is an all-in-one digital workspace offering fast, browser-based utilities for images, PDFs, text formatting, calculations, developers, and content creators.</p><p>Most tools run directly inside your browser so your files stay private and load quickly on both mobile and desktop devices.</p>`
+    html: `<p><strong>ma22</strong> is an online workspace offering practical, fast, and easy-to-use tools for images, PDFs, text, calculations, developers, and content creators.</p><p>Our goal is to give everyone—with or without an account—instant access to helpful daily utilities on mobile and desktop without unnecessary steps.</p>`
   },
   privacy: {
     title: "Privacy Policy",
-    html: `<p><strong>Your privacy comes first.</strong> Files you select in browser-based tools (such as Image Compressor, Resizer, Converters, and Thumbnail Maker) are processed locally on your device and are not uploaded to external servers.</p><p>Preferences like theme mode, saved favourites, and local tool ratings are stored only in your browser's local storage.</p>`
+    html: `<p><strong>Your privacy matters.</strong> Most browser-based tools on ma22 (including image editing, text formatting, and calculators) run locally in your browser rather than uploading files to external servers.</p><p>Settings such as dark/light theme, saved favourites, and local ratings are stored in your browser's local storage. When Google AdSense or analytics are enabled after approval, third-party services may use cookies in accordance with their own privacy policies.</p>`
   },
   terms: {
     title: "Terms of Use",
-    html: `<p>ma22 utilities are provided free of charge for personal, educational, and commercial productivity.</p><p>Calculation outputs (such as Loan EMI, BMI, and SEO suggestions) are provided for informational convenience. Always verify critical financial or medical decisions independently.</p>`
+    html: `<p>By accessing and using <strong>ma22</strong>, you agree to use the tools lawfully and responsibly.</p><p>All tools are provided "as is" for general productivity and convenience. While we strive for accuracy, results from calculators, converters, and text utilities should be double-checked before important financial, legal, or health decisions.</p>`
   },
   contact: {
     title: "Contact & Support",
-    html: `<p>Have a question, bug report, or business inquiry?</p><p>Use the <strong>Feedback & reviews</strong> form in the Community section on this page to send your message directly, or reach out once our community portal is live.</p>`
+    html: `<p>Have a question, tool suggestion, partnership idea, or issue to report?</p><p><strong>Email:</strong> ${CONTACT_EMAIL === "CONTACT_EMAIL_PENDING" ? "Will be updated here as soon as you share your email address." : `<a href="mailto:${escapeHtml(CONTACT_EMAIL)}" style="color:var(--primary);font-weight:700">${escapeHtml(CONTACT_EMAIL)}</a>`}</p><p>You can also submit feedback or tool ideas directly in the <strong>ma22 Community</strong> section on this page.</p>`
   }
 };
 document.querySelectorAll("[data-page]").forEach(a=>{
@@ -2102,7 +2300,25 @@ window.googleTranslateElementInit = function(){
   });
 })();
 
-/* Deep-link support (#tool=id) */
+/* Deep-link & step-by-step browser Back/Forward support (#tool=id) */
+function syncFromHash(isPop=false){
+  if(location.hash && location.hash.startsWith("#tool=")){
+    const tid=decodeURIComponent(location.hash.slice(6));
+    if(tid && tid !== currentToolId){
+      openTool(tid);
+    }else if(tid && !backdrop.classList.contains("show")){
+      openTool(tid);
+    }
+  }else if(backdrop.classList.contains("show")){
+    closeModal(isPop);
+  }
+}
+
+window.addEventListener("popstate", ()=>{
+  if(_suppressPopstate) return;
+  syncFromHash(true);
+});
+
 if(location.hash.startsWith("#tool=")){
   const tid=decodeURIComponent(location.hash.slice(6));
   setTimeout(()=>openTool(tid),200);
