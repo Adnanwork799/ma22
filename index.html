@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#f3efff">
   <meta name="description" content="Free online tools for images, PDFs, text, calculations, developers and everyday conversions. Fast, simple and privacy-friendly.">
   <meta name="keywords" content="free online tools, image compressor, PDF tools, word counter, calculators, developer tools, converters">
-  <meta property="og:title" content="ToolNest — Smarter Tools for Everyday Work">
+  <meta property="og:title" content="ma22 — Smarter Tools for Everyday Work">
   <meta property="og:description" content="A collection of useful online tools, all in one place.">
   <meta property="og:type" content="website">
   <meta name="robots" content="index,follow"><meta name="twitter:card" content="summary"><meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%236658e8%27/%3E%3Cpath d=%27M8 11l8-4 8 4v10l-8 4-8-4zM8 11l8 4 8-4M16 15v10%27 fill=%27none%27 stroke=%27white%27 stroke-width=%271.8%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ToolNest","description":"Free online tools for images, PDFs, text, calculators, developers and converters."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ma22","description":"Free online tools for images, PDFs, text, calculators, developers and converters."}</script>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
-  <title>ToolNest — Free Online Tools for Images, PDFs & More</title>
+  <title>ma22 — Free Online Tools for Images, PDFs & More</title>
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -336,19 +336,51 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
   filter: saturate(1.32) brightness(1.08) !important;
 }
 </style>
+
+<style id="ma22-nav-lang-fix">
+/* Keep all header nav links & action buttons strictly single-line */
+.topbar .wrap{gap:12px}
+.brand{white-space:nowrap;flex-shrink:0}
+.nav{gap:18px;flex-wrap:nowrap;white-space:nowrap}
+.nav a{white-space:nowrap;display:inline-block}
+.actions{gap:8px;flex-shrink:0;white-space:nowrap}
+.actions .btn{white-space:nowrap}
+
+/* Compact World Globe Language Dropdown */
+.lang-dropdown{position:relative;display:inline-flex;align-items:center}
+.lang-trigger{height:38px;display:inline-flex;align-items:center;gap:5px;padding:0 9px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;font-weight:700;font-size:12px;transition:border-color .2s,box-shadow .2s}
+.lang-trigger:hover{border-color:var(--primary)}
+.lang-trigger svg:first-child{width:17px;height:17px;color:var(--primary);flex-shrink:0}
+.lang-code{font-size:11px;font-weight:800;letter-spacing:.4px}
+.lang-chev{width:13px;height:13px;color:var(--muted);transition:transform .2s}
+.lang-dropdown.open .lang-chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);right:0;width:215px;max-height:310px;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:6px;box-shadow:0 18px 45px rgba(20,25,55,.16);display:none;z-index:90}
+.lang-dropdown.open .lang-menu{display:block;animation:rise .18s ease-out}
+.lang-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:0;background:transparent;color:var(--text);border-radius:10px;font-size:12px;font-weight:600;text-align:left;transition:background .15s,color .15s}
+.lang-opt:hover{background:var(--soft);color:var(--primary)}
+.lang-opt.active{background:var(--primary);color:#fff}
+.lang-opt small{opacity:.72;font-size:10px;font-weight:700}
+@media(max-width:1040px){.nav{gap:13px;font-size:13px}}
+@media(max-width:650px){.lang-trigger{height:36px;padding:0 8px}.lang-menu{right:-42px;width:205px}}
+</style>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
-    <a class="brand" href="#" aria-label="ToolNest home">
-      <span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5z"/><path d="m5 7.5 7 4 7-4M12 12v8"/></svg></span>
-      ToolNest<span style="color:var(--primary)">.</span>
+    <a class="brand" href="#" aria-label="ma22 home">
+      <span class="brandmark"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="22" height="22" rx="7" stroke="none" fill="currentColor" fill-opacity="0.16"/><path d="M7.5 18.5v-8l4.5 3.5 4.5-3.5v8"/><path d="M19.5 10.5h3l-3 4h3"/></svg></span>
+      ma22<span style="color:var(--primary)">.</span>
     </a>
     <nav class="nav"><a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#ai-tools">AI Tools</a><a href="#community">Community</a><a href="#setup-guide">Setup Guide</a><a href="#about">About</a><a href="#" data-menu="fav">Favourites</a><a href="#" data-menu="install" hidden>Install app</a></nav>
     <div class="actions">
-      <label class="language-picker" aria-label="Choose website language"><span class="language-globe" aria-hidden="true">◎</span><select id="langSel" aria-label="Language" title="Choose language">
-        <option value="en">🇬🇧 English</option><option value="ur">🇵🇰 اردو</option><option value="hi">🇮🇳 हिन्दी</option><option value="ar">🇸🇦 العربية</option><option value="bn">🇧🇩 বাংলা</option><option value="pa">🇮🇳 ਪੰਜਾਬੀ</option><option value="fa">🇮🇷 فارسی</option><option value="zh-CN">🇨🇳 简体中文</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="pt">🇧🇷 Português</option><option value="ru">🇷🇺 Русский</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="tr">🇹🇷 Türkçe</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="it">🇮🇹 Italiano</option>
-      </select></label>
+      <div class="lang-dropdown" id="langDropdown">
+        <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose website language" title="Choose language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="lang-code" id="langCodeLabel">EN</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="listbox" aria-label="Select language"></div>
+      </div>
       <button class="iconbtn" id="themeToggle" aria-label="Toggle theme"></button>
       <a class="btn small" href="#tools">Explore Tools</a>
       <button class="btn secondary small auth-head-btn" type="button" data-auth="login">Log in</button>
@@ -374,7 +406,7 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
         <div class="quickstats"><span><i data-ic="bolt"></i> <b>Useful tools</b></span><span><i data-ic="shield"></i> <b>Privacy-conscious</b></span><span><i data-ic="gift"></i> <b>No signup for basic tools</b></span></div>
         <div class="hero-actions"><a class="btn" href="#tools">Explore tools <span aria-hidden="true">→</span></a><a class="btn secondary" href="#categories">Browse categories</a></div>
       </div>
-      <div class="hero-art" aria-label="Illustration of ToolNest digital workspace">
+      <div class="hero-art" aria-label="Illustration of ma22 digital workspace">
         <div class="art-glow"></div>
         <div class="float-tile tile-image" aria-label="Image tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></div>
         <div class="float-tile tile-pdf" aria-label="PDF tools"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><small>PDF</small></div>
@@ -384,11 +416,11 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
         <div class="float-tile tile-text" aria-label="Text tools"><svg viewBox="0 0 24 24"><path d="M4 5V3h16v2M12 3v18m-4 0h8"/></svg></div>
         <div class="float-tile tile-ai" aria-label="AI tools"><svg viewBox="0 0 24 24"><path d="m12 2 2.3 7.2L22 12l-7.7 2.8L12 22l-2.3-7.2L2 12l7.7-2.8z"/></svg></div>
         <div class="float-tile tile-qr" aria-label="QR tools"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14v2m-5 3h3m2 2h2v-4"/></svg></div>
-        <div class="hero-count-stage" aria-label="150 plus tools and features, daily use, fast and free">
+        <div class="hero-count-stage" aria-label="200 plus tools and features, daily use, fast and free">
           <div class="count-halo halo-a"></div><div class="count-halo halo-b"></div>
           <div class="count-copy">
             <span class="count-kicker"><i></i> DAILY USE WORKSPACE</span>
-            <strong class="count-number">150<span>+</span></strong>
+            <strong class="count-number">200<span>+</span></strong>
             <span class="count-label">TOOLS &amp; FEATURES</span>
             <span class="count-subline">DAILY USE · FAST · FREE</span>
           </div>
@@ -431,7 +463,7 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
     </section>
 
     <section class="section" id="community">
-      <div class="section-head"><div><h2>ToolNest Community</h2><p>Share ideas, suggest tools and help make the workspace better.</p></div><span class="tag">COMMUNITY PREVIEW</span></div>
+      <div class="section-head"><div><h2>ma22 Community</h2><p>Share ideas, suggest tools and help make the workspace better.</p></div><span class="tag">COMMUNITY PREVIEW</span></div>
       <div class="community-grid">
         <article class="community-card"><div class="community-icon">✦</div><h3>Suggest a tool</h3><p>Tell us which useful tool you want us to build next.</p><form id="suggestForm"><label for="suggestion">Your suggestion</label><input id="suggestion" maxlength="160" required placeholder="e.g. YouTube hashtag helper"><button class="btn small" type="submit">Save suggestion</button></form></article>
         <article class="community-card"><div class="community-icon">★</div><h3>Feedback & reviews</h3><p>Share what works well and what we should improve.</p><form id="feedbackForm"><label for="feedbackType">Feedback type</label><select id="feedbackType"><option>Website feedback</option><option>Tool review</option><option>Bug report</option></select><label for="feedbackText">Your feedback</label><textarea id="feedbackText" maxlength="600" required placeholder="Write your feedback..."></textarea><button class="btn small" type="submit">Save feedback</button></form></article>
@@ -451,7 +483,7 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
     </section>
 
     <section class="section" id="roadmap">
-      <div class="section-head"><div><h2>What's coming next</h2><p>Features we are building to make ToolNest even more useful.</p></div></div>
+      <div class="section-head"><div><h2>What's coming next</h2><p>Features we are building to make ma22 even more useful.</p></div></div>
       <div class="feature-grid"><article class="feature"><div class="feature-icon" data-ic="user"></div><h3>Accounts & saved history <span class="tag">SOON</span></h3><p>Sign in to keep your recent tools and settings across devices.</p></article><article class="feature"><div class="feature-icon" data-ic="heart"></div><h3>Cloud sync <span class="tag">SOON</span></h3><p>Sync favourites and history across all your devices.</p></article><article class="feature"><div class="feature-icon" data-ic="star"></div><h3>Ratings & reviews <span class="tag">SOON</span></h3><p>Community ratings on every tool, backed by a shared database.</p></article><article class="feature"><div class="feature-icon" data-ic="chart"></div><h3>Smart analytics <span class="tag">SOON</span></h3><p>Privacy-friendly usage insights to improve the most-used tools.</p></article><article class="feature"><div class="feature-icon" data-ic="ai"></div><h3>More AI tools <span class="tag">SOON</span></h3><p>Grammar fixer, email replies, caption writer and more, fully automated.</p></article><article class="feature"><div class="feature-icon" data-ic="globe"></div><h3>Full tool translations <span class="tag">SOON</span></h3><p>Every tool name and label in Urdu, Hindi and Arabic.</p></article></div>
     </section>
 
@@ -470,13 +502,13 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
 <footer>
   <div class="wrap">
     <div class="footer-main">
-      <div class="footer-brand"><a class="brand" href="#"><span class="brandmark" data-ic="logo"></span>ToolNest<span style="color:var(--primary)">.</span></a><p>A practical collection of online utilities to make everyday digital work easier.</p></div>
+      <div class="footer-brand"><a class="brand" href="#"><span class="brandmark" data-ic="logo"></span>ma22<span style="color:var(--primary)">.</span></a><p>A practical collection of online utilities to make everyday digital work easier.</p></div>
       <div class="footer-links">
         <div class="footer-col"><strong>Explore</strong><a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#ai-tools">AI Tools</a></div>
         <div class="footer-col"><strong>Information</strong><a href="#" data-page="about">About Us</a><a href="#" data-page="privacy">Privacy Policy</a><a href="#" data-page="terms">Terms of Use</a><a href="#" data-page="contact">Contact</a></div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> ToolNest. All rights reserved.</span><span>Built for a smarter everyday workflow.</span></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ma22. All rights reserved.</span><span>Built for a smarter everyday workflow.</span></div>
   </div>
 </footer>
 
@@ -492,7 +524,7 @@ html:not([data-theme="dark"]) .tool-card:hover .tool-icon {
 
 <script>
 const APP_CONFIG = {
-  brand: "ToolNest",
+  brand: "ma22",
   aiEnabled: false,
   aiApiEndpoint: "/api/ai",
   maxUploadMB: 50,
@@ -523,7 +555,7 @@ const svgIcon = (name) => {
 };
 
 const XP={
-  logo:'<path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5z"/><path d="m5 7.5 7 4 7-4M12 12v8"/>',
+  logo:'<rect x="3" y="3" width="22" height="22" rx="7" stroke="none" fill="currentColor" fill-opacity="0.16"/><path d="M7.5 18.5v-8l4.5 3.5 4.5-3.5v8"/><path d="M19.5 10.5h3l-3 4h3" />',
   gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
@@ -557,7 +589,8 @@ const toolIconNames={
   "json-formatter":"developer","base64":"code","url-encoder":"globe",
   "length-converter":"converter","temperature":"sun",
   "youtube-thumbnail":"creator","yt-hashtag-generator":"hashtag","yt-title-tags":"creator","social-bio-caption":"textscan",
-  "ai-writer":"text","ai-summarizer":"file","ai-rewriter":"wand","ai-seo":"chart","ai-translator":"globe","prompt-builder":"ai"
+  "ai-writer":"text","ai-summarizer":"file","ai-rewriter":"wand","ai-seo":"chart","ai-translator":"globe","prompt-builder":"ai",
+  "image-cropper":"resize","qr-generator":"code","password-generator":"shield","unit-weight":"converter","stopwatch-timer":"bolt","markdown-preview":"text","ai-email-writer":"ai","ai-grammar-fixer":"wand"
 };
 
 function toolIcon(t){
@@ -594,7 +627,15 @@ const tools = [
   {id:"ai-rewriter",name:"AI Text Rewriter",desc:"Rewrite text in a chosen tone and style.",cat:"ai",tag:"AI",kind:"ai",task:"rewrite"},
   {id:"ai-seo",name:"AI SEO Meta Generator",desc:"Generate SEO title and meta description ideas.",cat:"ai",tag:"AI",kind:"ai",task:"seo"},
   {id:"ai-translator",name:"AI Translator",desc:"Translate text with a connected AI provider.",cat:"ai",tag:"AI",kind:"ai",task:"translate"},
-  {id:"prompt-builder",name:"AI Prompt Builder",desc:"Create a structured prompt for your next task.",cat:"ai",tag:"AI",kind:"ai",task:"prompt"}
+  {id:"prompt-builder",name:"AI Prompt Builder",desc:"Create a structured prompt for your next task.",cat:"ai",tag:"AI",kind:"ai",task:"prompt"},
+  {id:"image-cropper",name:"Image Rotate & Flip",desc:"Rotate images 90°/180° or flip horizontally and vertically in your browser.",cat:"image",tag:"NEW",kind:"image-rotate"},
+  {id:"qr-generator",name:"QR Code Generator",desc:"Generate downloadable QR codes for links, Wi-Fi, WhatsApp or text.",cat:"creator",tag:"POPULAR",kind:"qr-gen"},
+  {id:"password-generator",name:"Strong Password Generator",desc:"Create secure, random passwords with custom length and symbols.",cat:"developer",tag:"NEW",kind:"pass-gen"},
+  {id:"unit-weight",name:"Weight & Mass Converter",desc:"Convert kilograms, grams, pounds, ounces and milligrams instantly.",cat:"converter",tag:"NEW",kind:"weight"},
+  {id:"stopwatch-timer",name:"Pomodoro & Focus Timer",desc:"Stay productive with a 25-minute focus timer and instant alerts.",cat:"calculator",tag:"NEW",kind:"pomodoro"},
+  {id:"markdown-preview",name:"Text Sorter & Cleaner",desc:"Sort lines A–Z, Z–A, trim extra spaces and remove blank lines.",cat:"text",tag:"NEW",kind:"text-cleaner"},
+  {id:"ai-email-writer",name:"AI Email & Reply Writer",desc:"Draft professional business emails, cold outreach and polite replies.",cat:"ai",tag:"AI",kind:"ai",task:"email"},
+  {id:"ai-grammar-fixer",name:"AI Grammar & Clarity Fixer",desc:"Polish spelling, grammar and sentence flow for clear communication.",cat:"ai",tag:"AI",kind:"ai",task:"grammar"}
 ];
 
 const grid = document.getElementById("toolsGrid");
@@ -692,7 +733,7 @@ function showModal(t,html,shareToolId=null){
       modalShare.onclick = ()=>{
         const url = location.origin + location.pathname + "#tool=" + encodeURIComponent(shareToolId);
         if(navigator.share){
-          navigator.share({title: t + " — ToolNest", url}).catch(()=>{});
+          navigator.share({title: t + " — ma22", url}).catch(()=>{});
         }else if(navigator.clipboard){
           navigator.clipboard.writeText(url).then(()=>toast("Tool link copied!"));
         }else{
@@ -885,7 +926,7 @@ function openTool(id){
 
     case "json":
       html += `
-        <div class="field"><label for="jsonTxt">Raw JSON</label><textarea id="jsonTxt" placeholder='{"name":"ToolNest","active":true}'></textarea></div>
+        <div class="field"><label for="jsonTxt">Raw JSON</label><textarea id="jsonTxt" placeholder='{"name":"ma22","active":true}'></textarea></div>
         <div class="modal-actions"><button type="button" class="btn small" id="jsonFmt">Beautify (2 spaces)</button><button type="button" class="btn secondary small" id="jsonMin">Minify</button><button type="button" class="btn secondary small" id="jsonCopy">Copy</button></div>
         <div id="jsonOut" class="result">Paste JSON above to format and validate.</div>`;
       break;
@@ -981,6 +1022,70 @@ function openTool(id){
           <button type="button" class="btn secondary small" id="capCopyBtn">Copy Captions</button>
         </div>
         <div id="capOut" class="result">Generate scroll-stopping opening hooks, captions, and call-to-action lines for creators.</div>`;
+      break;
+
+    case "image-rotate":
+      html += `
+        <label class="upload">${ic("upload")} Choose Image to Rotate / Flip<input type="file" id="imgRotFile" accept="image/*"></label>
+        <div class="modal-actions" style="margin-top:14px">
+          <button type="button" class="btn secondary small" id="rotLeft">↺ Rotate -90°</button>
+          <button type="button" class="btn secondary small" id="rotRight">↻ Rotate +90°</button>
+          <button type="button" class="btn secondary small" id="flipH">⇄ Flip Horizontal</button>
+          <button type="button" class="btn small" id="rotDl" disabled>Download PNG</button>
+        </div>
+        <div id="imgRotOut" class="result">Upload an image to rotate or flip it locally.</div>`;
+      break;
+
+    case "qr-gen":
+      html += `
+        <div class="field"><label for="qrText">Website URL or Text</label><input type="text" id="qrText" placeholder="https://ma22.vercel.app" value="https://ma22-gamma.vercel.app"></div>
+        <div class="field"><label for="qrSize">Size (px)</label><select id="qrSize"><option value="256">256 × 256 (Standard)</option><option value="512">512 × 512 (High HD)</option></select></div>
+        <div class="modal-actions"><button type="button" class="btn small" id="qrMakeBtn">Generate QR Code</button><a class="btn secondary small" id="qrDlBtn" download="ma22-qrcode.png" href="#">Download QR</a></div>
+        <div id="qrOut" class="result" style="text-align:center"><img id="qrImg" alt="QR Code" style="max-width:210px;border-radius:12px;background:#fff;padding:8px"></div>`;
+      break;
+
+    case "pass-gen":
+      html += `
+        <div class="field"><label for="pgLen">Password Length: <span id="pgLenVal">16</span></label><input type="range" id="pgLen" min="8" max="40" value="16"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-bottom:14px">
+          <label><input type="checkbox" id="pgUp" checked> Uppercase (A-Z)</label>
+          <label><input type="checkbox" id="pgNum" checked> Numbers (0-9)</label>
+          <label><input type="checkbox" id="pgSym" checked> Symbols (!@#$)</label>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn small" id="pgBtn">Generate Password</button><button type="button" class="btn secondary small" id="pgCopy">Copy Password</button></div>
+        <div id="pgOut" class="result" style="font-family:monospace;font-size:15px;font-weight:700">Click Generate Password</div>`;
+      break;
+
+    case "weight":
+      html += `
+        <div class="field"><label for="wtVal">Weight Value</label><input type="number" id="wtVal" value="1" step="any"></div>
+        <div class="row-fields">
+          <div class="field"><label for="wtFrom">From</label><select id="wtFrom"><option value="kg">Kilograms (kg)</option><option value="g">Grams (g)</option><option value="lb">Pounds (lb)</option><option value="oz">Ounces (oz)</option><option value="mg">Milligrams (mg)</option></select></div>
+          <div class="field"><label for="wtTo">To</label><select id="wtTo"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option><option value="g">Grams (g)</option><option value="oz">Ounces (oz)</option><option value="mg">Milligrams (mg)</option></select></div>
+        </div>
+        <div id="wtOut" class="result">1 kg = 2.2046226 lb</div>`;
+      break;
+
+    case "pomodoro":
+      html += `
+        <div id="pomDisplay" style="font:800 48px 'Space Grotesk',sans-serif;text-align:center;padding:18px;background:var(--surface2);border-radius:16px;margin-bottom:14px">25:00</div>
+        <div class="modal-actions" style="justify-content:center">
+          <button type="button" class="btn small" id="pomStart">Start Focus</button>
+          <button type="button" class="btn secondary small" id="pomPause">Pause</button>
+          <button type="button" class="btn secondary small" id="pomReset">Reset (25m)</button>
+        </div>`;
+      break;
+
+    case "text-cleaner":
+      html += `
+        <div class="field"><label for="tcTxt">Paste Your Text / List</label><textarea id="tcTxt" placeholder="Paste lines to sort or clean..."></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="btn small" id="tcAZ">Sort A → Z</button>
+          <button type="button" class="btn small" id="tcZA">Sort Z → A</button>
+          <button type="button" class="btn secondary small" id="tcTrim">Remove Empty Lines</button>
+          <button type="button" class="btn secondary small" id="tcCopy">Copy</button>
+        </div>
+        <div id="tcOut" class="result">Cleaned text will appear here.</div>`;
       break;
 
     case "ai":
@@ -1155,7 +1260,7 @@ function bindToolHandlers(t){
         }
         const outBytes=await merged.save();
         const url=URL.createObjectURL(new Blob([outBytes],{type:"application/pdf"}));
-        const a=document.createElement("a"); a.href=url; a.download="ToolNest-Merged.pdf"; a.click();
+        const a=document.createElement("a"); a.href=url; a.download="ma22-Merged.pdf"; a.click();
         out.textContent=`Merged ${files.length} PDFs successfully (${merged.getPageCount()} total pages).`;
       }catch(e){
         out.textContent="Could not merge PDFs offline. Ensure internet access for PDF engine or check that files are not password-protected.";
@@ -1445,6 +1550,113 @@ function bindToolHandlers(t){
     document.getElementById("capCopyBtn").onclick=()=>copyText(out.textContent);
   }
 
+  /* Image Rotate & Flip */
+  if(t.kind==="image-rotate"){
+    const fIn=document.getElementById("imgRotFile"), out=document.getElementById("imgRotOut"), dl=document.getElementById("rotDl");
+    let im=null, deg=0, flip=1;
+    const render=()=>{
+      if(!im) return;
+      const rad=deg*Math.PI/180;
+      const swap=Math.abs(deg%180)===90;
+      const c=document.createElement("canvas");
+      c.width=swap?im.naturalHeight:im.naturalWidth;
+      c.height=swap?im.naturalWidth:im.naturalHeight;
+      const ctx=c.getContext("2d");
+      ctx.translate(c.width/2,c.height/2);
+      ctx.rotate(rad);
+      ctx.scale(flip,1);
+      ctx.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2);
+      out.textContent=`Angle: ${deg}° | Flip: ${flip===-1?"Mirrored":"Normal"} (${c.width}×${c.height})`;
+      dl.disabled=false;
+      dl.onclick=()=>{ const a=document.createElement("a"); a.href=c.toDataURL("image/png"); a.download="ma22-edited.png"; a.click(); };
+    };
+    fIn.onchange=()=>{ const f=fIn.files[0]; if(!f) return; const img=new Image(); img.onload=()=>{ im=img; deg=0; flip=1; render(); }; img.src=URL.createObjectURL(f); };
+    document.getElementById("rotLeft").onclick=()=>{ deg=(deg-90)%360; render(); };
+    document.getElementById("rotRight").onclick=()=>{ deg=(deg+90)%360; render(); };
+    document.getElementById("flipH").onclick=()=>{ flip*=-1; render(); };
+  }
+
+  /* QR Generator */
+  if(t.kind==="qr-gen"){
+    const inp=document.getElementById("qrText"), sz=document.getElementById("qrSize"), img=document.getElementById("qrImg"), dl=document.getElementById("qrDlBtn");
+    const upd=()=>{
+      const val=encodeURIComponent(inp.value.trim()||"https://ma22-gamma.vercel.app");
+      const s=sz.value||"256";
+      const src=`https://api.qrserver.com/v1/create-qr-code/?size=${s}x${s}&data=${val}`;
+      img.src=src; dl.href=src;
+    };
+    upd();
+    document.getElementById("qrMakeBtn").onclick=upd;
+    inp.oninput=upd; sz.onchange=upd;
+  }
+
+  /* Password Generator */
+  if(t.kind==="pass-gen"){
+    const len=document.getElementById("pgLen"), lenV=document.getElementById("pgLenVal"), out=document.getElementById("pgOut");
+    const gen=()=>{
+      lenV.textContent=len.value;
+      let chars="abcdefghijklmnopqrstuvwxyz";
+      if(document.getElementById("pgUp").checked) chars+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      if(document.getElementById("pgNum").checked) chars+="0123456789";
+      if(document.getElementById("pgSym").checked) chars+="!@#$%^&*()-_=+";
+      let pass="";
+      const arr=new Uint32Array(Number(len.value));
+      crypto.getRandomValues(arr);
+      for(let i=0;i<arr.length;i++) pass+=chars[arr[i]%chars.length];
+      out.textContent=pass;
+    };
+    gen();
+    len.oninput=gen;
+    document.getElementById("pgBtn").onclick=gen;
+    document.getElementById("pgCopy").onclick=()=>copyText(out.textContent,"Password copied!");
+  }
+
+  /* Weight Converter */
+  if(t.kind==="weight"){
+    const val=document.getElementById("wtVal"), from=document.getElementById("wtFrom"), to=document.getElementById("wtTo"), out=document.getElementById("wtOut");
+    const toKg={kg:1,g:0.001,mg:1e-6,lb:0.45359237,oz:0.0283495231};
+    const calc=()=>{
+      const v=parseFloat(val.value)||0;
+      const res=(v*toKg[from.value])/toKg[to.value];
+      out.textContent=`${v} ${from.value} = ${Number(res.toPrecision(8))} ${to.value}`;
+    };
+    val.oninput=calc; from.onchange=calc; to.onchange=calc;
+  }
+
+  /* Pomodoro Timer */
+  if(t.kind==="pomodoro"){
+    const disp=document.getElementById("pomDisplay");
+    let secs=25*60, timer=null;
+    const draw=()=>{ const m=String(Math.floor(secs/60)).padStart(2,"0"), s=String(secs%60).padStart(2,"0"); disp.textContent=`${m}:${s}`; };
+    document.getElementById("pomStart").onclick=()=>{
+      if(timer) return;
+      timer=setInterval(()=>{
+        if(secs>0){ secs--; draw(); }
+        else{ clearInterval(timer); timer=null; toast("Focus session complete! Take a 5-min break."); }
+      },1000);
+    };
+    document.getElementById("pomPause").onclick=()=>{ clearInterval(timer); timer=null; };
+    document.getElementById("pomReset").onclick=()=>{ clearInterval(timer); timer=null; secs=25*60; draw(); };
+  }
+
+  /* Text Cleaner */
+  if(t.kind==="text-cleaner"){
+    const txt=document.getElementById("tcTxt"), out=document.getElementById("tcOut");
+    document.getElementById("tcAZ").onclick=()=>{ out.textContent=txt.value.split(/
+?
+/).sort((a,b)=>a.localeCompare(b)).join("
+"); };
+    document.getElementById("tcZA").onclick=()=>{ out.textContent=txt.value.split(/
+?
+/).sort((a,b)=>b.localeCompare(a)).join("
+"); };
+    document.getElementById("tcTrim").onclick=()=>{ out.textContent=txt.value.split(/
+?
+/).map(l=>l.trim()).filter(Boolean).join("
+"); };
+    document.getElementById("tcCopy").onclick=()=>copyText(out.textContent);
+  }
+
   /* AI Tools (Smart structured generator + ready for API endpoint when enabled) */
   if(t.kind==="ai"){
     const inp=document.getElementById("aiInput"), tone=document.getElementById("aiTone"), lang=document.getElementById("aiLang"), out=document.getElementById("aiOut");
@@ -1476,8 +1688,24 @@ function bindToolHandlers(t){
         out.textContent=`Act as an expert specialist. Help me with: "${txt}".\n\nRequirements:\n- Tone: ${tone.value}\n- Language: ${lang.value}\n- Structure: Clear headings, actionable bullet points, and practical examples.\n- Avoid fluff and deliver ready-to-use output.`;
       }else if(task==="rewrite"){
         out.textContent=`[${tone.value} Rewrite in ${lang.value}]\n\n${txt.charAt(0).toUpperCase()+txt.slice(1)}${/[.!?]$/.test(txt)?"":"."}\n\n(Tip: Connect your AI API key in APP_CONFIG for full neural paraphrasing.)`;
+      }else if(task==="email"){
+        out.textContent=`Subject: Regarding ${txt}
+
+Dear Team,
+
+I hope this message finds you well. I am writing to follow up regarding ${txt}.
+
+Please let me know a convenient time to discuss the next steps.
+
+Best regards,
+[Your Name]`;
+      }else if(task==="grammar"){
+        const cleaned=txt.replace(/\s+/g," ").trim();
+        out.textContent=`Polished Version (${tone.value}):
+
+${cleaned.charAt(0).toUpperCase()+cleaned.slice(1)}${/[.!?]$/.test(cleaned)?"":"."}`;
       }else if(task==="translate"){
-        out.textContent=`Target Language: ${lang.value}\nSource Text:\n"${txt}"\n\nTip: You can also use the top-bar 🌐 Language Switcher to translate the entire ToolNest interface instantly, or connect your AI endpoint for full paragraph translation.`;
+        out.textContent=`Target Language: ${lang.value}\nSource Text:\n"${txt}"\n\nTip: You can also use the top-bar 🌐 Language Switcher to translate the entire ma22 interface instantly, or connect your AI endpoint for full paragraph translation.`;
       }else{
         out.textContent=`[${tone.value} Draft — ${lang.value}]\n\nHeadline: ${txt}\n\nIntroduction:\nHere is a clear, structured overview of ${txt} tailored for your audience.\n\nKey Takeaways:\n1. Focus on clarity and immediate value.\n2. Keep steps actionable and easy to follow.\n3. End with a clear next action.`;
       }
@@ -1567,13 +1795,15 @@ function renderTools(){
     grid.innerHTML = `<div class="empty">${favOnly ? "No favourite tools saved yet. Click the heart icon on any tool card to save it." : "No tools found. Try another search."}</div>`;
     return;
   }
+  const sortedList = [...list].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
   const g={};
-  list.forEach(t=>{
+  sortedList.forEach(t=>{
     const k = (searchTerm || favOnly) ? "" : activeCategory==="all" ? (CN[t.cat]||t.cat) : "";
     (g[k]=g[k]||[]).push(t);
   });
+  const orderedGroups = Object.keys(g).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
   let i=0;
-  grid.innerHTML=Object.keys(g).map(k=>(k?`<h3 class="group-h">${k}</h3>`:"")+g[k].map(t=>card(t,i++)).join("")).join("");
+  grid.innerHTML=orderedGroups.map(k=>(k?`<h3 class="group-h">${k}</h3>`:"")+g[k].map(t=>card(t,i++)).join("")).join("");
 }
 
 function scrollToTools(){
@@ -1653,8 +1883,8 @@ if(feedbackForm){
 /* Footer Legal & Information Pages */
 const INFO_PAGES = {
   about: {
-    title: "About ToolNest",
-    html: `<p><strong>ToolNest</strong> is an all-in-one digital workspace offering fast, browser-based utilities for images, PDFs, text formatting, calculations, developers, and content creators.</p><p>Most tools run directly inside your browser so your files stay private and load quickly on both mobile and desktop devices.</p>`
+    title: "About ma22",
+    html: `<p><strong>ma22</strong> is an all-in-one digital workspace offering fast, browser-based utilities for images, PDFs, text formatting, calculations, developers, and content creators.</p><p>Most tools run directly inside your browser so your files stay private and load quickly on both mobile and desktop devices.</p>`
   },
   privacy: {
     title: "Privacy Policy",
@@ -1662,7 +1892,7 @@ const INFO_PAGES = {
   },
   terms: {
     title: "Terms of Use",
-    html: `<p>ToolNest utilities are provided free of charge for personal, educational, and commercial productivity.</p><p>Calculation outputs (such as Loan EMI, BMI, and SEO suggestions) are provided for informational convenience. Always verify critical financial or medical decisions independently.</p>`
+    html: `<p>ma22 utilities are provided free of charge for personal, educational, and commercial productivity.</p><p>Calculation outputs (such as Loan EMI, BMI, and SEO suggestions) are provided for informational convenience. Always verify critical financial or medical decisions independently.</p>`
   },
   contact: {
     title: "Contact & Support",
@@ -1722,13 +1952,13 @@ function openAuth(mode="login"){
   authContent.innerHTML=`
     <div class="auth-layout" style="${window.innerWidth<760?'grid-template-columns:1fr':''}">
       <div class="auth-aside" style="${window.innerWidth<760?'display:none':''}">
-        <div class="brand" style="color:#fff;margin-bottom:24px"><span class="brandmark">${ic("logo")}</span>ToolNest.</div>
+        <div class="brand" style="color:#fff;margin-bottom:24px"><span class="brandmark">${ic("logo")}</span>ma22.</div>
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.2">Save your favourite tools & creator presets.</h2>
         <p style="color:#dcd7ff;font-size:13px;line-height:1.6">Sign in to keep your workspace organized. Browser password auto-save is enabled.</p>
       </div>
       <div class="auth-main">
         <h2 style="font-family:'Space Grotesk',sans-serif;margin-bottom:6px">${isSignup?"Create your account":"Welcome back"}</h2>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:18px">${isSignup?"Start organizing your daily tools in seconds.":"Log in to access your saved ToolNest profile."}</p>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:18px">${isSignup?"Start organizing your daily tools in seconds.":"Log in to access your saved ma22 profile."}</p>
         <form class="auth-form" id="tnAuthForm" method="post" action="#auth" autocomplete="on">
           ${isSignup?`<div class="field"><label for="authName">Full Name</label><input type="text" id="authName" name="name" autocomplete="name" required placeholder="Your name"></div>`:""}
           <div class="field"><label for="authEmail">Email or Phone</label><input type="text" id="authEmail" name="username" autocomplete="username" required placeholder="you@example.com"></div>
@@ -1778,34 +2008,99 @@ document.querySelectorAll("[data-auth]").forEach(btn=>{
 });
 updateAuthButtons();
 
-/* Language Switcher (Google Translate element integration) */
-const langSel=document.getElementById("langSel");
-window.googleTranslateElementInit=function(){
+/* Professional Alphabetical (A-Z) Language Switcher (Default: English) */
+const LANGUAGES = [
+  { code: "ar", short: "AR", name: "Arabic", native: "العربية" },
+  { code: "bn", short: "BN", name: "Bengali", native: "বাংলা" },
+  { code: "zh-CN", short: "ZH", name: "Chinese", native: "简体中文" },
+  { code: "en", short: "EN", name: "English", native: "Default" },
+  { code: "fr", short: "FR", name: "French", native: "Français" },
+  { code: "de", short: "DE", name: "German", native: "Deutsch" },
+  { code: "hi", short: "HI", name: "Hindi", native: "हिन्दी" },
+  { code: "id", short: "ID", name: "Indonesian", native: "Bahasa Indonesia" },
+  { code: "it", short: "IT", name: "Italian", native: "Italiano" },
+  { code: "ja", short: "JA", name: "Japanese", native: "日本語" },
+  { code: "ko", short: "KO", name: "Korean", native: "한국어" },
+  { code: "fa", short: "FA", name: "Persian", native: "فارسی" },
+  { code: "pt", short: "PT", name: "Portuguese", native: "Português" },
+  { code: "pa", short: "PA", name: "Punjabi", native: "ਪੰਜਾਬੀ" },
+  { code: "ru", short: "RU", name: "Russian", native: "Русский" },
+  { code: "es", short: "ES", name: "Spanish", native: "Español" },
+  { code: "tr", short: "TR", name: "Turkish", native: "Türkçe" },
+  { code: "ur", short: "UR", name: "Urdu", native: "اردو" }
+].sort((a, b) => a.name.localeCompare(b.name));
+
+window.googleTranslateElementInit = function(){
   if(window.google && google.translate){
     new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
   }
 };
-if(langSel){
-  langSel.addEventListener("change",()=>{
-    const lang=langSel.value;
-    document.documentElement.lang=lang;
-    const combo=document.querySelector(".goog-te-combo");
+
+(function initLanguageDropdown(){
+  const dd = document.getElementById("langDropdown");
+  const trigger = document.getElementById("langTrigger");
+  const menu = document.getElementById("langMenu");
+  const codeLabel = document.getElementById("langCodeLabel");
+  if(!dd || !trigger || !menu) return;
+
+  let currentLang = "en";
+  document.documentElement.lang = "en";
+
+  function applyLanguage(langObj){
+    currentLang = langObj.code;
+    codeLabel.textContent = langObj.short;
+    document.documentElement.lang = langObj.code;
+    renderMenu();
+    const combo = document.querySelector(".goog-te-combo");
     if(combo){
-      combo.value=lang;
+      combo.value = langObj.code;
       combo.dispatchEvent(new Event("change"));
-    }else if(lang!=="en"){
-      const s=document.createElement("script");
-      s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      s.onload=()=>{
-        setTimeout(()=>{
-          const c=document.querySelector(".goog-te-combo");
-          if(c){ c.value=lang; c.dispatchEvent(new Event("change")); }
-        },800);
+    }else if(langObj.code !== "en"){
+      const s = document.createElement("script");
+      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.onload = () => {
+        setTimeout(() => {
+          const c = document.querySelector(".goog-te-combo");
+          if(c){ c.value = langObj.code; c.dispatchEvent(new Event("change")); }
+        }, 800);
       };
       document.head.appendChild(s);
     }
+  }
+
+  function renderMenu(){
+    menu.innerHTML = LANGUAGES.map(l => `
+      <button type="button" class="lang-opt ${l.code === currentLang ? "active" : ""}" data-lang="${l.code}" role="option" aria-selected="${l.code === currentLang}">
+        <span>${l.name}</span>
+        <small>${l.native}</small>
+      </button>
+    `).join("");
+  }
+
+  renderMenu();
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = dd.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", String(open));
   });
-}
+
+  menu.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-lang]");
+    if(!btn) return;
+    const found = LANGUAGES.find(x => x.code === btn.dataset.lang);
+    if(found) applyLanguage(found);
+    dd.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+  });
+
+  document.addEventListener("click", (e) => {
+    if(!dd.contains(e.target)){
+      dd.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
 
 /* Deep-link support (#tool=id) */
 if(location.hash.startsWith("#tool=")){
