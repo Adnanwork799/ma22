@@ -441,13 +441,214 @@ html,body{max-width:100%;overflow-x:hidden}
 .rel button:hover{border-color:var(--primary);color:var(--primary)}
 </style>
 
+<style id="ma22-round7">
+/* Old ToolNest auth overlay is hidden; MA22 auth panel is used instead */
+#authOverlay{display:none!important}
+/* Category pills: light tint, strong icon. Active pill: solid category colour */
+.category{background:var(--cat-soft)!important;border-color:var(--cat-border)!important}
+.category .cat-icon{background:var(--cat)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.category .cat-icon svg{stroke:#fff}
+.category.active{background:var(--cat)!important;border-color:var(--cat)!important;color:#fff!important}
+.category.active .cat-icon{background:rgba(255,255,255,.22)!important}
+.category.active .cat-icon svg{stroke:#fff}
+/* MA22 auth panel */
+.auth-word{font:700 20px "Space Grotesk",sans-serif;color:#fff;margin-left:10px;vertical-align:middle}
+.auth-aside .brandmark{display:inline-grid;vertical-align:middle;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);place-items:center}
+.auth-aside .brandmark svg{width:24px;height:24px}
+.auth-aside h2{color:#fff;font:700 28px "Space Grotesk",sans-serif;line-height:1.2;margin:34px 0 12px}
+.auth-aside p{color:#fff;opacity:.85;margin:0;font-size:15px}
+.auth-aside ul{margin:22px 0 0;padding-left:18px;color:#fff;display:grid;gap:8px;font-size:14px;opacity:.9}
+.auth-main h2{font:700 28px "Space Grotesk",sans-serif;margin:0 0 6px;color:var(--text)}
+.auth-main .lead{color:var(--muted);margin:0 0 22px;font-size:14px}
+.auth-main .auth-form{gap:14px}
+.auth-main .btn{width:100%;padding:13px}
+.auth-main .auth-foot{margin-top:18px}
+@media(max-width:760px){.auth-layout{grid-template-columns:1fr!important}.auth-aside{display:none}.auth-main{padding:34px 24px}}
+</style>
+
+<style id="ma22-round8">
+.tm-head{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--tc,#6658e8)}
+.tm-head .tool-icon{flex:0 0 auto}
+.tm-cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tc,#6658e8)}
+.tm-desc{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.tm-panel{margin-top:16px}
+.tm-section{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.tm-section h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.tm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.tm-steps li{display:flex;gap:10px;align-items:flex-start;color:var(--text)}
+.tm-steps span{flex:0 0 24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--tc,#6658e8)}
+.tm-trust{margin-top:14px;font-size:12px;color:var(--muted);text-align:center}
+.tm-soon{margin-top:16px;padding:26px 18px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:var(--surface2);--tc:#6658e8}
+.tm-soon h3{margin:12px 0 6px;font-size:18px;color:var(--text)}
+.tm-soon p{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+.tm-soon-ic{width:52px;height:52px;margin:0 auto;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--tc)}
+.tm-soon-ic svg{width:24px;height:24px}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;padding:12px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer}
+.google-btn:hover{background:#f8f9fa}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:4px 0}
+.auth-divider:before,.auth-divider:after{content:"";flex:1;height:1px;background:var(--line)}
+</style>
+
+<style id="ma22-round9">
+.tm-banner{background:var(--tc,#6658e8);color:#fff;border-radius:16px;padding:18px;display:grid;gap:12px}
+.tm-banner .tm-cat-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:99px;width:max-content}
+.tm-banner-body{display:flex;gap:14px;align-items:center}
+.tm-banner-body .tool-icon{flex:0 0 auto;background:rgba(255,255,255,.95)!important}
+.tm-banner-body p{margin:0;opacity:.94;font-size:14px;line-height:1.5}
+.tm-how{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.tm-how summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px;font-weight:700;font-size:14px;color:var(--text)}
+.tm-how summary::-webkit-details-marker{display:none}
+.tm-chev{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);transition:transform .2s;color:var(--tc,#6658e8)}
+.tm-chev svg{width:16px;height:16px}
+.tm-how[open] .tm-chev{transform:rotate(90deg)}
+.tm-how .tm-steps{padding:0 16px 16px}
+.tm-brandfoot{margin-top:16px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+</style>
+
+<style id="ma22-round10">
+.recent-row,.cat-banner{grid-column:1/-1}
+.recent-row{margin:0 0 4px}
+.recent-row h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.cat-banner{padding:16px 18px;border-radius:16px;background:var(--tc,#6658e8);color:#fff;margin:0 0 4px}
+.cat-banner strong{font-size:18px;display:block}
+.cat-banner p{margin:4px 0 0;opacity:.92;font-size:13px}
+.tm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tm-wa{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;background:#25d366;color:#fff;font-weight:600;text-decoration:none;font-size:13px}
+.copied-flash{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.tm-usage{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.tm-tip{margin:0 16px 16px;padding:12px;border-radius:12px;background:var(--surface2);font-size:13px;color:var(--text);line-height:1.5}
+.tm-tip b{color:var(--tc,#6658e8)}
+</style>
+
+<style id="ma22-round11">
+/* Banner icon: visible, in the category colour on a white tile */
+.tm-banner .tool-icon{background:#fff!important;border:0!important;box-shadow:none!important;color:var(--tc)!important}
+.tm-banner .tool-icon svg{stroke:var(--tc)}
+/* How to use: arrow points down when closed, up when open */
+.tm-chev{transform:none!important}
+.tm-chev svg{transform:rotate(90deg);transition:transform .2s}
+.tm-how[open] .tm-chev svg{transform:rotate(-90deg)}
+/* Age calculator: clear hierarchy */
+.age-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.age-hero>div{padding:16px;border-radius:16px;background:var(--tc,#2563eb);color:#fff}
+.age-hero span{display:block;font-size:12px;opacity:.9}
+.age-hero strong{display:block;font:700 22px "Space Grotesk",sans-serif;margin:4px 0 2px}
+.age-hero small{font-size:12px;opacity:.9}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.age-grid>div{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.age-grid b{display:block;font:700 17px "Space Grotesk",sans-serif;color:var(--text)}
+.age-grid span{font-size:11px;color:var(--muted)}
+@media(max-width:480px){.age-grid{grid-template-columns:1fr 1fr}.age-hero{grid-template-columns:1fr}}
+/* Feedback and rating */
+.tm-feedback .tm-fb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0}
+.tm-feedback span{font-size:14px;color:var(--text)}
+.tm-fb-btns{display:flex;gap:8px}
+.tm-fb{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:7px 14px;font-size:13px;cursor:pointer}
+.tm-fb.on{background:var(--tc,#6658e8);border-color:var(--tc,#6658e8);color:#fff}
+.tm-stars{display:flex;gap:4px}
+.tm-star{border:0;background:none;padding:2px;cursor:pointer;color:#cbd5e1}
+.tm-star svg{width:22px;height:22px;fill:currentColor;stroke:none;display:block}
+.tm-star.on{color:#f5b301}
+.tm-fb-note{margin:6px 0 0;font-size:12px;color:var(--muted)}
+</style>
+
+<style id="ma22-round12">
+/* Favourite: only the heart, no circle */
+.fav-btn{width:auto!important;height:auto!important;border:0!important;background:none!important;box-shadow:none!important;padding:4px!important;color:#94a3b8}
+.fav-btn:hover{color:#e11d48!important;border-color:transparent!important;background:none!important}
+.fav-btn svg{width:20px;height:20px;display:block}
+.fav-btn.on{background:none!important;border-color:transparent!important;color:#e11d48!important}
+.fav-btn.on svg{fill:#e11d48;stroke:#e11d48}
+/* Recently used: bold label, last 3 only */
+.recent-row h4{color:var(--primary);font-weight:800;font-size:12px;letter-spacing:.8px;margin:0 0 10px}
+.recent-row .rel button{font-weight:600;color:var(--primary);border-color:#d9d4ff;background:#faf9ff}
+.recent-row .rel button:hover{border-color:var(--primary)}
+</style>
+
+<style id="ma22-round13">
+/* Tool icons take their category colour: light tile, strong glyph (same as the category titles) */
+.tool-card[data-cat="image"] .tool-icon{--ic:#159b62;--ics:#e8f8ef}
+.tool-card[data-cat="pdf"] .tool-icon{--ic:#df3548;--ics:#fff0f1}
+.tool-card[data-cat="calculator"] .tool-icon{--ic:#2563eb;--ics:#eef4ff}
+.tool-card[data-cat="text"] .tool-icon{--ic:#8150d9;--ics:#f3edff}
+.tool-card[data-cat="developer"] .tool-icon{--ic:#168b72;--ics:#e8f8f4}
+.tool-card[data-cat="converter"] .tool-icon{--ic:#d98220;--ics:#fff4e7}
+.tool-card[data-cat="ai"] .tool-icon{--ic:#8b4edb;--ics:#f4edff}
+.tool-card[data-cat="creator"] .tool-icon{--ic:#db2777;--ics:#fff0f7}
+.tool-card .tool-icon{background:var(--ics,#eef4ff)!important;color:var(--ic,#2563eb)!important;box-shadow:none!important;border-color:transparent!important}
+.tool-card .tool-icon svg{stroke:var(--ic,#2563eb)}
+/* Feedback block */
+.tm-fb-text{width:100%;margin-top:10px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;font-size:14px;min-height:72px;resize:vertical;outline:0}
+.tm-fb-text:focus{border-color:var(--tc,#6658e8)}
+.tm-fb-send{margin-top:8px}
+.tm-fb-saved{font-size:12px;color:#16a34a;margin:6px 0 0;min-height:16px}
+/* Coming soon: notify form */
+.tm-notify{display:flex;gap:8px;margin:16px auto 0;max-width:420px;flex-wrap:wrap;justify-content:center}
+.tm-notify input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;outline:0}
+.tm-notify input:focus{border-color:var(--tc,#6658e8)}
+.tm-status{display:inline-block;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--tc,#6658e8);background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+</style>
+
+<style id="ma22-round14">
+/* Tool icons: strong solid tile in the category colour, white glyph (reverts the lighter tiles) */
+.tool-card[data-cat="image"] .tool-icon{--ic:#159b62}
+.tool-card[data-cat="pdf"] .tool-icon{--ic:#df3548}
+.tool-card[data-cat="calculator"] .tool-icon{--ic:#2563eb}
+.tool-card[data-cat="text"] .tool-icon{--ic:#8150d9}
+.tool-card[data-cat="developer"] .tool-icon{--ic:#168b72}
+.tool-card[data-cat="converter"] .tool-icon{--ic:#d98220}
+.tool-card[data-cat="ai"] .tool-icon{--ic:#8b4edb}
+.tool-card[data-cat="creator"] .tool-icon{--ic:#db2777}
+.tool-card .tool-icon{background:var(--ic,#2563eb)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.tool-card .tool-icon svg{stroke:#fff}
+</style>
+
+<style id="ma22-round15">.tm-trustrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}.tm-trustrow span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:var(--surface)}</style>
+<style id="ma22-round16">
+.category[data-category="education"]{--cat:#0891b2;--cat-soft:#e8f8fc;--cat-border:#bfe9f4}
+.category[data-category="finance"]{--cat:#4d7c0f;--cat-soft:#f1f8e6;--cat-border:#d3eab0}
+.category[data-category="office"]{--cat:#475569;--cat-soft:#f1f4f8;--cat-border:#d5dde8}
+.tool-card[data-cat="education"] .tool-icon{--ic:#0891b2}
+.tool-card[data-cat="finance"] .tool-icon{--ic:#4d7c0f}
+.tool-card[data-cat="office"] .tool-icon{--ic:#475569}
+.pomo{font:700 52px "Space Grotesk",sans-serif;text-align:center;color:var(--text);margin:12px 0;letter-spacing:1px}
+.pomo-mode{text-align:center;font-size:13px;color:var(--muted);margin:0}
+.list-box{display:grid;gap:8px;margin-top:12px}
+.list-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}
+.list-item.done span{text-decoration:line-through;color:var(--muted)}
+.list-item span{flex:1;overflow-wrap:anywhere}
+.list-item button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;padding:4px}
+.list-item button:hover{color:#e11d48}
+.tm-sum{display:flex;justify-content:space-between;font-size:14px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface2)}
+.tm-sum b{color:var(--text)}
+</style>
+
+<style id="ma22-round17">
+.inv-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.inv-row input,.qz-opt input[type=text],.ag-row input{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;font-size:14px;min-width:0}
+.ag-row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--muted);font-weight:600;font-size:12px}
+.tbl-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.tbl-wrap .tbl{margin:0}
+.fc-face{min-height:120px;display:grid;place-items:center;text-align:center;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface2);font:600 18px "Space Grotesk",sans-serif;color:var(--text);margin:12px 0}
+.fc-face small{display:block;font:500 12px "DM Sans",sans-serif;color:var(--muted);margin-bottom:6px;letter-spacing:.6px;text-transform:uppercase}
+.qz-q{font-weight:700;color:var(--text);margin:12px 0 8px}
+.qz-opt{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surface);font-size:14px;cursor:pointer}
+.qz-opt input{accent-color:var(--tc,#475569)}
+.qz-opt.sel{border-color:var(--tc,#475569)}
+@media(max-width:480px){.inv-row,.ag-row{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
   <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
     <a class="brand" href="#" aria-label="MA22 home">
       <span class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.6" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="-.4" fill="#ffffff">MA</text></svg></span>
-      MA22<span style="color:var(--primary)">.</span>
+      MA22
     </a>
     <nav class="nav"><a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#ai-tools">AI Tools</a><a href="#community">Community</a><a href="#setup-guide">Setup Guide</a><a href="#about">About</a><a href="#" data-menu="fav">Favourites</a><a href="#" data-menu="install" hidden>Install app</a></nav>
     <div class="actions">
@@ -611,7 +812,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <footer>
   <div class="wrap">
     <div class="footer-main">
-      <div class="footer-brand"><a class="brand" href="#"><span class="brandmark" data-ic="logo"></span>MA22<span style="color:var(--primary)">.</span></a><p>A practical collection of online utilities to make everyday digital work easier.</p></div>
+      <div class="footer-brand"><a class="brand" href="#"><span class="brandmark" data-ic="logo"></span>MA22</a><p>A practical collection of online utilities to make everyday digital work easier.</p></div>
       <div class="footer-links">
         <div class="footer-col"><strong>Explore</strong><a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#ai-tools">AI Tools</a></div>
         <div class="footer-col"><strong>Information</strong><a href="#about">About Us</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
@@ -816,7 +1017,7 @@ if(!APP_CONFIG.showSetupGuide){document.getElementById("setup-guide").hidden=tru
 document.querySelectorAll(".ad-slot").forEach(el=>{if(APP_CONFIG.adCode){el.replaceChildren(document.createRange().createContextualFragment(APP_CONFIG.adCode));el.hidden=false}else el.hidden=true});
 
 const CN={ai:"AI Tools",image:"Image Tools",pdf:"PDF Tools",calculator:"Calculators",text:"Text Tools",developer:"Developer Tools",converter:"Converters",creator:"Creator Tools"};
-function card(t,i){return `<article class="tool-card" style="--i:${i}"><div class="tool-top">${toolIcon(t)}${t.tag&&!t.future?`<span class="tag ${t.cat==="ai"?"ai":""}">${t.tag}</span>`:""}</div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p><a href="#" class="tool-open" data-tool="${t.id}"><span>Open tool</span><span class="arr">${ic("arrow")}</span></a></article>`}
+function card(t,i){return `<article class="tool-card" data-cat="${t.cat}" style="--i:${i}"><div class="tool-top">${toolIcon(t)}${t.tag&&!t.future?`<span class="tag ${t.cat==="ai"?"ai":""}">${t.tag}</span>`:""}</div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p><a href="#" class="tool-open" data-tool="${t.id}"><span>Open tool</span><span class="arr">${ic("arrow")}</span></a></article>`}
 function renderTools(){
  const list=tools.filter(t=>(activeCategory==="all"||t.cat===activeCategory)&&(t.name+" "+t.desc+" "+t.cat).toLowerCase().includes(searchTerm));
  document.getElementById("toolsHeading").textContent=searchTerm?"Search results":activeCategory==="all"?"All tools":(CN[activeCategory]||"Tools");
@@ -1140,7 +1341,7 @@ Object.assign(TOOL_UI,{
   [a,b,c].forEach(el=>el.addEventListener("input",run))}},
 "random-number-generator":{html:`<div class="tu-row"><div class="field"><label for="tu-a">Minimum</label><input type="number" id="tu-a" value="1"></div><div class="field"><label for="tu-b">Maximum</label><input type="number" id="tu-b" value="100"></div></div><div class="tu-actions"><button class="btn small" type="button" id="tu-go">Generate</button></div><div class="result" id="tu-out"></div>`,
  init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),out=tuq(r,"#tu-out");const go=()=>{let lo=Math.ceil(tuNum(a.value)),hi=Math.floor(tuNum(b.value));if(!isFinite(lo)||!isFinite(hi)||lo>hi){out.textContent="Enter a valid minimum and maximum.";return}const v=new Uint32Array(1);crypto.getRandomValues(v);out.textContent=String(lo+(v[0]%(hi-lo+1)))};tuq(r,"#tu-go").onclick=go;go()}},
-"hashtag-generator":{html:`<div class="field"><label for="tu-a">Keywords (separate with spaces or commas)</label><textarea id="tu-a" placeholder="e.g. travel nepal mountains"></textarea></div><div class="tu-actions"><button class="btn small" type="button" id="tu-go">Make hashtags</button></div><div class="result" id="tu-out"></div>`,
+"hashtag-generator":{html:`<div class="field"><label for="tu-a">Keywords (separate with spaces or commas)</label><textarea id="tu-a" placeholder="e.g. travel nepal mountains"></textarea></div><div class="tu-actions"><button class="btn small" type="button" id="tu-go">Make hashtags</button></div><div class="result" id="tu-out">Your hashtags will appear here.</div>`,
  init(r){const a=tuq(r,"#tu-a"),out=tuq(r,"#tu-out");tuq(r,"#tu-go").onclick=()=>{const tags=[...new Set(a.value.split(/[\s,]+/).map(w=>w.replace(/[^\p{L}\p{N}]/gu,"")).filter(Boolean).map(w=>"#"+w.toLowerCase()))];out.textContent=tags.length?tags.join(" "):"Enter at least one keyword."}}},
 "fancy-font-generator":{html:`<div class="field"><label for="tu-a">Your text</label><input type="text" id="tu-a" placeholder="Type your text..."></div><div class="tu-list" id="tu-list"></div>`,
  init(r){const a=tuq(r,"#tu-a"),list=tuq(r,"#tu-list");
@@ -1195,7 +1396,7 @@ const LINK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function card(t,i){
  const fav=getFavs().includes(t.id);
  const live=APP_CONFIG.showLiveBadges&&TOOL_UI[t.id];
- return `<article class="tool-card" style="--i:${i}"><div class="tool-top">${toolIcon(t)}<div class="tool-badges">${live?`<span class="live-ok" title="Working now">${CHECK_SVG}</span>`:""}${t.tag&&!t.future?`<span class="tag ${t.cat==="ai"?"ai":""}">${t.tag}</span>`:""}<button class="fav-btn${fav?" on":""}" type="button" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav?"Remove from favourites":"Add to favourites"}">${ic("heart")}</button></div></div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p><a href="#" class="tool-open" data-tool="${t.id}"><span>Open tool</span><span class="arr">${ic("arrow")}</span></a></article>`;
+ return `<article class="tool-card" data-cat="${t.cat}" style="--i:${i}"><div class="tool-top">${toolIcon(t)}<div class="tool-badges">${live?`<span class="live-ok" title="Working now">${CHECK_SVG}</span>`:""}${t.tag&&!t.future?`<span class="tag ${t.cat==="ai"?"ai":""}">${t.tag}</span>`:""}<button class="fav-btn${fav?" on":""}" type="button" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav?"Remove from favourites":"Add to favourites"}">${ic("heart")}</button></div></div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p><a href="#" class="tool-open" data-tool="${t.id}"><span>Open tool</span><span class="arr">${ic("arrow")}</span></a></article>`;
 }
 function renderTools(){
  const favs=getFavs();
@@ -1410,6 +1611,7 @@ body.addEventListener("click",e=>{const r=e.target.closest("[data-rel]");if(r)op
 function openAuth(mode){
  if(mode==="login"){
   showModal("Log in to MA22",`<p class="hint">Welcome back. Sign in to sync your favourites and saved history.</p>
+  <button class="google-btn" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7-10 7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="auth-divider">or</div>
   <form id="loginForm" class="auth-form" novalidate>
    <div class="field"><label for="li-email">Email address</label><input type="email" id="li-email" autocomplete="email" required></div>
    <div class="field"><label for="li-pass">Password</label><input type="password" id="li-pass" autocomplete="current-password" required></div>
@@ -1420,6 +1622,7 @@ function openAuth(mode){
  }else{
   showModal("Create your MA22 account",`<p class="hint">Free to join. Your account will give you these benefits:</p>
   <ul class="auth-benefits"><li>Favourites and recently used tools that follow you across devices</li><li>Saved history of your calculations and results</li><li>Early access to new tools before everyone else</li><li>Priority when you request a tool</li></ul>
+  <button class="google-btn" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7-10 7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="auth-divider">or</div>
   <form id="signupForm" class="auth-form" novalidate>
    <div class="field"><label for="su-name">Full name</label><input type="text" id="su-name" autocomplete="name" required></div>
    <div class="field"><label for="su-email">Email address</label><input type="email" id="su-email" autocomplete="email" required></div>
@@ -1463,6 +1666,760 @@ function routeFromHash(){const h=location.hash;
  if(!h.startsWith("#/tool/"))closeModalSilent();
 }
 routeFromHash();
+</script>
+
+<script>
+/* ===== Round 7: MA22 auth panel (replaces old overlay) ===== */
+const MA_CLOSE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+let maAuthEl=null;
+function ensureAuth(){
+ if(maAuthEl)return maAuthEl;
+ const el=document.createElement("div");
+ el.className="auth-overlay";el.id="maAuth";el.setAttribute("aria-hidden","true");
+ el.innerHTML=`<div class="auth-shell" role="dialog" aria-modal="true" aria-labelledby="maAuthTitle"><button class="iconbtn auth-close" type="button" id="maAuthClose" aria-label="Close">${MA_CLOSE}</button><div class="auth-layout"><aside class="auth-aside"><span class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.6" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="10" fill="#ffffff">MA</text></svg></span><span class="auth-word">MA22</span><h2>Save your favourite tools.</h2><p>Sign in to keep your favourites, recently used tools and saved results in one place.</p><ul><li>Favourites that follow you across devices</li><li>Saved history of your results</li><li>Early access to new tools</li></ul></aside><div class="auth-main" id="maAuthMain"></div></div></div>`;
+ document.body.appendChild(el);maAuthEl=el;
+ el.addEventListener("click",e=>{if(e.target===el||e.target.closest("#maAuthClose"))closeAuth()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&el.classList.contains("show"))closeAuth()});
+ return el;
+}
+function closeAuth(){
+ const el=ensureAuth();el.classList.remove("show");el.setAttribute("aria-hidden","true");
+ if(/^#\/(login|signup)/.test(location.hash))setRoute("#/cat/"+activeCategory,false);
+}
+function openAuth(mode){
+ const el=ensureAuth();const main=document.getElementById("maAuthMain");
+ if(mode==="login"){
+  main.innerHTML=`<h2 id="maAuthTitle">Welcome back</h2><p class="lead">Log in to access your MA22 favourites and saved history.</p>
+  <button class="google-btn" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7-10 7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="auth-divider">or</div>
+  <form id="loginForm" class="auth-form" novalidate>
+   <div class="field"><label for="li-email">Email address</label><input type="email" id="li-email" autocomplete="email" required></div>
+   <div class="field"><label for="li-pass">Password</label><input type="password" id="li-pass" autocomplete="current-password" required></div>
+   <div class="tu-actions"><button class="btn small" type="submit">Log in</button></div>
+   <p class="auth-msg" id="li-msg" role="status"></p>
+  </form>
+  <p class="auth-foot">New to MA22? <a href="#/signup" data-auth="signup">Create an account</a></p>`;
+ }else{
+  main.innerHTML=`<h2 id="maAuthTitle">Create your account</h2><p class="lead">Free to join. Takes less than a minute.</p>
+  <button class="google-btn" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7-10 7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="auth-divider">or</div>
+  <form id="signupForm" class="auth-form" novalidate>
+   <div class="field"><label for="su-name">Full name</label><input type="text" id="su-name" autocomplete="name" required></div>
+   <div class="field"><label for="su-email">Email address</label><input type="email" id="su-email" autocomplete="email" required></div>
+   <div class="field"><label for="su-pass">Password (at least 8 characters)</label><input type="password" id="su-pass" autocomplete="new-password" required></div>
+   <div class="field"><label for="su-pass2">Confirm password</label><input type="password" id="su-pass2" autocomplete="new-password" required></div>
+   <label class="auth-check"><input type="checkbox" id="su-terms" required> I agree to the <a href="#terms">Terms of Use</a> and <a href="#privacy">Privacy Policy</a>.</label>
+   <div class="tu-actions"><button class="btn small" type="submit">Create account</button></div>
+   <p class="auth-msg" id="su-msg" role="status"></p>
+  </form>
+  <p class="auth-foot">Already have an account? <a href="#/login" data-auth="login">Log in</a></p>`;
+ }
+ el.classList.add("show");el.setAttribute("aria-hidden","false");
+}
+document.addEventListener("submit",e=>{
+ const f=e.target;if(!f||!f.id)return;e.preventDefault();
+ const q=id=>document.getElementById(id);
+ if(f.id==="loginForm"){
+  const em=q("li-email").value.trim(),pw=q("li-pass").value;
+  if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6){q("li-msg").textContent="Enter a valid email and a password of at least 6 characters.";return}
+  q("li-msg").textContent="Sign in is not connected yet. Accounts are launching soon; we will let you know by email.";
+ }
+ if(f.id==="signupForm"){
+  const nm=q("su-name").value.trim(),em=q("su-email").value.trim(),p1=q("su-pass").value,p2=q("su-pass2").value;
+  if(!nm){q("su-msg").textContent="Please enter your name.";return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){q("su-msg").textContent="Please enter a valid email address.";return}
+  if(p1.length<8){q("su-msg").textContent="Password must be at least 8 characters.";return}
+  if(p1!==p2){q("su-msg").textContent="The two passwords do not match.";return}
+  if(!q("su-terms").checked){q("su-msg").textContent="Please accept the Terms and Privacy Policy.";return}
+  saveLocal("ma22-waitlist",em);
+  q("su-msg").textContent="Thank you! You are on the early access list. Accounts are not connected yet, so your details are saved on this device for now.";
+  f.reset();
+ }
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-auth]");if(!b)return;e.preventDefault();const m=b.dataset.auth;setRoute("#/"+m,true);openAuth(m)});
+function routeFromHash(){const h=location.hash;
+ if(h==="#/login"||h==="#/signup"){openAuth(h==="#/login"?"login":"signup");return}
+ if(h.startsWith("#/tool/")){const id=decodeURIComponent(h.slice(7));if(tools.some(t=>t.id===id)){showTool(id);return}}
+ if(h.startsWith("#/cat/"))applyCategory(h.slice(6)||"all");
+ if(!h.startsWith("#/tool/"))closeModalSilent();
+ if(!/^#\/(login|signup)/.test(h)&&maAuthEl)maAuthEl.classList.remove("show");
+}
+routeFromHash();
+</script>
+
+<script>
+/* ===== Round 8: branded tool view, Google sign-in entry ===== */
+const TM_CAT={image:"#159b62",pdf:"#df3548",calculator:"#2563eb",text:"#8150d9",developer:"#168b72",converter:"#d98220",ai:"#8b4edb",creator:"#db2777"};
+const TM_STEPS={image:["Choose an image from your device.","Adjust the options you need.","Download the result."],pdf:["Choose your PDF file.","Set the options you need.","Download the result."],calculator:["Enter your values.","Read the result as you type.","Note or copy the figures you need."],text:["Paste or type your text.","The result updates automatically.","Copy the output."],developer:["Paste your input.","Choose the action.","Copy the output."],converter:["Enter a value.","Pick the units.","Read the converted result."],ai:["Type your request.","Review the output.","Copy the result."],creator:["Enter your details.","Review the preview.","Copy or download the result."]};
+const TM_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const TM_G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7-10 7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.5 42.6 14.6 48 24 48z"/></svg>';
+
+function showTool(id){
+ const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
+ const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
+ sh.onclick=()=>{const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
+ const related=tools.filter(x=>x.cat===t.cat&&x.id!==id).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,6);
+ const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
+ const head=`<div class="tm-head" style="--tc:${col}">${toolIcon(t)}<div><span class="tm-cat">${escapeHtml(catName)}</span><p class="tm-desc">${escapeHtml(t.desc)}</p></div></div>`;
+ const relHTML=related.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${related.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
+ const meta=`<div class="tm-section"><h4>How to use</h4><ol class="tm-steps">${steps}</ol></div>${relHTML}`;
+ if(ui){
+  showModal(t.name,`${head}<div class="tm-panel">${ui.html}</div>${meta}<p class="tm-trust">Runs in your browser. Your data stays on your device.</p>`);
+  ui.init(body);
+ }else{
+  showModal(t.name,`${head}<div class="tm-soon" style="--tc:${col}"><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>This tool is in development. Request it and we will prioritise it for release.</p><button class="btn small" type="button" id="tu-request">Request this tool</button></div>${meta}<p class="tm-trust">Part of the MA22 toolkit.</p>`);
+  tuq(body,"#tu-request").onclick=()=>{saveLocal("ma22-suggestions","Tool request: "+t.name);toast("Request saved. Thank you!")};
+ }
+ applyI18n();
+}
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest("#googleBtn"))return;e.preventDefault();
+ const m=document.getElementById("li-msg")||document.getElementById("su-msg");
+ if(m)m.textContent="Google sign-in will be available once accounts are connected. You can use your email for now.";
+});
+</script>
+
+<script>
+/* ===== Round 9: branded tool view, same-category related tools only, collapsible how-to ===== */
+const TM_RELATED={"gradient-background-maker":["color-palette-generator","banner-maker","poster-maker"],"color-palette-generator":["gradient-background-maker","fancy-font-generator"]};
+const TM_STOP=new Set(["a","an","the","and","for","with","your","any","from","to","of","in","on","by","or","make","tool","create","generate","generator","maker","design","based","use","you","how","into","it","is","at","as","be","this","free","online","quickly","easy"]);
+const tmTokens=s=>s.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2&&!TM_STOP.has(w));
+function tmRelated(t){
+ const explicit=(TM_RELATED[t.id]||[]).map(id=>tools.find(x=>x.id===id)).filter(x=>x&&x.cat===t.cat);
+ if(explicit.length)return explicit.slice(0,4);
+ const mine=new Set(tmTokens(t.name+" "+t.desc));
+ return tools.filter(x=>x.id!==t.id&&x.cat===t.cat)
+  .map(x=>({x,sc:tmTokens(x.name+" "+x.desc).filter(w=>mine.has(w)).length}))
+  .filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc||a.x.name.localeCompare(b.x.name)).slice(0,4).map(o=>o.x);
+}
+const TM_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+function showTool(id){
+ const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
+ const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
+ sh.onclick=()=>{const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
+ const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
+ const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
+ const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol></details>`;
+ const rel=tmRelated(t);
+ const relHTML=rel.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${rel.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
+ const foot=`<div class="tm-trustrow"><span>Free</span><span>No signup</span><span>${ui?"Runs in your browser":"Updates by email"}</span></div>`;
+ if(ui){
+  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}</div>${how}${relHTML}${foot}`);
+  ui.init(body);
+ }else{
+  showModal(t.name,`${banner}<div class="tm-soon" style="--tc:${col}"><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>This tool is in development. Request it and we will prioritise it for release.</p><button class="btn small" type="button" id="tu-request">Request this tool</button></div>${how}${relHTML}${foot}`);
+  tuq(body,"#tu-request").onclick=()=>{saveLocal("ma22-suggestions","Tool request: "+t.name);toast("Request saved. Thank you!")};
+ }
+ applyI18n();
+}
+</script>
+
+<script>
+/* ===== Round 10: recently used, category banner, try example, copy, WhatsApp share, pro tips, usage, shortcut ===== */
+const TM_TIP={image:"Use PNG for graphics with text and JPG for photos.",pdf:"Keep the original file as a backup before you edit or compress.",calculator:"Check the inputs once more; a small typo changes the result a lot.",text:"For very large text, paste it in parts so the page stays fast.",developer:"Format JSON first so you can read it, then minify it.",converter:"Double-check the unit before you copy the value.",ai:"Be specific in your request for better output.",creator:"Keep your text short so it reads well on mobile screens."};
+const TM_SAMPLE={
+"word-counter":{"#tu-a":"MA22 makes everyday work faster. Use free tools for images, PDFs, text and calculators in one place."},
+"case-converter":{"#tu-a":"hello from ma22 tools"},
+"reverse-text":{"#tu-a":"MA22 Tools"},
+"remove-extra-spaces":{"#tu-a":"  Too    many   spaces.  \n\n\n\nNext line  "},
+"average-calculator":{"#tu-a":"4, 8, 15, 15, 23"},
+"bmi":{"#tu-a":"170","#tu-b":"65"},
+"loan":{"#tu-a":"500000","#tu-b":"9.5","#tu-c":"5"},
+"tip-calculator":{"#tu-a":"1200","#tu-b":"10","#tu-c":"3"},
+"discount-calculator":{"#tu-a":"2500","#tu-b":"20"},
+"percentage":{"#tu-a":"25","#tu-b":"200"},
+"compound-interest-calculator":{"#tu-a":"100000","#tu-b":"8","#tu-c":"10","#tu-d":"12"},
+"hashtag-generator":{"#tu-a":"travel nepal mountains"},
+"json-formatter":{"#tu-a":"{\"name\":\"MA22\",\"tools\":200,\"free\":true}"},
+"base64":{"#tu-a":"Hello MA22"},
+"url-encoder":{"#tu-a":"https://ma22.example/search?q=free tools"},
+"character-counter":{"#tu-a":"Sample text to count."},
+"fancy-font-generator":{"#tu-a":"MA22"},
+"lorem-ipsum-generator":{"#tu-a":"2"},
+"temperature":{"#tu-a":"30"},
+"length-converter":{"#tu-a":"5"}
+};
+function tmRecord(id){
+ try{
+  let r=JSON.parse(localStorage.getItem("ma22-recent")||"[]");r=[id,...r.filter(x=>x!==id)].slice(0,6);localStorage.setItem("ma22-recent",JSON.stringify(r));
+  const u=JSON.parse(localStorage.getItem("ma22-usage")||"{}");u[id]=(u[id]||0)+1;localStorage.setItem("ma22-usage",JSON.stringify(u));return u[id];
+ }catch(e){return 1}
+}
+function renderTools(){
+ const favs=getFavs();const order=Object.keys(CN);
+ const list=tools.filter(t=>(activeCategory==="all"||(activeCategory==="fav"?favs.includes(t.id):t.cat===activeCategory))&&(t.name+" "+t.desc+" "+t.cat).toLowerCase().includes(searchTerm))
+  .sort((a,b)=>(a.cat===b.cat?0:order.indexOf(a.cat)-order.indexOf(b.cat))||a.name.localeCompare(b.name));
+ document.getElementById("toolsHeading").textContent=searchTerm?"Search results":activeCategory==="all"?"All tools":activeCategory==="fav"?"Favourites":(CN[activeCategory]||"Tools");
+ document.getElementById("toolsSubheading").textContent=searchTerm?"Tools matching your search.":activeCategory==="fav"?"Your saved tools. Tap the heart to remove.":"Every tool, grouped by category and sorted A to Z.";
+ document.getElementById("toolCount").textContent="200+ tools";
+ if(!list.length){grid.innerHTML=`<div class="empty">${activeCategory==="fav"&&!searchTerm?"No favourites yet. Tap the heart on any tool to save it here.":"No tools found. Try another search."}</div>`;applyI18n();return}
+ let html="";
+ if(activeCategory==="all"&&!searchTerm){
+  const rec=(JSON.parse(localStorage.getItem("ma22-recent")||"[]")).map(id=>tools.find(x=>x.id===id)).filter(Boolean).slice(0,3);
+  if(rec.length)html+=`<div class="recent-row"><h4>Recently used</h4><div class="rel">${rec.map(t=>`<button type="button" data-tool="${t.id}">${escapeHtml(t.name)}</button>`).join("")}</div></div>`;
+ }
+ if(activeCategory!=="all"&&activeCategory!=="fav"&&!searchTerm){
+  html+=`<div class="cat-banner" style="--tc:${TM_CAT[activeCategory]||"#6658e8"}"><strong>${escapeHtml(CN[activeCategory]||"")}</strong><p>${list.length} tools · Free · Runs in your browser</p></div>`;
+ }
+ const g={};list.forEach(t=>{const k=searchTerm?"":activeCategory==="all"?(CN[t.cat]||t.cat):"";(g[k]=g[k]||[]).push(t)});
+ let i=0;
+ html+=Object.keys(g).map(k=>(k?`<h3 class="group-h">${k}</h3>`:"")+g[k].map(t=>card(t,i++)).join("")).join("");
+ grid.innerHTML=html;applyI18n();
+}
+function showTool(id){
+ const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
+ const uses=tmRecord(id);
+ const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
+ const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
+ sh.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
+ const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
+ const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
+ const tip=TM_TIP[t.cat]?`<div class="tm-tip" style="--tc:${col}"><b>Pro tip:</b> ${escapeHtml(TM_TIP[t.cat])}</div>`:"";
+ const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
+ const rel=tmRelated(t);
+ const relHTML=rel.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${rel.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
+ const wa=`<a class="tm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.name+" on MA22: "+url)}">Share on WhatsApp</a>`;
+ const usage=`<p class="tm-usage">Opened ${uses} time${uses>1?"s":""} on this device.</p>`;
+ const foot=`<div class="tm-trustrow"><span>Free</span><span>No signup</span><span>${ui?"Runs in your browser":"Updates by email"}</span></div>`;
+ if(ui){
+  const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
+  const actions=`<div class="tm-actions">${sampleBtn}<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>${wa}</div>`;
+  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${how}${relHTML}${usage}${foot}`);
+  ui.init(body);
+  const tryBtn=tuq(body,"#tm-try");
+  if(tryBtn)tryBtn.onclick=()=>{Object.entries(TM_SAMPLE[id]).forEach(([sel,val])=>{const el=tuq(body,sel);if(el){el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}))}})};
+  const cp=tuq(body,"#tm-copy");
+  cp.onclick=async()=>{const out=tuq(body,"#tu-out");const txt=out?(out.value||out.textContent||"").trim():"";
+   if(!txt){toast("Nothing to copy yet");return}
+   const ok=await copyText(txt);if(ok){cp.textContent="Copied";cp.classList.add("copied-flash");setTimeout(()=>{cp.textContent="Copy result";cp.classList.remove("copied-flash")},1500)}else toast("Could not copy")};
+ }else{
+  showModal(t.name,`${banner}<div class="tm-soon" style="--tc:${col}"><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>This tool is in development. Request it and we will prioritise it for release.</p><button class="btn small" type="button" id="tu-request">Request this tool</button></div>${how}${relHTML}${wa}${usage}${foot}`);
+  tuq(body,"#tu-request").onclick=()=>{saveLocal("ma22-suggestions","Tool request: "+t.name);toast("Request saved. Thank you!")};
+ }
+ applyI18n();
+}
+document.addEventListener("keydown",e=>{
+ if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;
+ const tag=(document.activeElement&&document.activeElement.tagName)||"";
+ if(/INPUT|TEXTAREA|SELECT/.test(tag)||backdrop.classList.contains("show"))return;
+ const s=document.getElementById("searchInput");if(s){e.preventDefault();s.focus()}
+});
+</script>
+
+<script>
+/* ===== Round 11: age layout, banner icon, arrow direction, feedback and rating, SEO meta ===== */
+const TM_STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.6 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+const TM_DEF_TITLE=document.title;
+const TM_DEF_DESC=(document.querySelector('meta[name="description"]')||{}).content||"";
+
+TOOL_UI["age-calculator"]={
+html:`<div class="tu-row"><div class="field"><label for="tu-a">Date of birth</label><input type="date" id="tu-a"></div><div class="field"><label for="tu-b">Calculate age on</label><input type="date" id="tu-b"></div></div>
+<div class="age-hero"><div style="--tc:#2563eb"><span>Your age</span><strong id="ag-main">Select date of birth</strong><small id="ag-sub"></small></div><div style="--tc:#0f766e"><span>Next birthday</span><strong id="ag-nb">—</strong><small>days to go</small></div></div>
+<div class="age-grid"><div><b id="ag-m">—</b><span>Total months</span></div><div><b id="ag-d">—</b><span>Total days</span></div><div><b id="ag-w">—</b><span>Total weeks</span></div><div><b id="ag-h">—</b><span>Total hours</span></div></div>`,
+init(r){
+ const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b");
+ b.value=tuToday();
+ const set=(id,v)=>{tuq(r,id).textContent=v};
+ const run=()=>{
+  if(!a.value){set("#ag-main","Select date of birth");set("#ag-sub","");set("#ag-nb","—");set("#ag-m","—");set("#ag-d","—");set("#ag-w","—");set("#ag-h","—");return}
+  const s=tuDay(a.value),e=tuDay(b.value);
+  if(s>e){set("#ag-main","Check the dates");set("#ag-sub","Date of birth must be before the calculation date.");return}
+  const {y,m,d}=tuYMD(s,e);
+  const days=Math.round((e-s)/86400000);
+  let nx=new Date(e.getFullYear(),s.getMonth(),s.getDate());if(nx<e)nx.setFullYear(e.getFullYear()+1);
+  set("#ag-main",`${y} ${y===1?"year":"years"}`);
+  set("#ag-sub",`${m} ${m===1?"month":"months"} and ${d} ${d===1?"day":"days"}`);
+  set("#ag-nb",tuFmt(Math.round((nx-e)/86400000),0));
+  set("#ag-m",tuFmt(y*12+m,0));
+  set("#ag-d",tuFmt(days,0));
+  set("#ag-w",tuFmt(Math.floor(days/7),0));
+  set("#ag-h",tuFmt(days*24,0));
+ };
+ a.addEventListener("input",run);b.addEventListener("input",run);run();
+}};
+
+function tmFeedback(id){
+ const fb=(JSON.parse(localStorage.getItem("ma22-fb")||"{}"))[id]||"";
+ const rt=(JSON.parse(localStorage.getItem("ma22-rating")||"{}"))[id]||0;
+ const stars=[1,2,3,4,5].map(n=>`<button type="button" class="tm-star${n<=rt?" on":""}" data-star="${n}" aria-label="${n} star${n>1?"s":""}">${TM_STAR}</button>`).join("");
+ return `<div class="tm-section tm-feedback"><h4>Feedback</h4><div class="tm-fb-row"><span>Was this tool helpful?</span><div class="tm-fb-btns"><button type="button" class="tm-fb${fb==="up"?" on":""}" data-fb="up">Yes</button><button type="button" class="tm-fb${fb==="down"?" on":""}" data-fb="down">Not really</button></div></div><div class="tm-fb-row"><span>Rate this tool</span><div class="tm-stars">${stars}</div></div><p class="tm-fb-note">Saved on this device.</p></div>`;
+}
+body.addEventListener("click",e=>{
+ const fb=e.target.closest("[data-fb]");
+ if(fb&&currentToolId){const m=JSON.parse(localStorage.getItem("ma22-fb")||"{}");m[currentToolId]=fb.dataset.fb;localStorage.setItem("ma22-fb",JSON.stringify(m));fb.parentElement.querySelectorAll("[data-fb]").forEach(x=>x.classList.toggle("on",x===fb));toast("Thanks for your feedback");return}
+ const st=e.target.closest("[data-star]");
+ if(st&&currentToolId){const n=+st.dataset.star;const m=JSON.parse(localStorage.getItem("ma22-rating")||"{}");m[currentToolId]=n;localStorage.setItem("ma22-rating",JSON.stringify(m));st.parentElement.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("on",+x.dataset.star<=n));toast("Rating saved")}
+});
+
+function tmSeo(t){
+ document.title=t.name+" | Free online tool | MA22";
+ const m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",t.desc+" Free, fast and runs in your browser.");
+}
+function closeModalSilent(){
+ backdrop.classList.remove("show");body.innerHTML="";document.getElementById("modalShare").hidden=true;
+ document.title=TM_DEF_TITLE;const m=document.querySelector('meta[name="description"]');if(m&&TM_DEF_DESC)m.setAttribute("content",TM_DEF_DESC);
+}
+
+function showTool(id){
+ const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
+ const uses=tmRecord(id);tmSeo(t);
+ const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
+ const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
+ sh.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
+ const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
+ const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
+ const tip=TM_TIP[t.cat]?`<div class="tm-tip" style="--tc:${col}"><b>Pro tip:</b> ${escapeHtml(TM_TIP[t.cat])}</div>`:"";
+ const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
+ const rel=tmRelated(t);
+ const relHTML=rel.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${rel.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
+ const wa=`<a class="tm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.name+" on MA22: "+url)}">Share on WhatsApp</a>`;
+ const usage=`<p class="tm-usage">Opened ${uses} time${uses>1?"s":""} on this device.</p>`;
+ const foot=`<div class="tm-trustrow"><span>Free</span><span>No signup</span><span>${ui?"Runs in your browser":"Updates by email"}</span></div>`;
+ const fb=tmFeedback(id);
+ if(ui){
+  const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
+  const actions=`<div class="tm-actions">${sampleBtn}<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>${wa}</div>`;
+  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${how}${relHTML}${fb}${usage}${foot}`);
+  ui.init(body);
+  const tryBtn=tuq(body,"#tm-try");
+  if(tryBtn)tryBtn.onclick=()=>{Object.entries(TM_SAMPLE[id]).forEach(([sel,val])=>{const el=tuq(body,sel);if(el){el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}))}})};
+  const cp=tuq(body,"#tm-copy");
+  cp.onclick=async()=>{const out=tuq(body,"#tu-out");const txt=out?(out.value||out.textContent||"").trim():"";
+   if(!txt){toast("Nothing to copy yet");return}
+   const ok=await copyText(txt);if(ok){cp.textContent="Copied";cp.classList.add("copied-flash");setTimeout(()=>{cp.textContent="Copy result";cp.classList.remove("copied-flash")},1500)}else toast("Could not copy")};
+ }else{
+  showModal(t.name,`${banner}<div class="tm-soon" style="--tc:${col}"><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>This tool is in development. Request it and we will prioritise it for release.</p><button class="btn small" type="button" id="tu-request">Request this tool</button></div>${how}${relHTML}${fb}${wa}${usage}${foot}`);
+  tuq(body,"#tu-request").onclick=()=>{saveLocal("ma22-suggestions","Tool request: "+t.name);toast("Request saved. Thank you!")};
+ }
+ applyI18n();
+}
+</script>
+
+<script>
+/* ===== Round 12: popular tags on key tools ===== */
+["age-calculator","word-counter","bmi","emoji-picker","hashtag-generator","image-compressor","merge-pdf","compress-pdf"].forEach(id=>{const t=tools.find(x=>x.id===id);if(t&&!t.tag)t.tag="POPULAR"});
+renderTools();
+</script>
+
+<script>
+/* ===== Round 13: feedback with note, notify form, coming-soon polish ===== */
+function tmFeedback(id){
+ const J=k=>JSON.parse(localStorage.getItem(k)||"{}");
+ const fb=J("ma22-fb")[id]||"";const rt=J("ma22-rating")[id]||0;const note=J("ma22-fbtext")[id]||"";
+ const stars=[1,2,3,4,5].map(n=>`<button type="button" class="tm-star${n<=rt?" on":""}" data-star="${n}" aria-label="${n} star${n>1?"s":""}">${TM_STAR}</button>`).join("");
+ return `<div class="tm-section tm-feedback"><h4>Feedback</h4>
+  <div class="tm-fb-row"><span>Is this tool useful?</span><div class="tm-fb-btns"><button type="button" class="tm-fb${fb==="up"?" on":""}" data-fb="up">Yes</button><button type="button" class="tm-fb${fb==="down"?" on":""}" data-fb="down">No</button></div></div>
+  <div class="tm-fb-row"><span>Rate this tool</span><div class="tm-stars">${stars}</div></div>
+  <textarea class="tm-fb-text" id="tm-fb-text" placeholder="Tell us more (optional): what worked, what did not, or what you need next.">${escapeHtml(note)}</textarea>
+  <button class="btn secondary small tm-fb-send" type="button" id="tm-fb-send">Send feedback</button>
+  <p class="tm-fb-saved" id="tm-fb-saved" role="status"></p>
+  <p class="tm-fb-note">Saved on this device for now.</p></div>`;
+}
+body.addEventListener("click",e=>{
+ const send=e.target.closest("#tm-fb-send");
+ if(send&&currentToolId){
+  const ta=tuq(body,"#tm-fb-text");const m=JSON.parse(localStorage.getItem("ma22-fbtext")||"{}");
+  m[currentToolId]=(ta.value||"").trim();localStorage.setItem("ma22-fbtext",JSON.stringify(m));
+  tuq(body,"#tm-fb-saved").textContent=m[currentToolId]?"Thank you. Your feedback is saved.":"Please write a note first, or choose Yes or No above.";
+  return;
+ }
+ const nb=e.target.closest("#tm-notify-btn");
+ if(nb&&currentToolId){
+  const em=(tuq(body,"#tm-notify-mail").value||"").trim();const msg=tuq(body,"#tm-notify-msg");
+  if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent="Please enter a valid email address.";return}
+  saveLocal("ma22-notify",currentToolId+" | "+em);
+  msg.textContent="Done. We will notify you when this tool is ready.";
+ }
+});
+
+function showTool(id){
+ const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
+ const uses=tmRecord(id);tmSeo(t);
+ const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
+ const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
+ sh.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
+ const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
+ const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
+ const tip=TM_TIP[t.cat]?`<div class="tm-tip" style="--tc:${col}"><b>Pro tip:</b> ${escapeHtml(TM_TIP[t.cat])}</div>`:"";
+ const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
+ const rel=tmRelated(t);
+ const relHTML=rel.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${rel.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
+ const wa=`<a class="tm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.name+" on MA22: "+url)}">Share on WhatsApp</a>`;
+ const usage=`<p class="tm-usage">Opened ${uses} time${uses>1?"s":""} on this device.</p>`;
+ const foot=`<div class="tm-trustrow"><span>Free</span><span>No signup</span><span>${ui?"Runs in your browser":"Updates by email"}</span></div>`;
+ const fb=tmFeedback(id);
+ if(ui){
+  const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
+  const actions=`<div class="tm-actions">${sampleBtn}<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>${wa}</div>`;
+  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${how}${relHTML}${fb}${usage}${foot}`);
+  ui.init(body);
+  const tryBtn=tuq(body,"#tm-try");
+  if(tryBtn)tryBtn.onclick=()=>{Object.entries(TM_SAMPLE[id]).forEach(([sel,val])=>{const el=tuq(body,sel);if(el){el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}))}})};
+  const cp=tuq(body,"#tm-copy");
+  cp.onclick=async()=>{const out=tuq(body,"#tu-out");const txt=out?(out.value||out.textContent||"").trim():"";
+   if(!txt){toast("Nothing to copy yet");return}
+   const ok=await copyText(txt);if(ok){cp.textContent="Copied";cp.classList.add("copied-flash");setTimeout(()=>{cp.textContent="Copy result";cp.classList.remove("copied-flash")},1500)}else toast("Could not copy")};
+ }else{
+  showModal(t.name,`${banner}<div class="tm-soon" style="--tc:${col}"><span class="tm-status">In development</span><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>We are building this tool. Request it, or leave your email and we will tell you the day it is ready.</p><button class="btn small" type="button" id="tu-request">Request this tool</button><div class="tm-notify"><input type="email" id="tm-notify-mail" placeholder="you@example.com" aria-label="Email address"><button class="btn small" type="button" id="tm-notify-btn">Notify me</button></div><p class="tm-fb-saved" id="tm-notify-msg" role="status"></p></div>${how}${relHTML}${fb}${wa}${usage}${foot}`);
+  tuq(body,"#tu-request").onclick=()=>{saveLocal("ma22-suggestions","Tool request: "+t.name);toast("Request saved. Thank you!")};
+ }
+ applyI18n();
+}
+</script>
+
+<script>
+/* ===== Round 16: Education, Finance and Office categories ===== */
+Object.assign(CN,{education:"Education",finance:"Finance",office:"Office"});
+Object.assign(TM_CAT,{education:"#0891b2",finance:"#4d7c0f",office:"#475569"});
+Object.assign(TM_STEPS,{
+ education:["Enter your marks or values.","Read the result as you type.","Note or copy the result you need."],
+ finance:["Enter the amounts and rates.","Review the projected result.","Try different values to compare options."],
+ office:["Enter your details.","Your list or result is saved on this device.","Copy or export when you need it."]});
+Object.assign(TM_TIP,{
+ education:"Check your university's grading scale, because conversions vary between institutions.",
+ finance:"These are estimates. Confirm current rates with your bank or adviser before you decide.",
+ office:"Review your lists regularly so they stay accurate."});
+Object.assign(HOWTO,{education:"Enter your values. The result updates as you type.",finance:"Enter your amounts and rates. Results are estimates to help you plan.",office:"Enter your details. Your list is saved on this device."});
+
+tools.push(
+{id:"marks-percentage",name:"Marks Percentage Calculator",desc:"Work out your percentage from marks obtained and total marks.",cat:"education"},
+{id:"cgpa-calculator",name:"CGPA Calculator",desc:"Find your average CGPA from subject grade points.",cat:"education"},
+{id:"pomodoro-timer",name:"Pomodoro Timer",desc:"Study in focused 25-minute sessions with short breaks.",cat:"education"},
+{id:"study-hours-planner",name:"Study Hours Planner",desc:"Plan how many hours a day you need before your exam.",cat:"education"},
+{id:"reading-time-calculator",name:"Reading Time Calculator",desc:"Estimate how long a text takes to read.",cat:"education"},
+{id:"flashcards",name:"Flashcards",desc:"Create flashcards to revise any topic.",cat:"education"},
+{id:"quiz-maker",name:"Quiz Maker",desc:"Build a short quiz for revision or classes.",cat:"education"},
+{id:"sip-calculator",name:"SIP Calculator",desc:"See how monthly investments grow over time.",cat:"finance"},
+{id:"fd-calculator",name:"FD Calculator",desc:"Estimate the maturity value of a fixed deposit.",cat:"finance"},
+{id:"savings-goal-calculator",name:"Savings Goal Calculator",desc:"Find how many months you need to reach a savings target.",cat:"finance"},
+{id:"inflation-calculator",name:"Inflation Calculator",desc:"See how the cost of something may rise over the years.",cat:"finance"},
+{id:"roi-calculator",name:"ROI Calculator",desc:"Calculate return on investment as a percentage.",cat:"finance"},
+{id:"income-tax-estimator",name:"Income Tax Estimator",desc:"Estimate your income tax with a simple slab calculation.",cat:"finance"},
+{id:"salary-breakup",name:"Salary Breakup",desc:"Split your CTC into basic, allowances and deductions.",cat:"finance"},
+{id:"to-do-list",name:"To-Do List",desc:"Keep a simple task list that saves on this device.",cat:"office"},
+{id:"expense-tracker",name:"Expense Tracker",desc:"Record daily expenses and see the total.",cat:"office"},
+{id:"time-zone-converter",name:"Time Zone Converter",desc:"Convert a meeting time across cities and time zones.",cat:"office"},
+{id:"invoice-generator",name:"Invoice Generator",desc:"Create a simple professional invoice for clients.",cat:"office"},
+{id:"meeting-agenda-builder",name:"Meeting Agenda Builder",desc:"Draft a clear agenda for your next meeting.",cat:"office"},
+{id:"project-timeline-planner",name:"Project Timeline Planner",desc:"Plan project phases and deadlines in one view.",cat:"office"}
+);
+
+const EDU_PATH='<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>';
+const FIN_PATH='<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>';
+const OFF_PATH='<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>';
+const catIcon=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const nb=(n,dp=2)=>tuFmt(n,dp);
+const P=(id,sel)=>tuq(body,sel);
+
+/* ----- Education ----- */
+TOOL_UI["marks-percentage"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Marks obtained</label><input type="number" id="tu-a" placeholder="e.g. 432"></div><div class="field"><label for="tu-b">Total marks</label><input type="number" id="tu-b" placeholder="e.g. 500"></div></div><div class="result" id="tu-out">Enter your marks.</div>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),out=tuq(r,"#tu-out");
+  const run=()=>{const o=tuNum(a.value),t=tuNum(b.value);if(!isFinite(o)||!(t>0)||o<0||o>t){out.textContent="Enter marks obtained and a total greater than zero.";return}
+   out.innerHTML=tuStats([[nb(o/t*100)+"%","percentage"],[`${o} / ${t}`,"marks"]])};
+  a.addEventListener("input",run);b.addEventListener("input",run)}};
+
+TOOL_UI["cgpa-calculator"]={html:`<div class="field"><label for="tu-a">Grade points for each subject (comma separated)</label><textarea id="tu-a" placeholder="e.g. 8.2, 7.9, 9.0, 8.5"></textarea></div><div class="result" id="tu-out">Enter your grade points.</div><p class="hint">Approximate. The percentage conversion factor varies by university.</p>`,
+ init(r){const a=tuq(r,"#tu-a"),out=tuq(r,"#tu-out");
+  const run=()=>{const v=a.value.split(/[\s,]+/).map(Number).filter(x=>isFinite(x)&&x>0);
+   if(!v.length){out.textContent="Enter at least one grade point.";return}
+   const avg=v.reduce((x,y)=>x+y,0)/v.length;
+   out.innerHTML=tuStats([[avg.toFixed(2),"CGPA"],[(avg*9.5).toFixed(1)+"%","approx. percentage"],[v.length,"subjects"]])};
+  a.addEventListener("input",run)}};
+
+TOOL_UI["pomodoro-timer"]={html:`<div class="pomo" id="tu-clock">25:00</div><p class="pomo-mode" id="tu-mode">Focus session</p><div class="tm-actions" style="justify-content:center"><button class="btn small" type="button" id="tu-go">Start</button><button class="btn secondary small" type="button" id="tu-min">Reset</button></div>`,
+ init(r){const clock=tuq(r,"#tu-clock"),mode=tuq(r,"#tu-mode"),go=tuq(r,"#tu-go");
+  let left=25*60,work=true,timer=null;
+  const show=()=>{const m=Math.floor(left/60),s=left%60;clock.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")};
+  const stop=()=>{clearInterval(timer);timer=null;go.textContent="Start"};
+  go.onclick=()=>{if(timer){stop();return}go.textContent="Pause";
+   timer=setInterval(()=>{left--;show();if(left<=0){stop();work=!work;left=(work?25:5)*60;mode.textContent=work?"Focus session":"Short break";toast(work?"Break over. Back to focus.":"Session complete. Take a short break.");show()}},1000)};
+  tuq(r,"#tu-min").onclick=()=>{stop();work=true;left=25*60;mode.textContent="Focus session";show()};
+  show()}};
+
+TOOL_UI["study-hours-planner"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Exam date</label><input type="date" id="tu-a"></div><div class="field"><label for="tu-b">Chapters to cover</label><input type="number" id="tu-b" placeholder="e.g. 12"></div></div><div class="field"><label for="tu-c">Hours needed per chapter</label><input type="number" id="tu-c" step="0.5" placeholder="e.g. 3"></div><div class="result" id="tu-out">Enter your exam date and workload.</div>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out");
+  const run=()=>{if(!a.value){out.textContent="Enter your exam date and workload.";return}
+   const days=Math.ceil((tuDay(a.value)-tuDay(tuToday()))/86400000);
+   const ch=tuNum(b.value),hp=tuNum(c.value);if(!(ch>0)||!(hp>0)){out.textContent="Enter the chapters and hours per chapter.";return}
+   if(days<=0){out.textContent="Choose a date in the future.";return}
+   const total=ch*hp;
+   out.innerHTML=tuStats([[days,"days left"],[nb(total,1),"total hours"],[nb(total/days,1),"hours per day"]])};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+TOOL_UI["reading-time-calculator"]={html:`<div class="field"><label for="tu-a">Your text</label><textarea id="tu-a" placeholder="Paste your text here..."></textarea></div><div class="result" id="tu-out">Paste text to see the reading time.</div>`,
+ init(r){const a=tuq(r,"#tu-a"),out=tuq(r,"#tu-out");
+  const run=()=>{const w=a.value.trim()?a.value.trim().split(/\s+/).length:0;if(!w){out.textContent="Paste text to see the reading time.";return}
+   const mins=w/200;out.innerHTML=tuStats([[tuFmt(w,0),"words"],[mins<1?Math.round(mins*60)+" sec":nb(mins,1)+" min","reading time (200 wpm)"]])};
+  a.addEventListener("input",run)}};
+
+/* ----- Finance ----- */
+TOOL_UI["sip-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Monthly investment</label><input type="number" id="tu-a" placeholder="e.g. 5000"></div><div class="field"><label for="tu-b">Expected annual return (%)</label><input type="number" id="tu-b" step="0.1" placeholder="e.g. 12"></div></div><div class="field"><label for="tu-c">Duration (years)</label><input type="number" id="tu-c" placeholder="e.g. 10"></div><div class="result" id="tu-out">Enter the details.</div><p class="hint">Estimate only. Market returns are not guaranteed.</p>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out");
+  const run=()=>{const P=tuNum(a.value),rt=tuNum(b.value),y=tuNum(c.value);if(!(P>0)||!isFinite(rt)||!(y>0)){out.textContent="Enter the monthly amount, return and duration.";return}
+   const i=rt/1200,n=y*12;const fv=P*((Math.pow(1+i,n)-1)/i)*(1+i);const inv=P*n;
+   out.innerHTML=tuStats([[nb(fv,0),"maturity value"],[nb(inv,0),"amount invested"],[nb(fv-inv,0),"estimated gains"]])};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+TOOL_UI["fd-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Deposit amount</label><input type="number" id="tu-a" placeholder="e.g. 100000"></div><div class="field"><label for="tu-b">Interest rate (% per year)</label><input type="number" id="tu-b" step="0.01" placeholder="e.g. 7"></div></div><div class="field"><label for="tu-c">Tenure (years)</label><input type="number" id="tu-c" step="0.5" placeholder="e.g. 3"></div><div class="result" id="tu-out">Enter the details.</div><p class="hint">Assumes quarterly compounding. Your bank's terms may differ.</p>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out");
+  const run=()=>{const P=tuNum(a.value),rt=tuNum(b.value),t=tuNum(c.value);if(!(P>0)||!(rt>=0)||!(t>0)){out.textContent="Enter the deposit, rate and tenure.";return}
+   const A=P*Math.pow(1+rt/400,4*t);out.innerHTML=tuStats([[nb(A,0),"maturity value"],[nb(A-P,0),"interest earned"]])};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+TOOL_UI["savings-goal-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Target amount</label><input type="number" id="tu-a" placeholder="e.g. 300000"></div><div class="field"><label for="tu-b">Already saved</label><input type="number" id="tu-b" placeholder="e.g. 50000"></div></div><div class="field"><label for="tu-c">Monthly saving</label><input type="number" id="tu-c" placeholder="e.g. 10000"></div><div class="result" id="tu-out">Enter your target and monthly saving.</div>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out");
+  const run=()=>{const T=tuNum(a.value),S=tuNum(b.value)||0,M=tuNum(c.value);if(!(T>0)||!(M>0)){out.textContent="Enter your target and monthly saving.";return}
+   const left=T-S;if(left<=0){out.textContent="You have already reached this goal.";return}
+   const months=Math.ceil(left/M);
+   out.innerHTML=tuStats([[`${Math.floor(months/12)}y ${months%12}m`,"time to reach goal"],[months,"months"],[nb(left,0),"still to save"]])};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+TOOL_UI["inflation-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Amount today</label><input type="number" id="tu-a" placeholder="e.g. 10000"></div><div class="field"><label for="tu-b">Average inflation (% per year)</label><input type="number" id="tu-b" step="0.1" placeholder="e.g. 6"></div></div><div class="field"><label for="tu-c">Years</label><input type="number" id="tu-c" placeholder="e.g. 10"></div><div class="result" id="tu-out">Enter the details.</div>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out");
+  const run=()=>{const A=tuNum(a.value),i=tuNum(b.value)/100,y=tuNum(c.value);if(!(A>0)||!isFinite(i)||!(y>=0)){out.textContent="Enter the amount, inflation rate and years.";return}
+   const future=A*Math.pow(1+i,y),worth=A/Math.pow(1+i,y);
+   out.innerHTML=tuStats([[nb(future,0),"cost in future"],[nb(worth,0),"today's value of the amount"]])};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+TOOL_UI["roi-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Amount invested</label><input type="number" id="tu-a" placeholder="e.g. 50000"></div><div class="field"><label for="tu-b">Final value</label><input type="number" id="tu-b" placeholder="e.g. 65000"></div></div><div class="result" id="tu-out">Enter the invested and final values.</div>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),out=tuq(r,"#tu-out");
+  const run=()=>{const c=tuNum(a.value),f=tuNum(b.value);if(!(c>0)||!isFinite(f)){out.textContent="Enter the invested and final values.";return}
+   out.innerHTML=tuStats([[nb((f-c)/c*100)+"%","ROI"],[nb(f-c,0),"profit or loss"]])};
+  a.addEventListener("input",run);b.addEventListener("input",run)}};
+
+/* ----- Office ----- */
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+TOOL_UI["to-do-list"]={html:`<div class="tu-actions"><input type="text" id="tu-a" placeholder="Add a task and press Add" style="flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit"><button class="btn small" type="button" id="tu-go">Add</button></div><div class="list-box" id="tu-list"></div><div class="tm-sum"><span>Tasks</span><b id="tu-count"></b></div><p class="hint">Saved on this device.</p>`,
+ init(r){const inp=tuq(r,"#tu-a"),list=tuq(r,"#tu-list"),count=tuq(r,"#tu-count");
+  const render=()=>{const items=ls("ma22-todo",[]);
+   list.innerHTML=items.length?items.map((it,i)=>`<div class="list-item${it.done?" done":""}"><input type="checkbox" data-i="${i}" ${it.done?"checked":""} aria-label="Mark done"><span>${escapeHtml(it.t)}</span><button type="button" data-del="${i}" aria-label="Delete">Delete</button></div>`).join(""):`<p class="hint">No tasks yet. Add your first task above.</p>`;
+   count.textContent=`${items.filter(x=>x.done).length} of ${items.length} done`};
+  const add=()=>{const v=inp.value.trim();if(!v)return;const items=ls("ma22-todo",[]);items.push({t:v,done:false});lsSet("ma22-todo",items);inp.value="";render()};
+  tuq(r,"#tu-go").onclick=add;inp.addEventListener("keydown",e=>{if(e.key==="Enter")add()});
+  list.onclick=e=>{const d=e.target.closest("[data-del]");const items=ls("ma22-todo",[]);
+   if(d){items.splice(+d.dataset.del,1);lsSet("ma22-todo",items);render();return}};
+  list.onchange=e=>{const c=e.target.closest("[data-i]");if(!c)return;const items=ls("ma22-todo",[]);items[+c.dataset.i].done=c.checked;lsSet("ma22-todo",items);render()};
+  render()}};
+
+TOOL_UI["expense-tracker"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Description</label><input type="text" id="tu-a" placeholder="e.g. Lunch"></div><div class="field"><label for="tu-b">Amount</label><input type="number" id="tu-b" placeholder="e.g. 250"></div></div><div class="tu-actions"><select id="tu-c" style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit"><option>Food</option><option>Travel</option><option>Bills</option><option>Shopping</option><option>Other</option></select><button class="btn small" type="button" id="tu-go">Add expense</button></div><div class="list-box" id="tu-list"></div><div class="tm-sum"><span>Total</span><b id="tu-total">0</b></div><p class="hint">Saved on this device.</p>`,
+ init(r){const d=tuq(r,"#tu-a"),amt=tuq(r,"#tu-b"),cat=tuq(r,"#tu-c"),list=tuq(r,"#tu-list"),total=tuq(r,"#tu-total");
+  const render=()=>{const items=ls("ma22-expenses",[]);const sum=items.reduce((x,y)=>x+y.a,0);
+   list.innerHTML=items.length?items.map((it,i)=>`<div class="list-item"><span>${escapeHtml(it.d)} <small style="color:var(--muted)">· ${escapeHtml(it.c)}</small></span><b>${nb(it.a,0)}</b><button type="button" data-del="${i}" aria-label="Delete">Delete</button></div>`).join(""):`<p class="hint">No expenses yet.</p>`;
+   total.textContent=nb(sum,0)};
+  const add=()=>{const v=tuNum(amt.value);const desc=d.value.trim()||cat.value;if(!(v>0)){toast("Enter a valid amount");return}
+   const items=ls("ma22-expenses",[]);items.push({d:desc,a:v,c:cat.value});lsSet("ma22-expenses",items);d.value="";amt.value="";render()};
+  tuq(r,"#tu-go").onclick=add;
+  list.onclick=e=>{const x=e.target.closest("[data-del]");if(!x)return;const items=ls("ma22-expenses",[]);items.splice(+x.dataset.del,1);lsSet("ma22-expenses",items);render()};
+  render()}};
+
+TOOL_UI["time-zone-converter"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Meeting time</label><input type="time" id="tu-a"></div><div class="field"><label for="tu-b">Time zone of this time</label><select id="tu-b"><option value="Asia/Kathmandu">Nepal (Kathmandu)</option><option value="Asia/Kolkata" selected>India (Kolkata)</option><option value="Asia/Dubai">UAE (Dubai)</option><option value="Europe/London">UK (London)</option><option value="America/New_York">US East (New York)</option><option value="America/Los_Angeles">US West (Los Angeles)</option><option value="Asia/Tokyo">Japan (Tokyo)</option><option value="Australia/Sydney">Australia (Sydney)</option></select></div></div><div class="list-box" id="tu-list"></div>`,
+ init(r){const t=tuq(r,"#tu-a"),base=tuq(r,"#tu-b"),list=tuq(r,"#tu-list");
+  const ZONES=["Asia/Kathmandu","Asia/Kolkata","Asia/Dubai","Europe/London","America/New_York","America/Los_Angeles","Asia/Tokyo","Australia/Sydney"];
+  const off=(zone,date)=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:zone,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(date);const g=k=>+p.find(x=>x.type===k).value;
+   return Date.UTC(g("year"),g("month")-1,g("day"),g("hour"),g("minute"),g("second"))-(date.getTime()-date.getMilliseconds())};
+  const run=()=>{if(!t.value){list.innerHTML=`<p class="hint">Choose a meeting time to see it in each zone.</p>`;return}
+   const [h,mi]=t.value.split(":").map(Number);
+   const now=new Date();const p=new Intl.DateTimeFormat("en-US",{timeZone:base.value,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(now);
+   const g=k=>+p.find(x=>x.type===k).value;
+   const guess=Date.UTC(g("year"),g("month")-1,g("day"),h,mi);
+   const utc=guess-off(base.value,new Date(guess));
+   list.innerHTML=ZONES.map(z=>{const s=new Date(utc).toLocaleString("en-US",{timeZone:z,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    return `<div class="list-item"><span>${z.replace(/_/g," ")}</span><b>${s}</b></div>`}).join("")};
+  t.addEventListener("input",run);base.addEventListener("change",run);
+  const n=new Date();t.value=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");run()}};
+
+/* Pills for the three new categories */
+document.querySelectorAll(".category").forEach(b=>{});
+(function(){
+ const pills=[["education","Education","Study and grades",EDU_PATH],["finance","Finance","Money and planning",FIN_PATH],["office","Office","Work and daily tasks",OFF_PATH]];
+ const creator=document.querySelector('.category[data-category="creator"]');
+ let anchor=creator;
+ pills.forEach(([k,n,s,p])=>{
+  if(document.querySelector(`.category[data-category="${k}"]`))return;
+  const b=document.createElement("button");b.className="category";b.dataset.category=k;
+  b.innerHTML=`<span class="cat-icon">${catIcon(p)}</span><strong>${n}</strong><small>${s}</small>`;
+  anchor.insertAdjacentElement("afterend",b);anchor=b;
+ });
+})();
+renderTools();
+</script>
+
+<script>
+/* ===== Round 17: working features (local now, database later) ===== */
+const dlFile=(name,type,text)=>{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+const yrTable=(rows,h1,h2,h3)=>`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${h1}</th><th>${h2}</th><th>${h3}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+
+/* ----- Finance: year-by-year tables ----- */
+TOOL_UI["sip-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Monthly investment</label><input type="number" id="tu-a" placeholder="e.g. 5000"></div><div class="field"><label for="tu-b">Expected annual return (%)</label><input type="number" id="tu-b" step="0.1" placeholder="e.g. 12"></div></div><div class="field"><label for="tu-c">Duration (years)</label><input type="number" id="tu-c" placeholder="e.g. 10"></div><div class="result" id="tu-out">Enter the details.</div><div id="tu-table"></div><p class="hint">Estimate only. Market returns are not guaranteed.</p>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out"),tb=tuq(r,"#tu-table");
+  const run=()=>{const P=tuNum(a.value),rt=tuNum(b.value),y=tuNum(c.value);if(!(P>0)||!isFinite(rt)||!(y>0)){out.textContent="Enter the monthly amount, return and duration.";tb.innerHTML="";return}
+   const i=rt/1200,n=Math.round(y*12);const fvAt=m=>P*((Math.pow(1+i,m)-1)/i)*(1+i);
+   const fv=fvAt(n),inv=P*n;
+   out.innerHTML=tuStats([[nb(fv,0),"maturity value"],[nb(inv,0),"amount invested"],[nb(fv-inv,0),"estimated gains"]]);
+   const rows=[];for(let k=1;k<=Math.min(Math.round(y),30);k++){rows.push([k,nb(P*12*k,0),nb(fvAt(k*12),0)])}
+   tb.innerHTML=`<h4 style="margin:14px 0 0;font-size:13px;color:var(--muted)">YEAR BY YEAR</h4>`+yrTable(rows,"Year","Invested","Value")};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+TOOL_UI["fd-calculator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Deposit amount</label><input type="number" id="tu-a" placeholder="e.g. 100000"></div><div class="field"><label for="tu-b">Interest rate (% per year)</label><input type="number" id="tu-b" step="0.01" placeholder="e.g. 7"></div></div><div class="field"><label for="tu-c">Tenure (years)</label><input type="number" id="tu-c" step="1" placeholder="e.g. 3"></div><div class="result" id="tu-out">Enter the details.</div><div id="tu-table"></div><p class="hint">Assumes quarterly compounding. Your bank's terms may differ.</p>`,
+ init(r){const a=tuq(r,"#tu-a"),b=tuq(r,"#tu-b"),c=tuq(r,"#tu-c"),out=tuq(r,"#tu-out"),tb=tuq(r,"#tu-table");
+  const run=()=>{const P=tuNum(a.value),rt=tuNum(b.value),t=tuNum(c.value);if(!(P>0)||!(rt>=0)||!(t>0)){out.textContent="Enter the deposit, rate and tenure.";tb.innerHTML="";return}
+   const A=P*Math.pow(1+rt/400,4*t);out.innerHTML=tuStats([[nb(A,0),"maturity value"],[nb(A-P,0),"interest earned"]]);
+   const rows=[];for(let k=1;k<=Math.min(Math.round(t),30);k++){const v=P*Math.pow(1+rt/400,4*k);rows.push([k,nb(v,0),nb(v-P,0)])}
+   tb.innerHTML=`<h4 style="margin:14px 0 0;font-size:13px;color:var(--muted)">YEAR BY YEAR</h4>`+yrTable(rows,"Year","Value","Interest")};
+  [a,b,c].forEach(el=>el.addEventListener("input",run))}};
+
+/* ----- Office: Expense tracker with CSV download ----- */
+TOOL_UI["expense-tracker"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">Description</label><input type="text" id="tu-a" placeholder="e.g. Lunch"></div><div class="field"><label for="tu-b">Amount</label><input type="number" id="tu-b" placeholder="e.g. 250"></div></div><div class="tu-actions"><select id="tu-c" style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit"><option>Food</option><option>Travel</option><option>Bills</option><option>Shopping</option><option>Other</option></select><button class="btn small" type="button" id="tu-go">Add expense</button><button class="btn secondary small" type="button" id="tu-csv">Download CSV</button></div><div class="list-box" id="tu-list"></div><div class="tm-sum"><span>Total</span><b id="tu-total">0</b></div><p class="hint">Saved on this device. Multi-device sync comes with accounts.</p>`,
+ init(r){const d=tuq(r,"#tu-a"),amt=tuq(r,"#tu-b"),cat=tuq(r,"#tu-c"),list=tuq(r,"#tu-list"),total=tuq(r,"#tu-total");
+  const items=()=>ls("ma22-expenses",[]);
+  const render=()=>{const it=items();const sum=it.reduce((x,y)=>x+y.a,0);
+   list.innerHTML=it.length?it.map((x,i)=>`<div class="list-item"><span>${escapeHtml(x.d)} <small style="color:var(--muted)">· ${escapeHtml(x.c)}</small></span><b>${nb(x.a,0)}</b><button type="button" data-del="${i}" aria-label="Delete">Delete</button></div>`).join(""):`<p class="hint">No expenses yet.</p>`;
+   total.textContent=nb(sum,0)};
+  const add=()=>{const v=tuNum(amt.value);const desc=d.value.trim()||cat.value;if(!(v>0)){toast("Enter a valid amount");return}
+   const it=items();it.push({d:desc,a:v,c:cat.value});lsSet("ma22-expenses",it);d.value="";amt.value="";render()};
+  tuq(r,"#tu-go").onclick=add;
+  tuq(r,"#tu-csv").onclick=()=>{const it=items();if(!it.length){toast("No expenses to download");return}
+   const q=s=>`"${String(s).replace(/"/g,'""')}"`;
+   const csv=["Description,Category,Amount",...it.map(x=>[q(x.d),q(x.c),x.a].join(","))].join("\n");
+   dlFile("ma22-expenses.csv","text/csv",csv)};
+  list.onclick=e=>{const x=e.target.closest("[data-del]");if(!x)return;const it=items();it.splice(+x.dataset.del,1);lsSet("ma22-expenses",it);render()};
+  render()}};
+
+/* ----- Office: Invoice generator (download as HTML, print to PDF) ----- */
+TOOL_UI["invoice-generator"]={html:`<div class="tu-row"><div class="field"><label for="tu-a">From (your business)</label><input type="text" id="tu-a" placeholder="Business name"></div><div class="field"><label for="tu-b">To (client)</label><input type="text" id="tu-b" placeholder="Client name"></div></div>
+<div class="tu-row"><div class="field"><label for="tu-c">Invoice number</label><input type="text" id="tu-c" value="INV-001"></div><div class="field"><label for="tu-d">Date</label><input type="date" id="tu-d"></div></div>
+<div class="field"><label>Items</label><div class="inv-row"><input type="text" id="it-d0" placeholder="Description"><input type="number" id="it-q0" placeholder="Qty"><input type="number" id="it-r0" placeholder="Rate"></div><div class="inv-row"><input type="text" id="it-d1" placeholder="Description"><input type="number" id="it-q1" placeholder="Qty"><input type="number" id="it-r1" placeholder="Rate"></div><div class="inv-row"><input type="text" id="it-d2" placeholder="Description"><input type="number" id="it-q2" placeholder="Qty"><input type="number" id="it-r2" placeholder="Rate"></div></div>
+<div class="field"><label for="tu-e">Tax (%)</label><input type="number" id="tu-e" value="0"></div>
+<div class="result" id="tu-out">Fill in the items to see the total.</div><div class="tm-actions"><button class="btn small" type="button" id="tu-go">Download invoice</button></div><p class="hint">Open the downloaded file and choose Print, then Save as PDF.</p>`,
+ init(r){tuq(r,"#tu-d").value=tuToday();
+  const rows=()=>[0,1,2].map(i=>({d:tuq(r,"#it-d"+i).value.trim(),q:tuNum(tuq(r,"#it-q"+i).value)||0,rt:tuNum(tuq(r,"#it-r"+i).value)||0})).filter(x=>x.d&&(x.q>0||x.rt>0));
+  const totals=()=>{const it=rows();const sub=it.reduce((s,x)=>s+x.q*x.rt,0);const tax=sub*((tuNum(tuq(r,"#tu-e").value)||0)/100);return{it,sub,tax,total:sub+tax}};
+  const run=()=>{const t=totals();tuq(r,"#tu-out").innerHTML=t.it.length?tuStats([[nb(t.sub,2),"subtotal"],[nb(t.tax,2),"tax"],[nb(t.total,2),"total due"]]):"Fill in the items to see the total."};
+  r.querySelectorAll("input").forEach(el=>el.addEventListener("input",run));
+  tuq(r,"#tu-go").onclick=()=>{const t=totals();if(!t.it.length){toast("Add at least one item");return}
+   const v=id=>escapeHtml(tuq(r,id).value.trim());
+   const lines=t.it.map(x=>`<tr><td>${escapeHtml(x.d)}</td><td style="text-align:right">${x.q}</td><td style="text-align:right">${nb(x.rt,2)}</td><td style="text-align:right">${nb(x.q*x.rt,2)}</td></tr>`).join("");
+   const html=`<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${v("#tu-c")}</title><style>body{font-family:Arial,sans-serif;color:#1f2937;max-width:760px;margin:32px auto;padding:0 20px}.top{display:flex;justify-content:space-between;border-bottom:3px solid #475569;padding-bottom:14px}h1{margin:0;color:#475569;font-size:28px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:10px;border-bottom:1px solid #e5e7eb;font-size:14px}th{text-align:left;background:#f1f4f8}.tot{margin-top:18px;text-align:right;font-size:15px}.tot b{font-size:18px}.foot{margin-top:40px;font-size:12px;color:#6b7280}@media print{body{margin:0}}</style></head><body>
+<div class="top"><div><h1>INVOICE</h1><div>${v("#tu-c")}</div></div><div style="text-align:right"><b>${v("#tu-a")}</b><div>Date: ${escapeHtml(tuq(r,"#tu-d").value)}</div></div></div>
+<p><b>Billed to:</b><br>${v("#tu-b")}</p>
+<table><thead><tr><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">Amount</th></tr></thead><tbody>${lines}</tbody></table>
+<div class="tot">Subtotal: ${nb(t.sub,2)}<br>Tax (${escapeHtml(tuq(r,"#tu-e").value||0)}%): ${nb(t.tax,2)}<br><b>Total due: ${nb(t.total,2)}</b></div>
+<div class="foot">Created with MA22 Invoice Generator.</div></body></html>`;
+   dlFile(`invoice-${(tuq(r,"#tu-c").value||"001").replace(/[^\w-]/g,"")}.html`,"text/html",html)};
+ }};
+
+/* ----- Office: Meeting agenda builder ----- */
+TOOL_UI["meeting-agenda-builder"]={html:`<div class="field"><label for="tu-a">Meeting title</label><input type="text" id="tu-a" placeholder="e.g. Weekly team sync"></div>${[0,1,2,3,4].map(i=>`<div class="ag-row"><input type="text" id="ag-t${i}" placeholder="Agenda item ${i+1}"><input type="number" id="ag-m${i}" placeholder="Minutes"></div>`).join("")}<div class="result" id="tu-out">Add agenda items to see the plan.</div><div class="tm-actions"><button class="btn small" type="button" id="tu-go">Copy agenda</button></div>`,
+ init(r){const out=tuq(r,"#tu-out");
+  const build=()=>{const items=[0,1,2,3,4].map(i=>({t:tuq(r,"#ag-t"+i).value.trim(),m:tuNum(tuq(r,"#ag-m"+i).value)||0})).filter(x=>x.t);
+   if(!items.length){out.textContent="Add agenda items to see the plan.";return null}
+   const total=items.reduce((s,x)=>s+x.m,0);
+   let clock=0;const lines=items.map((x,i)=>{const s=clock;clock+=x.m;return `${i+1}. ${x.t}${x.m?` (${x.m} min)`:""}`});
+   out.innerHTML=tuStats([[items.length,"items"],[total+" min","total time"]])+`<div style="margin-top:10px;font-size:14px;white-space:pre-line">${escapeHtml(lines.join("\n"))}</div>`;
+   const title=tuq(r,"#tu-a").value.trim()||"Meeting";
+   return `${title}\n\n${lines.join("\n")}\n\nTotal: ${total} min`};
+  r.querySelectorAll("input").forEach(el=>el.addEventListener("input",build));build();
+  tuq(r,"#tu-go").onclick=async()=>{const txt=build();if(!txt){toast("Add agenda items first");return}const ok=await copyText(txt);toast(ok?"Agenda copied":"Could not copy")}}};
+
+/* ----- Education: Flashcards (Leitner boxes) ----- */
+const FC_GAP=[1,2,4,8,16];
+TOOL_UI["flashcards"]={html:`<div class="field"><label for="tu-a">Question (front)</label><input type="text" id="tu-a" placeholder="e.g. Capital of Nepal?"></div><div class="field"><label for="tu-b">Answer (back)</label><input type="text" id="tu-b" placeholder="e.g. Kathmandu"></div><div class="tm-actions"><button class="btn small" type="button" id="tu-go">Add card</button><button class="btn secondary small" type="button" id="fc-study">Study due cards</button></div><div id="fc-area"></div><p class="hint">Cards you know come back less often. Saved on this device.</p>`,
+ init(r){const area=tuq(r,"#fc-area");let queue=[],cur=null;
+  const cards=()=>ls("ma22-cards",[]);const save=c=>lsSet("ma22-cards",c);
+  const dueCount=()=>cards().filter(c=>c.due<=tuToday()).length;
+  const showStudy=()=>{queue=cards().filter(c=>c.due<=tuToday());cur=null;next()};
+  const next=()=>{if(!queue.length){area.innerHTML=`<div class="fc-face"><div>No cards due right now.<br><small style="text-transform:none;letter-spacing:0">Add cards or come back later.</small></div></div>`;return}
+   cur=queue.shift();area.innerHTML=`<div class="fc-face"><div><small>Question · ${queue.length+1} left</small>${escapeHtml(cur.f)}</div></div><div class="tm-actions" style="justify-content:center"><button class="btn small" type="button" id="fc-reveal">Show answer</button></div>`};
+  r.addEventListener("click",e=>{
+   if(e.target.closest("#fc-study")){showStudy();return}
+   if(e.target.closest("#fc-reveal")&&cur){area.innerHTML=`<div class="fc-face"><div><small>Answer</small>${escapeHtml(cur.b)}</div></div><div class="tm-actions" style="justify-content:center"><button class="btn secondary small" type="button" id="fc-again">Again</button><button class="btn small" type="button" id="fc-got">Got it</button></div>`;return}
+   const rate=(ok)=>{if(!cur)return;const all=cards();const c=all.find(x=>x.id===cur.id);if(c){c.box=ok?Math.min(5,c.box+1):1;const gap=ok?FC_GAP[c.box-1]:0;const d=new Date(tuDay(tuToday()).getTime()+gap*86400000);c.due=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;save(all)}next()};
+   if(e.target.closest("#fc-got"))rate(true);
+   if(e.target.closest("#fc-again"))rate(false);
+  });
+  tuq(r,"#tu-go").onclick=()=>{const f=tuq(r,"#tu-a").value.trim(),b=tuq(r,"#tu-b").value.trim();if(!f||!b){toast("Enter both sides of the card");return}
+   const all=cards();all.push({id:Date.now(),f,b,box:1,due:tuToday()});save(all);tuq(r,"#tu-a").value="";tuq(r,"#tu-b").value="";
+   area.innerHTML=`<p class="hint">Saved. You have ${all.length} card${all.length>1?"s":""}, ${dueCount()} due today.</p>`};
+ }};
+
+/* ----- Education: Quiz maker ----- */
+TOOL_UI["quiz-maker"]={html:`<div class="field"><label for="tu-a">Question</label><input type="text" id="tu-a" placeholder="e.g. What is 7 x 8?"></div><div class="qz-opt" style="cursor:default"><input type="radio" name="qc" value="0" checked>&nbsp;<input type="text" id="qo0" placeholder="Option 1" style="flex:1"></div><div class="qz-opt" style="cursor:default"><input type="radio" name="qc" value="1">&nbsp;<input type="text" id="qo1" placeholder="Option 2" style="flex:1"></div><div class="qz-opt" style="cursor:default"><input type="radio" name="qc" value="2">&nbsp;<input type="text" id="qo2" placeholder="Option 3" style="flex:1"></div><div class="qz-opt" style="cursor:default"><input type="radio" name="qc" value="3">&nbsp;<input type="text" id="qo3" placeholder="Option 4" style="flex:1"></div><p class="hint">Select the radio button beside the correct answer.</p><div class="tm-actions"><button class="btn small" type="button" id="tu-go">Add question</button><button class="btn secondary small" type="button" id="qz-take">Take quiz</button></div><div id="qz-area"></div>`,
+ init(r){const area=tuq(r,"#qz-area");const qs=()=>ls("ma22-quiz",[]);
+  tuq(r,"#tu-go").onclick=()=>{const q=tuq(r,"#tu-a").value.trim();const o=[0,1,2,3].map(i=>tuq(r,"#qo"+i).value.trim());const c=+(r.querySelector('input[name="qc"]:checked')||{value:0}).value;
+   if(!q||o.filter(Boolean).length<2||!o[c]){toast("Add a question, at least two options, and the correct answer");return}
+   const all=qs();all.push({q,o,c});lsSet("ma22-quiz",all);tuq(r,"#tu-a").value="";[0,1,2,3].forEach(i=>tuq(r,"#qo"+i).value="");
+   area.innerHTML=`<p class="hint">Saved. The quiz now has ${all.length} question${all.length>1?"s":""}.</p>`};
+  tuq(r,"#qz-take").onclick=()=>{const all=qs();if(!all.length){area.innerHTML=`<p class="hint">Add a question first.</p>`;return}
+   let i=0,score=0;const ans=[];
+   const draw=()=>{const q=all[i];area.innerHTML=`<div class="qz-q">${i+1}. ${escapeHtml(q.q)}</div>`+q.o.map((t,k)=>t?`<label class="qz-opt"><input type="radio" name="qa" value="${k}"> ${escapeHtml(t)}</label>`:"").join("")+`<div class="tm-actions"><button class="btn small" type="button" id="qz-next">${i<all.length-1?"Next":"Finish"}</button></div>`};
+   area.onclick=e=>{if(!e.target.closest("#qz-next"))return;const sel=area.querySelector('input[name="qa"]:checked');if(!sel){toast("Choose an answer");return}
+    if(+sel.value===all[i].c)score++;ans.push(+sel.value);i++;
+    if(i<all.length)draw();else area.innerHTML=tuStats([[`${score} / ${all.length}`,"score"],[Math.round(score/all.length*100)+"%","accuracy"]])+`<p class="hint">Well done. Take it again to improve.</p>`};
+   draw()}}};
+
+/* ----- Converter: Unit converter (weight and volume) ----- */
+const UNITS={weight:{kg:1,g:0.001,lb:0.45359237,oz:0.0283495231},volume:{L:1,mL:0.001,"US gal":3.78541,"US cup":0.236588}};
+tools.push({id:"unit-converter",name:"Unit Converter",desc:"Convert weight and volume units in one place.",cat:"converter"});
+TOOL_UI["unit-converter"]={html:`<div class="field"><label for="tu-a">Type</label><select id="tu-a"><option value="weight">Weight</option><option value="volume">Volume</option></select></div><div class="field"><label for="tu-v">Value</label><input type="number" id="tu-v" value="1"></div><div class="tu-row"><div class="field"><label for="tu-b">From</label><select id="tu-b"></select></div><div class="field"><label for="tu-c">To</label><select id="tu-c"></select></div></div><div class="result" id="tu-out"></div>`,
+ init(r){const type=tuq(r,"#tu-a"),v=tuq(r,"#tu-v"),from=tuq(r,"#tu-b"),to=tuq(r,"#tu-c"),out=tuq(r,"#tu-out");
+  const fill=()=>{const keys=Object.keys(UNITS[type.value]);from.innerHTML=keys.map(k=>`<option>${k}</option>`).join("");to.innerHTML=keys.map((k,i)=>`<option${i===1?" selected":""}>${k}</option>`).join("");run()};
+  const run=()=>{const x=tuNum(v.value);if(!isFinite(x)){out.textContent="Enter a number.";return}const U=UNITS[type.value];
+   out.innerHTML=tuStats([[nb(x*U[from.value]/U[to.value],6),to.value]])};
+  type.addEventListener("change",fill);[v,from,to].forEach(el=>el.addEventListener("input",run));[from,to].forEach(el=>el.addEventListener("change",run));fill()}};
+
+renderTools();
+</script>
+
+<script>
+/* ===== Round 18: each new tool gets its own icon ===== */
+Object.assign(FG,{
+"marks-percentage":'<circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M19 5L5 19"/>',
+"cgpa-calculator":'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',
+"pomodoro-timer":'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/>',
+"study-hours-planner":'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+"reading-time-calculator":'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
+"flashcards":'<rect x="5" y="3" width="14" height="10" rx="2"/><path d="M3 7v10a2 2 0 0 0 2 2h12"/>',
+"quiz-maker":'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
+"sip-calculator":'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.5 3-1.5s3 .7 3 1.7-1.4 1.4-3 1.8-3 .8-3 1.8 1.3 1.7 3 1.7 3-.5 3-1.5"/>',
+"fd-calculator":'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+"savings-goal-calculator":'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+"inflation-calculator":'<path d="M12 3v18M7 8l5-5 5 5"/><path d="M4 21h16"/>',
+"roi-calculator":'<circle cx="12" cy="12" r="9"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/>',
+"income-tax-estimator":'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+"salary-breakup":'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>',
+"to-do-list":'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+"expense-tracker":'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+"time-zone-converter":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+"invoice-generator":'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+"meeting-agenda-builder":'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 15c1.6.6 2.6 2.2 3 5"/>',
+"project-timeline-planner":'<path d="M3 3v18"/><path d="M6 6h9M6 12h12M6 18h7"/>',
+"unit-converter":'<path d="M12 3v18M4 21h16M5 7h14"/><path d="M5 7l-2 6h4zM19 7l-2 6h4z"/>',
+"background-changer":'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/>'
+});
+tools.forEach(t=>{if(FG[t.id])t.glyph=t.id});
+renderTools();
+</script>
+
+<script>
+/* ===== Round 19: remove duplicate tool entries (keep the one that has a working view) ===== */
+(function(){
+ const byKey={};
+ tools.forEach((t,i)=>{const k=(t.name+"|"+t.cat).toLowerCase();(byKey[k]=byKey[k]||[]).push(i)});
+ const drop=new Set();
+ Object.values(byKey).forEach(idx=>{if(idx.length<2)return;
+  const keep=idx.find(i=>TOOL_UI[tools[i].id])??idx[0];
+  idx.forEach(i=>{if(i!==keep)drop.add(i)});
+ });
+ for(let i=tools.length-1;i>=0;i--){if(drop.has(i))tools.splice(i,1)}
+ renderTools();
+})();
 </script>
 
 </body>
