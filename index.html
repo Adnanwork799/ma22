@@ -642,6 +642,39 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:480px){.inv-row,.ag-row{grid-template-columns:1fr}}
 </style>
 
+
+<style id="ma22-professional-polish">
+.tm-modal-body,.tool-modal-body{padding-bottom:14px!important}
+.tm-banner{margin-bottom:12px!important;padding:12px 14px!important;border-radius:14px!important}
+.tm-panel{margin-top:0!important;gap:12px!important}
+.tm-how{margin-top:10px!important}
+.tm-compact-related,.tm-feedback-later{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tm-compact-related>summary,.tm-feedback-later>summary{padding:11px 13px;cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:var(--muted)}
+.tm-compact-related>summary::-webkit-details-marker,.tm-feedback-later>summary::-webkit-details-marker{display:none}
+.tm-compact-related .rel{padding:0 12px 12px;display:flex;gap:7px;flex-wrap:wrap}
+.tm-compact-related .rel button{font-size:11px;padding:6px 9px}
+.tm-feedback-later>.tm-feedback{margin:0;padding:0 12px 12px;border:0}
+.ma22-sharebar{display:flex;justify-content:flex-end;gap:8px;margin:8px 0 2px}
+.ma22-share-icon{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.ma22-share-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ma22-share-icon:hover{color:var(--primary);border-color:var(--primary)}
+.ma22-pdf-workspace{display:grid;gap:12px}
+.ma22-pdf-card,.ma22-pdf-preview{padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.ma22-pdf-kicker{font-size:10px;font-weight:800;letter-spacing:1.1px;color:var(--muted);margin-bottom:7px}
+.ma22-pdf-card h3{margin:0 0 5px;font-size:17px;color:var(--text)}
+.ma22-pdf-muted{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.ma22-pdf-workspace .field{margin-top:10px}
+.ma22-pdf-workspace textarea{min-height:170px!important}
+.ma22-pdf-preview{background:var(--surface2);min-height:130px}
+#pdf-preview-title{font-size:20px;font-weight:800;line-height:1.25;padding-bottom:8px;border-bottom:3px solid #6047D8;color:var(--text)}
+#pdf-preview-subtitle,#pdf-preview-author{font-size:11px;color:var(--muted);margin-top:7px}
+#pdf-preview-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.65;color:var(--text);max-height:180px;overflow:auto;margin-top:10px}
+.ma22-pdf-export{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ma22-pdf-export .hint{flex:1 1 150px}
+.ma22-pdf-workspace input[type=file]{font-size:12px;max-width:100%}
+@media(max-width:560px){.tm-modal-body{padding:12px!important}.ma22-pdf-card,.ma22-pdf-preview{padding:12px}.ma22-pdf-export{align-items:stretch}.ma22-pdf-export .btn{width:100%}.ma22-sharebar{justify-content:flex-start}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -1872,8 +1905,7 @@ function showTool(id){
  const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
  const uses=tmRecord(id);
  const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
- const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
- sh.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const sh=document.getElementById("modalShare");sh.hidden=true;sh.onclick=null;
  const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
  const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
  const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
@@ -1967,23 +1999,20 @@ function showTool(id){
  const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
  const uses=tmRecord(id);tmSeo(t);
  const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
- const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
- sh.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const sh=document.getElementById("modalShare");sh.hidden=true;sh.onclick=null;
  const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
  const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
  const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
  const tip=TM_TIP[t.cat]?`<div class="tm-tip" style="--tc:${col}"><b>Pro tip:</b> ${escapeHtml(TM_TIP[t.cat])}</div>`:"";
  const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
  const rel=tmRelated(t);
- const relHTML=rel.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${rel.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
- const wa=`<a class="tm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.name+" on MA22: "+url)}">Share on WhatsApp</a>`;
- const usage=`<p class="tm-usage">Opened ${uses} time${uses>1?"s":""} on this device.</p>`;
- const foot=`<div class="tm-trustrow"><span>Free</span><span>No signup</span><span>${ui?"Runs in your browser":"Updates by email"}</span></div>`;
- const fb=tmFeedback(id);
+ const relHTML=(rel.length && !["create-pdf","pdf-pages","rotate-pdf","merge-pdf"].includes(id))?`<details class="tm-compact-related"><summary>Related tools</summary><div class="rel">${rel.slice(0,3).map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></details>`:"";
+ const shareBar=`<div class="ma22-sharebar" aria-label="Share this tool"><button type="button" class="ma22-share-icon" data-share="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.6 1.4-.4.4-1.1.7-1.8.6-1-.1-2.3-.7-3.6-1.8-1.1-.9-2-2.1-2.3-3.1-.3-.9 0-1.7.3-2.2Z"/></svg></button><button type="button" class="ma22-share-icon" data-share="instagram" aria-label="Share using Instagram or another app" title="Instagram / Share"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></button></div>`;
+ const fb=`<details class="tm-feedback-later"><summary>Give feedback</summary>${tmFeedback(id)}</details>`;
  if(ui){
   const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
-  const actions=`<div class="tm-actions">${sampleBtn}<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>${wa}</div>`;
-  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${how}${relHTML}${fb}${usage}${foot}`);
+  const actions=`<div class="tm-actions">${sampleBtn}${id==="create-pdf"?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
+  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${shareBar}${how}${relHTML}${fb}`);
   ui.init(body);
   const tryBtn=tuq(body,"#tm-try");
   if(tryBtn)tryBtn.onclick=()=>{Object.entries(TM_SAMPLE[id]).forEach(([sel,val])=>{const el=tuq(body,sel);if(el){el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}))}})};
@@ -2040,23 +2069,20 @@ function showTool(id){
  const t=tools.find(x=>x.id===id);if(!t)return;currentToolId=id;
  const uses=tmRecord(id);tmSeo(t);
  const url=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
- const sh=document.getElementById("modalShare");sh.innerHTML=LINK_SVG;sh.hidden=false;sh.setAttribute("aria-label","Copy link to this tool");
- sh.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url));else toast(url)};
+ const sh=document.getElementById("modalShare");sh.hidden=true;sh.onclick=null;
  const ui=TOOL_UI[id];const col=TM_CAT[t.cat]||"#6658e8";const catName=CN[t.cat]||"Tools";
  const banner=`<div class="tm-banner" style="--tc:${col}"><span class="tm-cat-pill">${escapeHtml(catName)}</span><div class="tm-banner-body">${toolIcon(t)}<p>${escapeHtml(t.desc)}</p></div></div>`;
  const steps=(TM_STEPS[t.cat]||["Use the options below.","Results update as you work.","Copy or download the result."]).map((s,i)=>`<li><span>${i+1}</span>${escapeHtml(s)}</li>`).join("");
  const tip=TM_TIP[t.cat]?`<div class="tm-tip" style="--tc:${col}"><b>Pro tip:</b> ${escapeHtml(TM_TIP[t.cat])}</div>`:"";
  const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
  const rel=tmRelated(t);
- const relHTML=rel.length?`<div class="tm-section"><h4>Related tools</h4><div class="rel">${rel.map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></div>`:"";
- const wa=`<a class="tm-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.name+" on MA22: "+url)}">Share on WhatsApp</a>`;
- const usage=`<p class="tm-usage">Opened ${uses} time${uses>1?"s":""} on this device.</p>`;
- const foot=`<div class="tm-trustrow"><span>Free</span><span>No signup</span><span>${ui?"Runs in your browser":"Updates by email"}</span></div>`;
- const fb=tmFeedback(id);
+ const relHTML=(rel.length && !["create-pdf","pdf-pages","rotate-pdf","merge-pdf"].includes(id))?`<details class="tm-compact-related"><summary>Related tools</summary><div class="rel">${rel.slice(0,3).map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></details>`:"";
+ const shareBar=`<div class="ma22-sharebar" aria-label="Share this tool"><button type="button" class="ma22-share-icon" data-share="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.6 1.4-.4.4-1.1.7-1.8.6-1-.1-2.3-.7-3.6-1.8-1.1-.9-2-2.1-2.3-3.1-.3-.9 0-1.7.3-2.2Z"/></svg></button><button type="button" class="ma22-share-icon" data-share="instagram" aria-label="Share using Instagram or another app" title="Instagram / Share"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></button></div>`;
+ const fb=`<details class="tm-feedback-later"><summary>Give feedback</summary>${tmFeedback(id)}</details>`;
  if(ui){
   const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
-  const actions=`<div class="tm-actions">${sampleBtn}<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>${wa}</div>`;
-  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${how}${relHTML}${fb}${usage}${foot}`);
+  const actions=`<div class="tm-actions">${sampleBtn}${id==="create-pdf"?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
+  showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${shareBar}${how}${relHTML}${fb}`);
   ui.init(body);
   const tryBtn=tuq(body,"#tm-try");
   if(tryBtn)tryBtn.onclick=()=>{Object.entries(TM_SAMPLE[id]).forEach(([sel,val])=>{const el=tuq(body,sel);if(el){el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}))}})};
@@ -2065,9 +2091,16 @@ function showTool(id){
    if(!txt){toast("Nothing to copy yet");return}
    const ok=await copyText(txt);if(ok){cp.textContent="Copied";cp.classList.add("copied-flash");setTimeout(()=>{cp.textContent="Copy result";cp.classList.remove("copied-flash")},1500)}else toast("Could not copy")};
  }else{
-  showModal(t.name,`${banner}<div class="tm-soon" style="--tc:${col}"><span class="tm-status">In development</span><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>We are building this tool. Request it, or leave your email and we will tell you the day it is ready.</p><button class="btn small" type="button" id="tu-request">Request this tool</button><div class="tm-notify"><input type="email" id="tm-notify-mail" placeholder="you@example.com" aria-label="Email address"><button class="btn small" type="button" id="tm-notify-btn">Notify me</button></div><p class="tm-fb-saved" id="tm-notify-msg" role="status"></p></div>${how}${relHTML}${fb}${wa}${usage}${foot}`);
+  showModal(t.name,`${banner}<div class="tm-soon" style="--tc:${col}"><span class="tm-status">In development</span><div class="tm-soon-ic">${TM_CLOCK}</div><h3>Coming soon</h3><p>We are building this tool. Request it to help us prioritise it.</p><button class="btn small" type="button" id="tu-request">Request this tool</button></div>${shareBar}${how}${relHTML}${fb}`);
   tuq(body,"#tu-request").onclick=()=>{saveLocal("ma22-suggestions","Tool request: "+t.name);toast("Request saved. Thank you!")};
  }
+ body.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",async()=>{
+  const shareUrl=location.origin+location.pathname+"#/tool/"+encodeURIComponent(id);
+  if(b.dataset.share==="whatsapp"){window.open("https://wa.me/?text="+encodeURIComponent(t.name+" on MA22: "+shareUrl),"_blank","noopener");return}
+  if(navigator.share){try{await navigator.share({title:t.name+" · MA22",text:t.desc,url:shareUrl})}catch(e){}}
+  else if(navigator.clipboard){try{await navigator.clipboard.writeText(shareUrl);toast("Link copied. You can share it on Instagram or any app.")}catch(e){toast(shareUrl)}}
+  else toast(shareUrl);
+ }));
  applyI18n();
 }
 </script>
@@ -2686,73 +2719,75 @@ function qrEncode(text){
 
 </script>
 <script>
-/* MA22 Professional PDF Creator - first PDF-suite activation */
+/* MA22 Professional PDF Creator + PDF utility suite */
 (function(){
- const t=tools.find(x=>x.id==='create-pdf');
- if(!t) return;
- t.future=false; t.tag='NEW';
- t.desc='Create a clean, professionally formatted PDF document in your browser.';
- const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const addTool=(id,name,desc,kind)=>{let t=tools.find(x=>x.id===id);if(!t){t={id,name,desc,cat:'pdf',kind};tools.push(t)}t.future=false;t.desc=desc;};
+ addTool('create-pdf','Create PDF','Create branded, professionally formatted PDF documents.','pdf-create');
+ addTool('pdf-pages','PDF Page Counter','Count pages in a PDF file instantly.','pdf-info');
+ addTool('merge-pdf','Merge PDF','Combine multiple PDF files into one document.','pdf-merge');
+ addTool('rotate-pdf','Rotate PDF Pages','Rotate all pages or selected pages in a PDF.','pdf-rotate');
+ const loadPdfLib=()=>new Promise((resolve,reject)=>{
+  if(window.PDFLib)return resolve(window.PDFLib);
+  const old=document.querySelector('script[data-ma22-pdflib]');
+  if(old){old.addEventListener('load',()=>window.PDFLib?resolve(window.PDFLib):reject(new Error('PDF engine did not initialise.')),{once:true});old.addEventListener('error',()=>reject(new Error('Could not load the PDF engine. Check your connection.')),{once:true});return;}
+  const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';sc.async=true;sc.dataset.ma22Pdflib='1';sc.onload=()=>window.PDFLib?resolve(window.PDFLib):reject(new Error('PDF engine did not initialise.'));sc.onerror=()=>reject(new Error('Could not load the PDF engine. Check your connection.'));document.head.appendChild(sc);
+ });
+ const fileAsBytes=async f=>new Uint8Array(await f.arrayBuffer());
+ const saveBytes=(bytes,name,type='application/pdf')=>{const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)};
  TOOL_UI['create-pdf']={
-  html:`<div class="ma22-pdf-workspace" style="display:grid;gap:16px">
-   <div style="padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface2)">
-    <div style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px">Document setup</div>
-    <div style="font-size:19px;font-weight:800;margin-bottom:5px">Create a professional PDF</div>
-    <div class="hint">Add your content and export a clean, multi-page document. Files are generated on your device.</div>
-   </div>
-   <div class="tu-row"><div class="field"><label for="pdf-title">Document title</label><input id="pdf-title" maxlength="120" placeholder="e.g. Project Proposal"></div><div class="field"><label for="pdf-author">Author / Company</label><input id="pdf-author" maxlength="80" placeholder="Your name or company"></div></div>
-   <div class="field"><label for="pdf-subtitle">Subtitle (optional)</label><input id="pdf-subtitle" maxlength="160" placeholder="A short description"></div>
-   <div class="field"><label for="pdf-content">Document content</label><textarea id="pdf-content" rows="12" placeholder="Write or paste your document here..." style="min-height:220px"></textarea><div class="hint" id="pdf-count">0 words · 0 characters</div></div>
-   <div class="tu-row"><div class="field"><label for="pdf-size">Page size</label><select id="pdf-size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div><div class="field"><label for="pdf-layout">Layout</label><select id="pdf-layout"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
-   <div class="tu-row"><div class="field"><label for="pdf-filename">File name</label><input id="pdf-filename" maxlength="80" value="ma22-document" placeholder="document-name"></div><div class="field"><label for="pdf-style">Document style</label><select id="pdf-style"><option value="professional">Professional</option><option value="minimal">Minimal</option></select></div></div>
-   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" id="pdf-create" type="button">Create PDF</button><span class="hint" id="pdf-status" role="status">Ready to create your document.</span></div>
-   <div class="hint" style="padding:12px;border:1px solid var(--line);border-radius:12px">Tip: Use clear section headings and leave a blank line between paragraphs for a more polished document.</div>
+  html:`<div class="ma22-pdf-workspace">
+   <section class="ma22-pdf-card"><div class="ma22-pdf-kicker">DOCUMENT DESIGNER</div><h3>Build a polished PDF</h3><p class="ma22-pdf-muted">Create a clean, branded document. Your file is generated in this browser.</p>
+    <div class="tu-row"><div class="field"><label for="pdf-title">Document title</label><input id="pdf-title" maxlength="120" placeholder="e.g. Business Proposal"></div><div class="field"><label for="pdf-author">Company / Author</label><input id="pdf-author" maxlength="80" placeholder="Company name"></div></div>
+    <div class="field"><label for="pdf-subtitle">Subtitle</label><input id="pdf-subtitle" maxlength="160" placeholder="Short description (optional)"></div>
+    <div class="field"><label for="pdf-content">Document content</label><textarea id="pdf-content" rows="10" placeholder="# Executive Summary&#10;&#10;Write your document here...&#10;&#10;## Our Services&#10;Add details, bullet points and sections." style="min-height:180px"></textarea><div class="hint" id="pdf-count">0 words · 0 characters</div></div>
+   </section>
+   <section class="ma22-pdf-card"><div class="ma22-pdf-kicker">BRAND & STYLE</div>
+    <div class="tu-row"><div class="field"><label for="pdf-logo">Company logo</label><input id="pdf-logo" type="file" accept="image/png,image/jpeg"></div><div class="field"><label for="pdf-accent">Brand colour</label><input id="pdf-accent" type="color" value="#6047D8" style="height:44px;padding:4px;width:100%"></div></div>
+    <div class="tu-row"><div class="field"><label for="pdf-template">Document template</label><select id="pdf-template"><option value="corporate">Corporate</option><option value="minimal">Minimal</option><option value="elegant">Elegant</option><option value="creative">Creative</option></select></div><div class="field"><label for="pdf-style">Typography</label><select id="pdf-style"><option value="professional">Professional</option><option value="minimal">Minimal</option></select></div></div>
+    <div class="tu-row"><div class="field"><label for="pdf-size">Page size</label><select id="pdf-size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div><div class="field"><label for="pdf-layout">Orientation</label><select id="pdf-layout"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
+    <div class="field"><label for="pdf-filename">File name</label><input id="pdf-filename" maxlength="80" value="ma22-document" placeholder="document-name"></div>
+   </section>
+   <div class="ma22-pdf-preview"><div class="ma22-pdf-kicker">LIVE CONTENT PREVIEW</div><div id="pdf-preview-title">Your document title</div><p id="pdf-preview-subtitle">Your subtitle will appear here</p><div id="pdf-preview-author">Company / Author</div><div class="ma22-preview-rule"></div><div id="pdf-preview-body">Your document content preview will appear here as you type.</div></div>
+   <div class="ma22-pdf-export"><button class="btn" id="pdf-create" type="button">Download PDF</button><span class="hint" id="pdf-status" role="status" aria-live="polite">Ready when you are.</span></div>
   </div>`,
   init(root){
-   const q=s=>root.querySelector(s),content=q('#pdf-content'),count=q('#pdf-count'),btn=q('#pdf-create'),status=q('#pdf-status');
-   content.addEventListener('input',()=>{const v=content.value.trim();count.textContent=(v?v.split(/\s+/).length:0)+' words · '+content.value.length+' characters'});
-   const load=()=>new Promise((resolve,reject)=>{
-    if(window.jspdf&&window.jspdf.jsPDF)return resolve(window.jspdf.jsPDF);
-    const old=document.querySelector('script[data-ma22-jspdf]');
-    if(old){old.addEventListener('load',()=>resolve(window.jspdf.jsPDF),{once:true});old.addEventListener('error',()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.')),{once:true});return}
-    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';s.async=true;s.dataset.ma22Jspdf='1';s.onload=()=>window.jspdf&&window.jspdf.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error('PDF engine did not initialise.'));s.onerror=()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.'));document.head.appendChild(s);
-   });
+   const q=s=>root.querySelector(s),content=q('#pdf-content'),count=q('#pdf-count'),btn=q('#pdf-create'),status=q('#pdf-status');let logoData=null,busy=false;
+   const update=()=>{const v=content.value.trim();count.textContent=(v?v.split(/\s+/).length:0)+' words · '+content.value.length+' characters';q('#pdf-preview-title').textContent=q('#pdf-title').value.trim()||'Your document title';q('#pdf-preview-subtitle').textContent=q('#pdf-subtitle').value.trim()||'Your subtitle will appear here';q('#pdf-preview-author').textContent=q('#pdf-author').value.trim()||'Company / Author';q('#pdf-preview-body').textContent=v||'Your document content preview will appear here as you type.';q('#pdf-preview-title').style.borderColor=q('#pdf-accent').value;};
+   ['#pdf-content','#pdf-title','#pdf-subtitle','#pdf-author','#pdf-accent'].forEach(sel=>q(sel).addEventListener('input',update));update();
+   q('#pdf-logo').addEventListener('change',()=>{const f=q('#pdf-logo').files[0];logoData=null;if(!f){status.textContent='Logo removed.';return}if(!/^image\/(png|jpeg)$/.test(f.type)||f.size>3*1024*1024){q('#pdf-logo').value='';status.textContent='Choose a PNG, JPG or WebP logo under 3 MB.';return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;status.textContent='Logo added.'};reader.onerror=()=>status.textContent='Could not read this logo file.';reader.readAsDataURL(f)});
    btn.addEventListener('click',async()=>{
-    const title=q('#pdf-title').value.trim()||'Untitled Document',author=q('#pdf-author').value.trim(),subtitle=q('#pdf-subtitle').value.trim(),text=content.value.trim();
-    if(!text){status.textContent='Please add document content first.';content.focus();return}
-    btn.disabled=true;status.textContent='Preparing your PDF…';
+    if(busy)return;const text=content.value.trim();if(!text){status.textContent='Please enter document content first.';content.focus();return}
+    busy=true;btn.disabled=true;btn.textContent='Preparing PDF…';status.textContent='Creating your PDF. Please wait…';
     try{
-     const JsPDF=await load();const doc=new JsPDF({orientation:q('#pdf-layout').value,unit:'mm',format:q('#pdf-size').value});
-     const w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight(),m=20,style=q('#pdf-style').value;
-     const ink=style==='minimal'?[35,43,55]:[29,39,57],accent=style==='minimal'?[90,100,115]:[94,67,204];
-     const line=(y)=>{doc.setDrawColor(225,229,237);doc.setLineWidth(.3);doc.line(m,y,w-m,y)};
-     doc.setProperties({title,author:author||'MA22',subject:subtitle||title,creator:'MA22 Smart Suite'});
-     let y=27;
-     doc.setFillColor(...accent);doc.rect(0,0,w,5,'F');
-     doc.setFont('helvetica','bold');doc.setTextColor(...ink);doc.setFontSize(23);
-     const titleLines=doc.splitTextToSize(title,w-2*m);doc.text(titleLines,m,y);y+=titleLines.length*10+2;
-     if(subtitle){doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(105,113,128);const sl=doc.splitTextToSize(subtitle,w-2*m);doc.text(sl,m,y);y+=sl.length*5.5+3}
-     if(author){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(115,123,137);doc.text(author,m,y);y+=7}
-     line(y);y+=10;
+     const JsPDF=await new Promise((resolve,reject)=>{if(window.jspdf?.jsPDF)return resolve(window.jspdf.jsPDF);const old=document.querySelector('script[data-ma22-jspdf]');if(old){old.addEventListener('load',()=>window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error('PDF engine failed to start.')),{once:true});old.addEventListener('error',()=>reject(new Error('Could not load the PDF engine.')),{once:true});return}const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';sc.async=true;sc.dataset.ma22Jspdf='1';sc.onload=()=>window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error('PDF engine failed to start.'));sc.onerror=()=>reject(new Error('Could not load the PDF engine. Check your connection.'));document.head.appendChild(sc)});
+     const title=q('#pdf-title').value.trim()||'Untitled Document',author=q('#pdf-author').value.trim(),subtitle=q('#pdf-subtitle').value.trim(),accent=q('#pdf-accent').value,template=q('#pdf-template').value;
+     const rgb=[parseInt(accent.slice(1,3),16),parseInt(accent.slice(3,5),16),parseInt(accent.slice(5,7),16)];
+     const doc=new JsPDF({orientation:q('#pdf-layout').value,unit:'mm',format:q('#pdf-size').value});const w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight(),m=19;
+     const ink=template==='minimal'?[39,48,61]:template==='elegant'?[49,43,57]:[30,39,57];const muted=[105,114,128];
+     doc.setProperties({title,author:author||'MA22 Smart Suite',subject:subtitle||title,creator:'MA22 Smart Suite'});
+     let y=26;doc.setFillColor(...rgb);doc.rect(0,0,w,4,'F');
+     if(logoData){try{const fmt=logoData.startsWith('data:image/png')?'PNG':'JPEG';doc.addImage(logoData,fmt,w-m-25,10,25,18,'ma22logo','FAST')}catch(e){console.warn('Logo skipped',e)}}
+     doc.setFont('helvetica','bold');doc.setTextColor(...ink);doc.setFontSize(22);const tl=doc.splitTextToSize(title,w-2*m-(logoData?28:0));doc.text(tl,m,y);y+=tl.length*9+2;
+     if(subtitle){doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(...muted);const sl=doc.splitTextToSize(subtitle,w-2*m);doc.text(sl,m,y);y+=sl.length*5.2+3}
+     if(author){doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...rgb);doc.text(author,m,y);y+=7}
+     doc.setDrawColor(...rgb);doc.setLineWidth(.6);doc.line(m,y,w-m,y);y+=9;
      const blocks=text.replace(/\r/g,'').split(/\n\s*\n/);
-     for(const block of blocks){const raw=block.trim();if(!raw)continue;
-      const heading=/^(#{1,3})\s+(.+)$/.exec(raw);
-      if(heading){const level=heading[1].length;const label=heading[2].replace(/[*_`]/g,'');const size=level===1?16:level===2?13:11;
-       if(y>h-m-18){doc.addPage();y=24}y+=3;doc.setFont('helvetica','bold');doc.setFontSize(size);doc.setTextColor(...ink);const lines=doc.splitTextToSize(label,w-2*m);doc.text(lines,m,y);y+=lines.length*(size*.42)+5;continue;
-      }
-      const isBullet=/^([-*+] |\d+[.)] )/.test(raw);const body=raw.split('\n').map(s=>s.replace(/^\s*([-*+] |\d+[.)] )/, '• ').replace(/\*\*(.*?)\*\*/g,'$1').replace(/[`*_]/g,''));
-      doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(55,64,79);
-      for(const para of body){const lines=doc.splitTextToSize(para,w-2*m-(isBullet?3:0));const step=5.4;
-       for(const ln of lines){if(y>h-m-12){doc.addPage();y=22}doc.text(ln,m+(isBullet?3:0),y);y+=step;}
-      }y+=4;
+     for(const block of blocks){const raw=block.trim();if(!raw)continue;const heading=/^(#{1,3})\s+(.+)$/.exec(raw);
+      if(heading){const level=heading[1].length,label=heading[2].replace(/[*_`]/g,'');const size=level===1?15:level===2?12.5:10.5;if(y>h-m-20){doc.addPage();y=23}y+=2;doc.setFont('helvetica','bold');doc.setFontSize(size);doc.setTextColor(...(level===1?rgb:ink));const lines=doc.splitTextToSize(label,w-2*m);doc.text(lines,m,y);y+=lines.length*(size*.43)+4;continue}
+      const linesRaw=raw.split('\n');for(const para of linesRaw){const bullet=/^\s*([-*+] |\d+[.)] )/.test(para);const clean=para.replace(/^\s*([-*+] |\d+[.)] )/,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/[`*_]/g,'');doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(52,61,75);const lines=doc.splitTextToSize((bullet?'•  ':'')+clean,w-2*m);for(const line of lines){if(y>h-m-13){doc.addPage();y=22}doc.text(line,m,y);y+=5.1}}y+=3;
      }
-     const pages=doc.getNumberOfPages();for(let p=1;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(135,142,154);doc.text('Created with MA22 Smart Suite',m,h-10);doc.text(`${p} / ${pages}`,w-m,h-10,{align:'right'});}
-     let filename=q('#pdf-filename').value.trim().replace(/\.pdf$/i,'').replace(/[^a-z0-9-_ ]/gi,'').trim()||'ma22-document';doc.save(filename+'.pdf');status.textContent='Your PDF has been created and downloaded.';
+     const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setDrawColor(225,229,236);doc.line(m,h-15,w-m,h-15);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130,138,150);doc.text('MA22 Smart Suite',m,h-9);doc.text(`${i} / ${pages}`,w-m,h-9,{align:'right'})}
+     const filename=q('#pdf-filename').value.trim().replace(/\.pdf$/i,'').replace(/[^a-z0-9-_ ]/gi,'').trim()||'ma22-document';doc.save(filename+'.pdf');status.textContent='PDF created. Check your Downloads folder.';btn.textContent='Download PDF';
     }catch(e){console.error('MA22 PDF Creator',e);status.textContent=e.message||'Could not create the PDF. Please try again.'}
-    finally{btn.disabled=false}
+    finally{busy=false;btn.disabled=false;btn.textContent='Download PDF'}
    });
   }
  };
+ const fileTool=(id,title,desc,mode)=>({html:`<div class="ma22-pdf-card"><div class="ma22-pdf-kicker">PDF WORKSPACE</div><h3>${title}</h3><p class="ma22-pdf-muted">${desc}</p><div class="field"><label for="${id}-file">Select PDF file${mode==='merge'?'s':''}</label><input id="${id}-file" type="file" accept="application/pdf" ${mode==='merge'?'multiple':''}></div>${mode==='rotate'?`<div class="tu-row"><div class="field"><label for="${id}-angle">Rotation</label><select id="${id}-angle"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></div><div class="field"><label for="${id}-pages">Pages</label><input id="${id}-pages" placeholder="All pages or e.g. 1,3,5"></div></div>`:''}<div class="ma22-pdf-export"><button class="btn" id="${id}-run" type="button">${mode==='info'?'Count pages':mode==='merge'?'Merge PDFs':'Rotate and download'}</button><span class="hint" id="${id}-status" role="status">Choose your PDF file to begin.</span></div></div>`,init(root){const q=s=>root.querySelector(s),input=q('#'+id+'-file'),btn=q('#'+id+'-run'),status=q('#'+id+'-status');btn.addEventListener('click',async()=>{const files=[...input.files];if(!files.length){status.textContent='Please select a PDF file.';return}if(mode==='merge'&&files.length<2){status.textContent='Select at least two PDF files.';return}btn.disabled=true;status.textContent='Processing PDF…';try{const {PDFDocument,degrees}=await loadPdfLib();if(mode==='info'){const pdf=await PDFDocument.load(await fileAsBytes(files[0]));status.textContent=`This PDF contains ${pdf.getPageCount()} page${pdf.getPageCount()===1?'':'s'}.`;return}if(mode==='merge'){const out=await PDFDocument.create();for(const f of files){const src=await PDFDocument.load(await fileAsBytes(f));const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(pg=>out.addPage(pg))}const bytes=await out.save();saveBytes(bytes,'ma22-merged.pdf');status.textContent=`Merged ${files.length} PDFs. Check your Downloads folder.`;return}const pdf=await PDFDocument.load(await fileAsBytes(files[0]));const pages=pdf.getPages(),angle=Number(q('#'+id+'-angle').value),spec=(q('#'+id+'-pages').value||'').trim();let indexes=pages.map((_,i)=>i);if(spec){const wanted=spec.split(',').map(x=>Number(x.trim())-1);if(wanted.some(n=>!Number.isInteger(n)||n<0||n>=pages.length))throw new Error('Enter valid page numbers, for example 1,3,5.');indexes=[...new Set(wanted)]}indexes.forEach(i=>{const pg=pages[i];pg.setRotation(degrees((pg.getRotation().angle+angle)%360))});const bytes=await pdf.save();saveBytes(bytes,'ma22-rotated.pdf');status.textContent=`Rotated ${indexes.length} page${indexes.length===1?'':'s'}. Check your Downloads folder.`}catch(e){console.error(e);status.textContent=e.message||'Could not process this PDF. It may be password-protected or damaged.'}finally{btn.disabled=false}})}});
+ TOOL_UI['pdf-pages']=fileTool('pdf-pages','PDF Page Counter','Upload a PDF to see its exact page count.','info');
+ TOOL_UI['merge-pdf']=fileTool('merge-pdf','Merge PDF','Select two or more PDF files and combine them in order.','merge');
+ TOOL_UI['rotate-pdf']=fileTool('rotate-pdf','Rotate PDF Pages','Rotate every page or specify pages such as 1,3,5.','rotate');
+ if(!tools.some(t=>t.id==='rotate-pdf'))tools.push({id:'rotate-pdf',name:'Rotate PDF Pages',desc:'Rotate pages in a PDF document.',cat:'pdf'});
  if(typeof renderTools==='function')renderTools();
 })();
 
