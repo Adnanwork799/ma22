@@ -2549,12 +2549,64 @@ function qrEncode(text){
 <script>
 /* ===== MA22 Firebase layer: real signup/login, Google sign-in, cloud-saved favourites ===== */
 (async function(){
- const C={apiKey:"AIzaSyAkRPYiCcf_lBKG6oRattzZA8YMujUxu-I",authDomain:"ma22-d21cc.firebaseapp.com",projectId:"ma22-d21cc",storageBucket:"ma22-d21cc.firebasestorage.app",messagingSenderId:"976056235213",appId:"1:976056235213:web:36d2fd8ba7979c3adaa584",measurementId:"G-Z7KWGSYYM9"}; /* PASTE_FIREBASE_CONFIG_HERE */
+ const C={apiKey:"AIzaSyAkRPYiCcf_lBKG6oRattzZA8YMujUxu-I",authDomain:"ma22-d21cc.firebaseapp.com",projectId:"ma22-d21cc",storageBucket:"ma22-d21cc.firebasestorage.app",messagingSenderId:"976056235213",appId:"1:976056235213:web:36d2fd8ba7979c3adaa584"}; /* PASTE_FIREBASE_CONFIG_HERE */
  if(!C.apiKey||!C.projectId)return; /* until config is pasted, the site behaves exactly as before */
- const B="https://www.gstatic.com/firebasejs/10.14.1/";
- let A,Au,Fs;
- try{[A,Au,Fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")])}catch(e){console.warn("Firebase failed to load",e);return}
- const app=A.initializeApp(C),auth=Au.getAuth(app),db=Fs.getFirestore(app),$=id=>document.getElementById(id);
+ const B="https://www.gstatic.com/firebasejs/13.4.0/";
+ let A,Au,Fs,AC,AI;
+ try{[A,Au,Fs,AC,AI]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js"),import(B+"firebase-app-check.js"),import(B+"firebase-ai.js")])}catch(e){console.warn("Firebase services failed to load",e);return}
+ const app=A.initializeApp(C);
+ /* App Check must be initialized before Auth, Firestore and AI Logic. */
+ let appCheck=null;
+ try{appCheck=AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider("6Lehj0YuAAAAALpLinimnRzN9uQi8sQ6k7btvdJi"),isTokenAutoRefreshEnabled:true})}
+ catch(e){console.error("Firebase App Check initialization failed",e)}
+ const auth=Au.getAuth(app),db=Fs.getFirestore(app),$=id=>document.getElementById(id);
+ /* Firebase AI Logic: Gemini Developer API backend. */
+ const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});
+ const model=AI.getGenerativeModel(ai,{model:"gemini-3.5-flash-lite"});
+ async function askAI(promptText){
+  const prompt=String(promptText||"").trim();
+  if(!prompt)throw new Error("Please enter some text first.");
+  const result=await model.generateContent(prompt);
+  const answer=result&&result.response&&result.response.text?result.response.text():"";
+  if(!answer)throw new Error("The AI returned an empty response. Please try again.");
+  return answer;
+ }
+ window.askAI=askAI;
+ const aiToolSpecs={
+  "ai-writer":{task:"write",label:"What would you like to write?",placeholder:"Describe your topic, audience and key points...",instruction:"Write a polished, useful draft based on the user's request."},
+  "ai-summarizer":{task:"summarize",label:"Text to summarize",placeholder:"Paste the text you want summarized...",instruction:"Summarize the supplied text accurately. Preserve key facts and do not invent details."},
+  "ai-rewriter":{task:"rewrite",label:"Text to rewrite",placeholder:"Paste the text you want rewritten...",instruction:"Rewrite the supplied text while preserving its original meaning."},
+  "ai-seo":{task:"seo",label:"Page or article topic",placeholder:"Describe your page, product or article...",instruction:"Create SEO title options, a compelling meta description, and relevant keywords."},
+  "ai-translator":{task:"translate",label:"Text to translate",placeholder:"Paste the text you want translated...",instruction:"Translate the supplied text naturally and accurately into the requested target language."},
+  "prompt-builder":{task:"prompt",label:"What do you want the prompt to achieve?",placeholder:"Describe the task, role, context and desired result...",instruction:"Build a detailed, reusable prompt with role, context, task, constraints and output format."}
+ };
+ Object.entries(aiToolSpecs).forEach(([id,spec])=>{
+  TOOL_UI[id]={
+   html:`<div class="field"><label for="ma22-ai-input">${spec.label}</label><textarea id="ma22-ai-input" placeholder="${spec.placeholder.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" required></textarea></div>
+   ${id==="ai-translator"?'<div class="field"><label for="ma22-ai-language">Translate into</label><input id="ma22-ai-language" type="text" placeholder="e.g. English, Urdu, Arabic" value="English"></div>':""}
+   ${["ai-writer","ai-rewriter"].includes(id)?'<div class="field"><label for="ma22-ai-tone">Writing tone</label><select id="ma22-ai-tone"><option>Professional</option><option>Friendly</option><option>Simple and clear</option><option>Persuasive</option><option>Creative</option></select></div>':""}
+   ${id==="ai-seo"?'<div class="field"><label for="ma22-ai-keywords">Target keywords (optional)</label><input id="ma22-ai-keywords" type="text" placeholder="e.g. smart tools, free online tools"></div>':""}
+   <div class="tu-actions"><button class="btn small" type="button" id="ma22-ai-run">Generate with AI</button><span class="hint" id="ma22-ai-status" role="status"></span></div>
+   <div class="result" id="ma22-ai-result" aria-live="polite">Your AI result will appear here.</div>
+   <div class="tu-actions" style="margin-top:10px"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button></div>`,
+   init(r){
+    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy");
+    run.addEventListener("click",async()=>{
+     const value=input.value.trim();if(!value){status.textContent="Please enter some text first.";input.focus();return}
+     const tone=r.querySelector("#ma22-ai-tone")?.value||"Natural";
+     const language=r.querySelector("#ma22-ai-language")?.value.trim()||"English";
+     const keywords=r.querySelector("#ma22-ai-keywords")?.value.trim()||"";
+     const options=[`Tone: ${tone}`,`Target language: ${language}`,keywords?`Target keywords: ${keywords}`:""].filter(Boolean).join("\n");
+     const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nReturn only the finished result. Be accurate, clear and helpful.`;
+     run.disabled=true;copy.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
+     try{const answer=await askAI(prompt);out.textContent=answer;copy.disabled=false;status.textContent="Done."}
+     catch(e){console.error("MA22 AI error",e);out.textContent="AI request failed. Please try again in a moment.";status.textContent=(e&&e.message?e.message:"Check Firebase AI Logic and App Check setup.").slice(0,180)}
+     finally{run.disabled=false}
+    });
+    copy.addEventListener("click",async()=>{if(!out.textContent.trim())return;const ok=await copyText(out.textContent);toast(ok?"Result copied":"Could not copy result")});
+   }
+  };
+ });
  const MSG={"auth/email-already-in-use":"This email already has an account. Try logging in.","auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"Wrong email or password.","auth/weak-password":"Please choose a stronger password.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/popup-closed-by-user":"Sign-in was cancelled.","auth/network-request-failed":"No internet connection.","auth/unauthorized-domain":"This domain is not allowed yet. Add it in Firebase > Authentication > Settings."};
  const err=e=>MSG[e&&e.code]||"Something went wrong. Please try again.";
  const say=(id,t)=>{const e=$(id);if(e)e.textContent=t};
