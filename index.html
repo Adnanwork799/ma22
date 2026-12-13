@@ -2563,6 +2563,37 @@ function qrEncode(text){
  /* Firebase AI Logic: Gemini Developer API backend. */
  const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});
  const model=AI.getGenerativeModel(ai,{model:"gemini-3.5-flash-lite"});
+ /* Render Gemini Markdown as clean, readable rich text (without allowing raw HTML). */
+ const mdEscape=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ function mdInline(s){
+  return mdEscape(s)
+   .replace(/`([^`]+)`/g,'<code>$1</code>')
+   .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+   .replace(/__([^_]+)__/g,'<strong>$1</strong>')
+   .replace(/\*([^*\n]+)\*/g,'<em>$1</em>')
+   .replace(/_([^_\n]+)_/g,'<em>$1</em>');
+ }
+ function renderAIResult(markdown){
+  const lines=String(markdown||"").replace(/\r/g,"").split("\n");
+  const html=[];let para=[],list=null,code=false,codeLines=[];
+  const flushPara=()=>{if(para.length){html.push('<p>'+para.map(mdInline).join('<br>')+'</p>');para=[]}};
+  const closeList=()=>{if(list){html.push(`</${list}>`);list=null}};
+  for(const raw of lines){const line=raw.trim();
+   if(line.startsWith('```')){flushPara();closeList();if(code){html.push('<pre><code>'+mdEscape(codeLines.join('\n'))+'</code></pre>');codeLines=[];code=false}else code=true;continue}
+   if(code){codeLines.push(raw);continue}
+   if(!line){flushPara();closeList();continue}
+   const h=line.match(/^(#{1,4})\s+(.+)$/);
+   if(h){flushPara();closeList();const n=h[1].length;html.push(`<h${n}>${mdInline(h[2])}</h${n}>`);continue}
+   if(/^([-*_])\1\1+$/.test(line)){flushPara();closeList();html.push('<hr>');continue}
+   const ul=line.match(/^[-*+]\s+(.+)$/),ol=line.match(/^\d+[.)]\s+(.+)$/);
+   if(ul||ol){flushPara();const tag=ul?'ul':'ol';if(list!==tag){closeList();list=tag;html.push(`<${tag}>`)}html.push('<li>'+mdInline((ul||ol)[1])+'</li>');continue}
+   const quote=line.match(/^>\s?(.*)$/);if(quote){flushPara();closeList();html.push('<blockquote>'+mdInline(quote[1])+'</blockquote>');continue}
+   para.push(line);
+  }
+  flushPara();closeList();if(code)html.push('<pre><code>'+mdEscape(codeLines.join('\n'))+'</code></pre>');
+  return html.join('')||'<p>No response was returned.</p>';
+ }
+ const mdStyle=document.createElement('style');mdStyle.textContent=`#ma22-ai-result{line-height:1.75;overflow-wrap:anywhere}#ma22-ai-result h1,#ma22-ai-result h2,#ma22-ai-result h3,#ma22-ai-result h4{font-family:'Space Grotesk',sans-serif;color:var(--text);line-height:1.25;letter-spacing:-.35px;margin:22px 0 10px}#ma22-ai-result h1{font-size:25px}#ma22-ai-result h2{font-size:21px}#ma22-ai-result h3{font-size:17px}#ma22-ai-result h4{font-size:15px}#ma22-ai-result p{margin:0 0 14px}#ma22-ai-result strong{font-weight:800;color:var(--text)}#ma22-ai-result ul,#ma22-ai-result ol{padding-left:24px;margin:8px 0 17px}#ma22-ai-result li{padding-left:4px;margin:5px 0}#ma22-ai-result hr{border:0;border-top:1px solid var(--line);margin:18px 0}#ma22-ai-result blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--primary);background:var(--surface2);border-radius:0 10px 10px 0}#ma22-ai-result code{font-family:ui-monospace,monospace;background:var(--surface2);padding:2px 5px;border-radius:5px}#ma22-ai-result pre{white-space:pre-wrap;background:var(--surface2);padding:14px;border-radius:12px;overflow:auto}`;document.head.appendChild(mdStyle);
  async function askAI(promptText){
   const prompt=String(promptText||"").trim();
   if(!prompt)throw new Error("Please enter some text first.");
@@ -2599,11 +2630,11 @@ function qrEncode(text){
      const options=[`Tone: ${tone}`,`Target language: ${language}`,keywords?`Target keywords: ${keywords}`:""].filter(Boolean).join("\n");
      const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nReturn only the finished result. Be accurate, clear and helpful.`;
      run.disabled=true;copy.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
-     try{const answer=await askAI(prompt);out.textContent=answer;copy.disabled=false;status.textContent="Done."}
+     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;status.textContent="Done."}
      catch(e){console.error("MA22 AI error",e);out.textContent="AI request failed. Please try again in a moment.";status.textContent=(e&&e.message?e.message:"Check Firebase AI Logic and App Check setup.").slice(0,180)}
      finally{run.disabled=false}
     });
-    copy.addEventListener("click",async()=>{if(!out.textContent.trim())return;const ok=await copyText(out.textContent);toast(ok?"Result copied":"Could not copy result")});
+    copy.addEventListener("click",async()=>{const raw=out.dataset.rawAnswer||out.textContent;if(!raw.trim())return;const ok=await copyText(raw);toast(ok?"Result copied":"Could not copy result")});
    }
   };
  });
