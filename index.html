@@ -2685,5 +2685,77 @@ function qrEncode(text){
 })();
 
 </script>
+<script>
+/* MA22 Professional PDF Creator - first PDF-suite activation */
+(function(){
+ const t=tools.find(x=>x.id==='create-pdf');
+ if(!t) return;
+ t.future=false; t.tag='NEW';
+ t.desc='Create a clean, professionally formatted PDF document in your browser.';
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ TOOL_UI['create-pdf']={
+  html:`<div class="ma22-pdf-workspace" style="display:grid;gap:16px">
+   <div style="padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface2)">
+    <div style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px">Document setup</div>
+    <div style="font-size:19px;font-weight:800;margin-bottom:5px">Create a professional PDF</div>
+    <div class="hint">Add your content and export a clean, multi-page document. Files are generated on your device.</div>
+   </div>
+   <div class="tu-row"><div class="field"><label for="pdf-title">Document title</label><input id="pdf-title" maxlength="120" placeholder="e.g. Project Proposal"></div><div class="field"><label for="pdf-author">Author / Company</label><input id="pdf-author" maxlength="80" placeholder="Your name or company"></div></div>
+   <div class="field"><label for="pdf-subtitle">Subtitle (optional)</label><input id="pdf-subtitle" maxlength="160" placeholder="A short description"></div>
+   <div class="field"><label for="pdf-content">Document content</label><textarea id="pdf-content" rows="12" placeholder="Write or paste your document here..." style="min-height:220px"></textarea><div class="hint" id="pdf-count">0 words · 0 characters</div></div>
+   <div class="tu-row"><div class="field"><label for="pdf-size">Page size</label><select id="pdf-size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div><div class="field"><label for="pdf-layout">Layout</label><select id="pdf-layout"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
+   <div class="tu-row"><div class="field"><label for="pdf-filename">File name</label><input id="pdf-filename" maxlength="80" value="ma22-document" placeholder="document-name"></div><div class="field"><label for="pdf-style">Document style</label><select id="pdf-style"><option value="professional">Professional</option><option value="minimal">Minimal</option></select></div></div>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" id="pdf-create" type="button">Create PDF</button><span class="hint" id="pdf-status" role="status">Ready to create your document.</span></div>
+   <div class="hint" style="padding:12px;border:1px solid var(--line);border-radius:12px">Tip: Use clear section headings and leave a blank line between paragraphs for a more polished document.</div>
+  </div>`,
+  init(root){
+   const q=s=>root.querySelector(s),content=q('#pdf-content'),count=q('#pdf-count'),btn=q('#pdf-create'),status=q('#pdf-status');
+   content.addEventListener('input',()=>{const v=content.value.trim();count.textContent=(v?v.split(/\s+/).length:0)+' words · '+content.value.length+' characters'});
+   const load=()=>new Promise((resolve,reject)=>{
+    if(window.jspdf&&window.jspdf.jsPDF)return resolve(window.jspdf.jsPDF);
+    const old=document.querySelector('script[data-ma22-jspdf]');
+    if(old){old.addEventListener('load',()=>resolve(window.jspdf.jsPDF),{once:true});old.addEventListener('error',()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.')),{once:true});return}
+    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';s.async=true;s.dataset.ma22Jspdf='1';s.onload=()=>window.jspdf&&window.jspdf.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error('PDF engine did not initialise.'));s.onerror=()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.'));document.head.appendChild(s);
+   });
+   btn.addEventListener('click',async()=>{
+    const title=q('#pdf-title').value.trim()||'Untitled Document',author=q('#pdf-author').value.trim(),subtitle=q('#pdf-subtitle').value.trim(),text=content.value.trim();
+    if(!text){status.textContent='Please add document content first.';content.focus();return}
+    btn.disabled=true;status.textContent='Preparing your PDF…';
+    try{
+     const JsPDF=await load();const doc=new JsPDF({orientation:q('#pdf-layout').value,unit:'mm',format:q('#pdf-size').value});
+     const w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight(),m=20,style=q('#pdf-style').value;
+     const ink=style==='minimal'?[35,43,55]:[29,39,57],accent=style==='minimal'?[90,100,115]:[94,67,204];
+     const line=(y)=>{doc.setDrawColor(225,229,237);doc.setLineWidth(.3);doc.line(m,y,w-m,y)};
+     doc.setProperties({title,author:author||'MA22',subject:subtitle||title,creator:'MA22 Smart Suite'});
+     let y=27;
+     doc.setFillColor(...accent);doc.rect(0,0,w,5,'F');
+     doc.setFont('helvetica','bold');doc.setTextColor(...ink);doc.setFontSize(23);
+     const titleLines=doc.splitTextToSize(title,w-2*m);doc.text(titleLines,m,y);y+=titleLines.length*10+2;
+     if(subtitle){doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(105,113,128);const sl=doc.splitTextToSize(subtitle,w-2*m);doc.text(sl,m,y);y+=sl.length*5.5+3}
+     if(author){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(115,123,137);doc.text(author,m,y);y+=7}
+     line(y);y+=10;
+     const blocks=text.replace(/\r/g,'').split(/\n\s*\n/);
+     for(const block of blocks){const raw=block.trim();if(!raw)continue;
+      const heading=/^(#{1,3})\s+(.+)$/.exec(raw);
+      if(heading){const level=heading[1].length;const label=heading[2].replace(/[*_`]/g,'');const size=level===1?16:level===2?13:11;
+       if(y>h-m-18){doc.addPage();y=24}y+=3;doc.setFont('helvetica','bold');doc.setFontSize(size);doc.setTextColor(...ink);const lines=doc.splitTextToSize(label,w-2*m);doc.text(lines,m,y);y+=lines.length*(size*.42)+5;continue;
+      }
+      const isBullet=/^([-*+] |\d+[.)] )/.test(raw);const body=raw.split('\n').map(s=>s.replace(/^\s*([-*+] |\d+[.)] )/, '• ').replace(/\*\*(.*?)\*\*/g,'$1').replace(/[`*_]/g,''));
+      doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(55,64,79);
+      for(const para of body){const lines=doc.splitTextToSize(para,w-2*m-(isBullet?3:0));const step=5.4;
+       for(const ln of lines){if(y>h-m-12){doc.addPage();y=22}doc.text(ln,m+(isBullet?3:0),y);y+=step;}
+      }y+=4;
+     }
+     const pages=doc.getNumberOfPages();for(let p=1;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(135,142,154);doc.text('Created with MA22 Smart Suite',m,h-10);doc.text(`${p} / ${pages}`,w-m,h-10,{align:'right'});}
+     let filename=q('#pdf-filename').value.trim().replace(/\.pdf$/i,'').replace(/[^a-z0-9-_ ]/gi,'').trim()||'ma22-document';doc.save(filename+'.pdf');status.textContent='Your PDF has been created and downloaded.';
+    }catch(e){console.error('MA22 PDF Creator',e);status.textContent=e.message||'Could not create the PDF. Please try again.'}
+    finally{btn.disabled=false}
+   });
+  }
+ };
+ if(typeof renderTools==='function')renderTools();
+})();
+
+</script>
 </body>
 </html>
