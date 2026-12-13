@@ -743,6 +743,21 @@ html,body{max-width:100%;overflow-x:hidden}
  #modalBackdrop .field textarea,#modalBackdrop .field input,#modalBackdrop .field select{min-width:0;max-width:100%}
 }
 </style>
+<style id="ma22-ai-studio-phase3">
+.ma22-ai-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ma22-ai-actions .btn{min-height:40px}
+.ma22-ai-actions .ma22-voice-btn{width:40px;height:40px;min-width:40px;flex-basis:40px}
+.ma22-ai-actions .ma22-voice-btn svg{width:18px;height:18px}
+.ma22-ai-history{margin-top:14px;border:1px solid #e7eaf1;border-radius:14px;background:#fff;overflow:hidden}
+.ma22-ai-history>summary{padding:12px 14px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#273249;display:flex;justify-content:space-between;align-items:center}
+.ma22-ai-history>summary::-webkit-details-marker{display:none}
+.ma22-ai-history-list{padding:0 12px 12px;display:grid;gap:8px}
+.ma22-ai-history-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #edf0f5;border-radius:10px;background:#f8f9fc;min-width:0}
+.ma22-ai-history-item button{border:0;background:transparent;color:#273249;text-align:left;cursor:pointer;min-width:0;flex:1;font:inherit;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ma22-ai-history-item .ma22-ai-delete{flex:0 0 auto;color:#9b3445;font-size:11px}
+.ma22-ai-history-empty{font-size:12px;color:#7a8496;padding:8px 2px}
+@media(max-width:560px){.ma22-ai-actions{gap:7px}.ma22-ai-actions .btn{flex:1 1 auto}.ma22-ai-history-item{padding:9px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -2753,13 +2768,18 @@ function qrEncode(text){
    </div>
    <div class="tu-actions"><button class="btn small" type="button" id="ma22-ai-run">Generate with AI</button><span class="hint" id="ma22-ai-status" role="status"></span></div>
    <div class="result" id="ma22-ai-result" aria-live="polite">Your AI result will appear here.</div>
-   <div class="tu-actions" style="margin-top:10px;align-items:center;gap:8px"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button><button class="ma22-voice-btn" type="button" id="ma22-ai-speak" disabled>🔊 Listen</button><button class="ma22-voice-btn" type="button" id="ma22-ai-stop" disabled>■ Stop</button></div>`,
+   <div class="ma22-ai-actions"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button><button class="btn secondary small" type="button" id="ma22-ai-save" disabled>Save result</button><button class="ma22-voice-btn" type="button" id="ma22-ai-speak" aria-label="Listen to result" title="Listen to result" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><button class="ma22-voice-btn" type="button" id="ma22-ai-stop" aria-label="Stop audio" title="Stop audio" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div><details class="ma22-ai-history"><summary><span>Saved results on this device</span><span aria-hidden="true">⌄</span></summary><div class="ma22-ai-history-list" id="ma22-ai-history-list"><div class="ma22-ai-history-empty">No saved results yet.</div></div></details>`,
    init(r){
-    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy"),languageSel=r.querySelector("#ma22-ai-output-language"),mic=r.querySelector("#ma22-ai-mic"),speak=r.querySelector("#ma22-ai-speak"),stopSpeak=r.querySelector("#ma22-ai-stop");
+    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy"),saveBtn=r.querySelector("#ma22-ai-save"),historyList=r.querySelector("#ma22-ai-history-list"),languageSel=r.querySelector("#ma22-ai-output-language"),mic=r.querySelector("#ma22-ai-mic"),speak=r.querySelector("#ma22-ai-speak"),stopSpeak=r.querySelector("#ma22-ai-stop");
     let recognition=null;
     const micIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
     const speechLocale=()=>({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR","German":"de-DE","Chinese":"zh-CN"}[languageSel.value]||"en-US");
     const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const historyKey="ma22-ai-history-v1:"+id;
+    const readHistory=()=>{try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");return Array.isArray(v)?v:[]}catch(_){return []}};
+    const paintHistory=()=>{const items=readHistory();historyList.innerHTML="";if(!items.length){historyList.innerHTML='<div class="ma22-ai-history-empty">No saved results yet. Generate a result and tap Save result.</div>';return}items.forEach((item,index)=>{const row=document.createElement("div");row.className="ma22-ai-history-item";const load=document.createElement("button");load.type="button";load.textContent=(item.title||item.input||"Saved result").slice(0,90);load.title="Restore this saved result";load.addEventListener("click",()=>{input.value=item.input||"";out.textContent=item.answer||"";out.dataset.rawAnswer=item.answer||"";copy.disabled=!item.answer;saveBtn.disabled=!item.answer;speak.disabled=!item.answer||!("speechSynthesis" in window);status.textContent="Saved result restored."});const del=document.createElement("button");del.type="button";del.className="ma22-ai-delete";del.textContent="Delete";del.addEventListener("click",()=>{try{const next=readHistory();next.splice(index,1);localStorage.setItem(historyKey,JSON.stringify(next));paintHistory()}catch(_){status.textContent="Could not update saved results on this device."}});row.append(load,del);historyList.append(row)})};
+    paintHistory();
+    saveBtn.addEventListener("click",()=>{const answer=out.dataset.rawAnswer||"";if(!answer.trim())return;try{const items=readHistory();items.unshift({title:(input.value||"Saved result").trim().slice(0,120),input:input.value,answer,createdAt:Date.now()});localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)));paintHistory();status.textContent="Saved on this device."}catch(_){status.textContent="Device storage is unavailable or full. Copy the result instead."}});
     if(!SpeechRecognition){mic.disabled=true;mic.title="Voice input is not supported in this browser. Try Chrome."}
     mic.addEventListener("click",()=>{
      if(!SpeechRecognition){status.textContent="Voice input is not supported in this browser.";return}
@@ -2782,8 +2802,8 @@ function qrEncode(text){
      const keywords=r.querySelector("#ma22-ai-keywords")?.value.trim()||"";
      const options=[`Tone: ${tone}`,`Output language: ${language}`,keywords?`Target keywords: ${keywords}`:""].filter(Boolean).join("\n");
      const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nDetect the language of the user input and follow any explicitly requested output language. If the user asks for Urdu, write in proper Urdu script (اردو), not Roman Urdu. If the user asks for Roman Urdu, use Roman Urdu. If no language is specified, respond in the same language and script as the user. Preserve requested language for headings, labels, examples and the entire answer. Return only the finished result. Be accurate, clear and helpful.`;
-     run.disabled=true;copy.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
-     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;speak.disabled=!window.speechSynthesis;status.textContent="Done."}
+     run.disabled=true;copy.disabled=true;saveBtn.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
+     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;saveBtn.disabled=false;speak.disabled=!window.speechSynthesis;status.textContent="Done."}
      catch(e){console.error("MA22 AI error",e);out.textContent="AI request failed. Please try again in a moment.";status.textContent=(e&&e.message?e.message:"Check Firebase AI Logic and App Check setup.").slice(0,180)}
      finally{run.disabled=false}
     });
@@ -2956,5 +2976,186 @@ function qrEncode(text){
 })();
 
 </script>
+
+<style id="ma22-chat-phase4-style">
+.ma22-chat-app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;min-width:0;width:100%;max-width:100%;min-height:540px}
+.ma22-chat-side,.ma22-chat-main{background:#fff;border:1px solid #e8ebf2;border-radius:16px;min-width:0;overflow:hidden}
+.ma22-chat-side{display:flex;flex-direction:column;padding:12px;gap:10px}
+.ma22-chat-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ma22-chat-side-title{font-weight:800;color:#20283a;font-size:14px}
+.ma22-chat-new{width:100%;justify-content:center}
+.ma22-chat-list{display:grid;gap:6px;overflow:auto;max-height:430px}
+.ma22-chat-history-row{display:flex;align-items:center;gap:4px;min-width:0;border:1px solid #edf0f5;border-radius:10px;background:#fafbfe;padding:4px}
+.ma22-chat-history-open{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:8px;color:#30394d;font:inherit;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.ma22-chat-history-open.active{color:#5b43cb;font-weight:800}
+.ma22-chat-history-delete{border:0;background:transparent;color:#9b3445;padding:7px;cursor:pointer;border-radius:8px}
+.ma22-chat-main{display:flex;flex-direction:column;min-height:540px}
+.ma22-chat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #edf0f5}
+.ma22-chat-top strong{font-size:14px;color:#20283a}
+.ma22-chat-top select{max-width:190px;min-width:0;border:1px solid #e2e6ee;border-radius:10px;padding:8px;background:#fff;color:#293247}
+.ma22-chat-messages{flex:1;min-height:310px;max-height:56vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.ma22-chat-empty{margin:auto;text-align:center;max-width:420px;padding:24px 12px;color:#788196}
+.ma22-chat-empty-mark{width:52px;height:52px;border-radius:17px;background:#f1edff;color:#654bd5;display:grid;place-items:center;font-size:25px;margin:0 auto 12px}
+.ma22-chat-empty h3{margin:0 0 7px;color:#252e40;font-size:19px}
+.ma22-chat-empty p{margin:0;font-size:13px;line-height:1.6}
+.ma22-chat-msg{max-width:min(88%,680px);padding:12px 14px;border-radius:15px;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.ma22-chat-msg.user{align-self:flex-end;background:#eeeaff;color:#30265f;border-bottom-right-radius:5px}
+.ma22-chat-msg.assistant{align-self:flex-start;background:#f5f7fb;color:#273247;border-bottom-left-radius:5px}
+.ma22-chat-msg-meta{font-size:10px;color:#8992a3;margin-bottom:4px;font-weight:800;letter-spacing:.04em}
+.ma22-chat-compose{padding:12px;border-top:1px solid #edf0f5;background:#fff}
+.ma22-chat-compose textarea{width:100%;min-height:76px;max-height:180px;resize:vertical;border:1px solid #e1e5ed;border-radius:13px;padding:12px;background:#fafbfe;color:#20283a;font:inherit;font-size:14px;box-sizing:border-box}
+.ma22-chat-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
+.ma22-chat-compose-left,.ma22-chat-compose-right{display:flex;align-items:center;gap:7px}
+.ma22-chat-icon{width:38px;height:38px;border:1px solid #e4e7ef;border-radius:11px;background:#fff;color:#44506a;display:grid;place-items:center;cursor:pointer}
+.ma22-chat-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ma22-chat-icon:disabled{opacity:.45;cursor:not-allowed}
+.ma22-chat-status{font-size:11px;color:#7c8699;min-height:16px}
+.ma22-chat-mobile-history{display:none}
+@media(max-width:760px){
+ .ma22-chat-app{grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
+ .ma22-chat-side{padding:9px}
+ .ma22-chat-side-head{cursor:pointer}
+ .ma22-chat-side-head .ma22-chat-mobile-history{display:inline}
+ .ma22-chat-list{display:none;max-height:160px}
+ .ma22-chat-side.open .ma22-chat-list{display:grid}
+ .ma22-chat-main{min-height:500px}
+ .ma22-chat-messages{min-height:300px;max-height:48vh;padding:13px}
+ .ma22-chat-msg{max-width:94%;font-size:13px}
+ .ma22-chat-top{padding:11px}
+ .ma22-chat-top select{max-width:155px}
+}
+</style>
+<script id="ma22-chat-phase4">
+(function(){
+  const chatTool = tools.find(t=>t.id==="ai-chat-assistant");
+  if(!chatTool) return;
+  chatTool.future=false; chatTool.kind="ai"; chatTool.tag="AI";
+  chatTool.desc="A dedicated AI chat workspace with conversation history, language selection and voice controls.";
+  const STORE="ma22-chat-conversations-v1";
+  const safeRead=()=>{try{const x=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}};
+  const safeWrite=x=>{try{localStorage.setItem(STORE,JSON.stringify(x.slice(0,30)));return true}catch(e){return false}};
+  const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const newConversation=()=>({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:"New chat",updatedAt:Date.now(),messages:[]});
+  TOOL_UI["ai-chat-assistant"]={
+    html:`<div class="ma22-chat-app">
+      <aside class="ma22-chat-side" id="ma22-chat-side">
+        <div class="ma22-chat-side-head" id="ma22-chat-side-toggle"><span class="ma22-chat-side-title">Your conversations</span><span class="ma22-chat-mobile-history">⌄</span></div>
+        <button type="button" class="btn small ma22-chat-new" id="ma22-chat-new">＋ New chat</button>
+        <div class="ma22-chat-list" id="ma22-chat-list"><div class="ma22-chat-history-empty">Your chats will appear here.</div></div>
+        <p class="hint" style="margin:0">Chats are saved on this device.</p>
+      </aside>
+      <section class="ma22-chat-main">
+        <div class="ma22-chat-top"><strong>MA22 AI Assistant</strong>
+          <select id="ma22-chat-language" aria-label="Response language">
+            <option value="same">Auto · Same as your message</option><option value="Urdu (اردو script)">Urdu · اردو</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi (Devanagari script)">Hindi · हिन्दी</option><option value="Arabic">Arabic · العربية</option><option value="Punjabi">Punjabi</option><option value="Spanish">Spanish</option><option value="French">French</option>
+          </select>
+        </div>
+        <div class="ma22-chat-messages" id="ma22-chat-messages" aria-live="polite">
+          <div class="ma22-chat-empty"><div class="ma22-chat-empty-mark">✦</div><h3>How can I help?</h3><p>Ask a question, explore an idea, write something or continue a conversation. Choose your response language above.</p></div>
+        </div>
+        <div class="ma22-chat-compose">
+          <textarea id="ma22-chat-input" placeholder="Message MA22..." aria-label="Write a message"></textarea>
+          <div class="ma22-chat-compose-actions">
+            <div class="ma22-chat-compose-left">
+              <button class="ma22-chat-icon" type="button" id="ma22-chat-mic" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button>
+              <button class="ma22-chat-icon" type="button" id="ma22-chat-export" title="Export conversation" aria-label="Export conversation"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3"/></svg></button>
+              <span class="ma22-chat-status" id="ma22-chat-status" role="status"></span>
+            </div>
+            <div class="ma22-chat-compose-right">
+              <button class="ma22-chat-icon" type="button" id="ma22-chat-stop" title="Stop speaking" aria-label="Stop speaking" disabled><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+              <button class="btn small" type="button" id="ma22-chat-send">Send ↑</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>`,
+    init(root){
+      const $=s=>root.querySelector(s),list=$("#ma22-chat-list"),messages=$("#ma22-chat-messages"),input=$("#ma22-chat-input"),send=$("#ma22-chat-send"),status=$("#ma22-chat-status"),lang=$("#ma22-chat-language"),side=$("#ma22-chat-side");
+      let chats=safeRead(),active=null,busy=false,recognition=null;
+      const activeChat=()=>chats.find(c=>c.id===active);
+      const persist=()=>safeWrite(chats.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)));
+      const titleFor=s=>String(s||"New chat").trim().replace(/\s+/g," ").slice(0,46)||"New chat";
+      const renderList=()=>{
+        list.innerHTML="";
+        if(!chats.length){list.innerHTML='<div class="ma22-chat-history-empty">No conversations yet.</div>';return}
+        chats.forEach(c=>{
+          const row=document.createElement("div");row.className="ma22-chat-history-row";
+          const open=document.createElement("button");open.type="button";open.className="ma22-chat-history-open"+(c.id===active?" active":"");open.textContent=c.title||"New chat";open.addEventListener("click",()=>{active=c.id;renderAll();side.classList.remove("open")});
+          const del=document.createElement("button");del.type="button";del.className="ma22-chat-history-delete";del.textContent="×";del.title="Delete conversation";del.setAttribute("aria-label","Delete conversation");del.addEventListener("click",()=>{chats=chats.filter(x=>x.id!==c.id);if(active===c.id)active=chats[0]?.id||null;persist();renderAll()});
+          row.append(open,del);list.append(row);
+        });
+      };
+      const renderMessages=()=>{
+        const c=activeChat();messages.innerHTML="";
+        if(!c||!c.messages.length){messages.innerHTML='<div class="ma22-chat-empty"><div class="ma22-chat-empty-mark">✦</div><h3>How can I help?</h3><p>Ask a question, explore an idea, write something or continue a conversation.</p></div>';return}
+        c.messages.forEach(m=>{
+          const bubble=document.createElement("div");bubble.className="ma22-chat-msg "+(m.role==="user"?"user":"assistant");
+          const meta=document.createElement("div");meta.className="ma22-chat-msg-meta";meta.textContent=m.role==="user"?"YOU":"MA22 AI";
+          const body=document.createElement("div");body.textContent=m.text||"";
+          bubble.append(meta,body);
+          if(m.role==="assistant"){
+            const listen=document.createElement("button");listen.type="button";listen.className="ma22-chat-icon";listen.style.marginTop="8px";listen.style.width="32px";listen.style.height="32px";listen.title="Listen to response";listen.setAttribute("aria-label","Listen to response");listen.innerHTML='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+            listen.addEventListener("click",()=>{if(!("speechSynthesis" in window)){status.textContent="Speech playback is not supported in this browser.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.text);u.lang=({ "Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR"})[lang.value]||"en-US";speechSynthesis.speak(u)});
+            bubble.append(listen);
+          }
+          messages.append(bubble);
+        });
+        messages.scrollTop=messages.scrollHeight;
+      };
+      const renderAll=()=>{renderList();renderMessages()};
+      const startNew=()=>{const c=newConversation();chats.unshift(c);active=c.id;persist();renderAll();input.focus()};
+      if(chats.length){active=chats[0].id}else{const c=newConversation();chats=[c];active=c.id;persist()}
+      renderAll();
+      $("#ma22-chat-new").addEventListener("click",startNew);
+      $("#ma22-chat-side-toggle").addEventListener("click",()=>side.classList.toggle("open"));
+      const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#ma22-chat-mic");
+      if(!SpeechRecognition){mic.disabled=true;mic.title="Voice input is not supported in this browser. Try Chrome."}
+      mic.addEventListener("click",()=>{
+        if(!SpeechRecognition){status.textContent="Voice input is not supported in this browser.";return}
+        if(recognition){try{recognition.stop()}catch(e){}recognition=null;window.__ma22ActiveRecognition=null;mic.classList.remove("active");return}
+        try{
+          recognition=new SpeechRecognition();window.__ma22ActiveRecognition=recognition;recognition.lang=({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR"})[lang.value]||"en-US";recognition.interimResults=true;recognition.continuous=false;
+          recognition.onstart=()=>{mic.classList.add("active");status.textContent="Listening…"};
+          recognition.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;if(finalText)input.value=(input.value.trim()?input.value.trim()+" ":"")+finalText};
+          recognition.onerror=e=>{status.textContent=e.error==="not-allowed"?"Microphone permission denied.":"Voice input error: "+e.error};
+          recognition.onend=()=>{recognition=null;window.__ma22ActiveRecognition=null;mic.classList.remove("active");if(!status.textContent.startsWith("Voice input error"))status.textContent="Voice input finished."};
+          recognition.start();
+        }catch(e){recognition=null;status.textContent="Could not start microphone. Check browser permission."}
+      });
+      const stop=$("#ma22-chat-stop");
+      stop.addEventListener("click",()=>{if(window.speechSynthesis)speechSynthesis.cancel();stop.disabled=true});
+      const exportBtn=$("#ma22-chat-export");
+      exportBtn.addEventListener("click",()=>{
+        const c=activeChat();if(!c||!c.messages.length){status.textContent="There is no conversation to export yet.";return}
+        const content=c.messages.map(m=>(m.role==="user"?"You":"MA22 AI")+":\n"+m.text).join("\n\n");
+        const blob=new Blob([content],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(c.title||"ma22-chat").replace(/[^a-z0-9-_]+/gi,"-").slice(0,40)+".txt";a.click();URL.revokeObjectURL(url);status.textContent="Conversation exported.";
+      });
+      const sendMessage=async()=>{
+        if(busy)return;const text=input.value.trim();if(!text){input.focus();return}
+        const c=activeChat();if(!c)return;
+        if(!c.messages.length)c.title=titleFor(text);
+        c.messages.push({role:"user",text,at:Date.now()});input.value="";c.updatedAt=Date.now();persist();renderAll();
+        busy=true;send.disabled=true;status.textContent="MA22 is thinking…";
+        const langText=lang.value==="same"?"Respond in the same language and writing system used by the user's latest message unless they explicitly request another language.":`Respond entirely in ${lang.value}.`;
+        const context=c.messages.slice(-13).map(m=>(m.role==="user"?"User":"Assistant")+": "+m.text).join("\n\n");
+        const prompt=`You are MA22, a helpful conversational AI assistant. Continue this conversation naturally and remember the context included below. ${langText} For Urdu, use Urdu script unless Roman Urdu is explicitly selected. Be accurate, clear, respectful and concise; do not claim to browse, execute code, or access files unless those capabilities are actually available. If unsure, say so.\n\nConversation:\n${context}\n\nAssistant:`;
+        try{
+          if(typeof window.askAI!=="function")throw new Error("AI service is still starting. Please wait a moment and try again.");
+          const answer=await window.askAI(prompt);
+          const current=activeChat();if(current&&current.id===c.id){current.messages.push({role:"assistant",text:answer,at:Date.now()});current.updatedAt=Date.now();persist();renderAll()}
+          status.textContent="Ready.";
+        }catch(e){
+          const current=activeChat();if(current&&current.id===c.id){current.messages.push({role:"assistant",text:"I couldn't complete that request. "+(e.message||"Please try again."),at:Date.now()});persist();renderAll()}
+          status.textContent=(e.message||"AI request failed.").slice(0,140);
+        }finally{busy=false;send.disabled=false;input.focus()}
+      };
+      send.addEventListener("click",sendMessage);
+      input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+    }
+  };
+  renderTools();
+})();
+</script>
+
 </body>
 </html>
