@@ -3218,5 +3218,297 @@ body:has(.ma22-image-studio-note) .tm-panel{min-width:0}
 })();
 </script>
 
+<script>
+/* MA22 Phase 7 — Document Studio + PDF Pro additions */
+(function(){
+  const addTool=(id,name,desc,kind)=>{
+    let t=tools.find(x=>x.id===id);
+    if(!t){t={id,name,desc,cat:'pdf',kind};tools.push(t);}
+    t.future=false;t.desc=desc;t.kind=kind||t.kind;
+  };
+  addTool('image-to-pdf','Image to PDF','Combine JPG and PNG images into one PDF document.','pdf-image');
+  addTool('extract-pdf-pages','Extract PDF Pages','Save selected pages from a PDF as a separate document.','pdf-extract');
+  addTool('edit-pdf-metadata','PDF Metadata Editor','Update the title, author, subject and keywords stored in a PDF.','pdf-metadata');
+
+  const loadPdfLib=()=>new Promise((resolve,reject)=>{
+    if(window.PDFLib)return resolve(window.PDFLib);
+    const old=document.querySelector('script[data-ma22-pdflib]');
+    if(old){
+      old.addEventListener('load',()=>window.PDFLib?resolve(window.PDFLib):reject(new Error('PDF engine did not initialise.')),{once:true});
+      old.addEventListener('error',()=>reject(new Error('Could not load the PDF engine. Check your connection.')),{once:true});
+      return;
+    }
+    const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+    sc.async=true;sc.dataset.ma22Pdflib='1';
+    sc.onload=()=>window.PDFLib?resolve(window.PDFLib):reject(new Error('PDF engine did not initialise.'));
+    sc.onerror=()=>reject(new Error('Could not load the PDF engine. Check your connection.'));
+    document.head.appendChild(sc);
+  });
+  const bytes=async f=>new Uint8Array(await f.arrayBuffer());
+  const save=(data,name)=>{
+    const blob=new Blob([data],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1800);
+  };
+  const safeName=s=>(s||'ma22-document').trim().replace(/\.pdf$/i,'').replace(/[^a-z0-9-_ ]/gi,'').trim()||'ma22-document';
+
+  TOOL_UI['image-to-pdf']={
+    html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
+      <div class="ma22-pdf-kicker">DOCUMENT STUDIO</div><h3>Convert images into one PDF</h3>
+      <p class="ma22-pdf-muted">Choose multiple JPG or PNG images. They will be placed in order, one image per PDF page. Processing happens in your browser.</p>
+      <div class="field"><label for="imgpdf-files">Select images</label><input id="imgpdf-files" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple></div>
+      <div class="tu-row"><div class="field"><label for="imgpdf-size">Page size</label><select id="imgpdf-size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="image">Fit page to image</option></select></div>
+      <div class="field"><label for="imgpdf-layout">Orientation</label><select id="imgpdf-layout"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
+      <div class="field"><label for="imgpdf-name">PDF file name</label><input id="imgpdf-name" maxlength="70" value="ma22-images"></div>
+      <div class="ma22-pdf-export"><button class="btn" id="imgpdf-run" type="button">Create PDF</button><span class="hint" id="imgpdf-status" role="status" aria-live="polite">Select one or more images to begin.</span></div>
+    </section></div>`,
+    init(root){
+      const q=s=>root.querySelector(s),input=q('#imgpdf-files'),btn=q('#imgpdf-run'),status=q('#imgpdf-status');
+      btn.addEventListener('click',async()=>{
+        const files=[...(input.files||[])];
+        if(!files.length){status.textContent='Please select at least one JPG or PNG image.';return;}
+        if(files.length>60){status.textContent='For a smoother experience, select no more than 60 images at once.';return;}
+        if(files.some(f=>!['image/jpeg','image/png'].includes(f.type))){status.textContent='Only JPG and PNG images are supported.';return;}
+        btn.disabled=true;btn.textContent='Creating PDF…';status.textContent='Preparing your images…';
+        try{
+          const {PDFDocument}=await loadPdfLib(),pdf=await PDFDocument.create();
+          const size=q('#imgpdf-size').value,land=q('#imgpdf-layout').value==='landscape';
+          for(let i=0;i<files.length;i++){
+            status.textContent=`Adding image ${i+1} of ${files.length}…`;
+            const raw=await bytes(files[i]),img=files[i].type==='image/png'?await pdf.embedPng(raw):await pdf.embedJpg(raw);
+            let pw,ph;
+            if(size==='image'){pw=img.width;ph=img.height;}
+            else {pw=size==='a4'?595.28:612;ph=size==='a4'?841.89:792;if(land)[pw,ph]=[ph,pw];}
+            const page=pdf.addPage([pw,ph]),margin=size==='image'?0:24,scale=Math.min((pw-margin*2)/img.width,(ph-margin*2)/img.height);
+            const w=img.width*scale,h=img.height*scale;
+            page.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
+          }
+          const data=await pdf.save();save(data,safeName(q('#imgpdf-name').value)+'.pdf');
+          status.textContent=`Done! Created a ${files.length}-page PDF. Your download should begin.`;
+        }catch(e){console.error('MA22 Image to PDF',e);status.textContent=e.message||'Could not create the PDF. Try smaller images.';}
+        finally{btn.disabled=false;btn.textContent='Create PDF';}
+      });
+    }
+  };
+
+  TOOL_UI['extract-pdf-pages']={
+    html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
+      <div class="ma22-pdf-kicker">PDF WORKSPACE</div><h3>Extract selected pages</h3>
+      <p class="ma22-pdf-muted">Create a new PDF containing only the pages you choose. Enter page numbers or ranges, for example 1, 3-5, 8.</p>
+      <div class="field"><label for="extractpdf-file">Choose a PDF file</label><input id="extractpdf-file" type="file" accept="application/pdf"></div>
+      <div class="field"><label for="extractpdf-pages">Pages to extract</label><input id="extractpdf-pages" placeholder="Example: 1, 3-5, 8"></div>
+      <div class="field"><label for="extractpdf-name">Output file name</label><input id="extractpdf-name" maxlength="70" value="ma22-extracted-pages"></div>
+      <div class="ma22-pdf-export"><button class="btn" id="extractpdf-run" type="button">Extract & Download</button><span class="hint" id="extractpdf-status" role="status" aria-live="polite">Choose a PDF to begin.</span></div>
+    </section></div>`,
+    init(root){
+      const q=s=>root.querySelector(s),input=q('#extractpdf-file'),spec=q('#extractpdf-pages'),btn=q('#extractpdf-run'),status=q('#extractpdf-status');
+      btn.addEventListener('click',async()=>{
+        const f=input.files&&input.files[0],raw=spec.value.trim();
+        if(!f){status.textContent='Please choose a PDF file first.';return;}
+        if(!raw){status.textContent='Enter the page numbers you want to extract.';return;}
+        btn.disabled=true;btn.textContent='Extracting…';
+        try{
+          const {PDFDocument}=await loadPdfLib(),src=await PDFDocument.load(await bytes(f)),total=src.getPageCount(),selected=[];
+          raw.split(',').forEach(part=>{
+            const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+            if(!m)throw new Error('Use page numbers like 1, 3-5, 8.');
+            const a=Number(m[1]),b=Number(m[2]||m[1]);
+            if(a<1||b<a||b>total)throw new Error(`Page range ${part.trim()} is invalid. This PDF has ${total} pages.`);
+            for(let n=a;n<=b;n++){if(selected.includes(n-1))throw new Error(`Page ${n} is listed more than once.`);selected.push(n-1);}
+          });
+          if(!selected.length)throw new Error('No pages were selected.');
+          const out=await PDFDocument.create(),pages=await out.copyPages(src,selected);
+          pages.forEach(p=>out.addPage(p));
+          save(await out.save(),safeName(q('#extractpdf-name').value)+'.pdf');
+          status.textContent=`Success! Extracted ${selected.length} page${selected.length===1?'':'s'} from ${total}.`;
+        }catch(e){console.error('MA22 Extract PDF Pages',e);status.textContent=e.message||'Could not extract pages. The PDF may be damaged or password-protected.';}
+        finally{btn.disabled=false;btn.textContent='Extract & Download';}
+      });
+    }
+  };
+
+  TOOL_UI['edit-pdf-metadata']={
+    html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
+      <div class="ma22-pdf-kicker">PDF DOCUMENT DETAILS</div><h3>Edit PDF metadata</h3>
+      <p class="ma22-pdf-muted">Update the document information stored inside a PDF. This does not change visible page content.</p>
+      <div class="field"><label for="metapdf-file">Choose a PDF file</label><input id="metapdf-file" type="file" accept="application/pdf"></div>
+      <div class="field"><label for="metapdf-title">Title</label><input id="metapdf-title" maxlength="160" placeholder="Document title"></div>
+      <div class="field"><label for="metapdf-author">Author</label><input id="metapdf-author" maxlength="120" placeholder="Author or company"></div>
+      <div class="field"><label for="metapdf-subject">Subject</label><input id="metapdf-subject" maxlength="200" placeholder="Document subject"></div>
+      <div class="field"><label for="metapdf-keywords">Keywords</label><input id="metapdf-keywords" maxlength="300" placeholder="Comma-separated keywords"></div>
+      <div class="field"><label for="metapdf-name">Output file name</label><input id="metapdf-name" maxlength="70" value="ma22-metadata-updated"></div>
+      <div class="ma22-pdf-export"><button class="btn" id="metapdf-run" type="button">Update & Download PDF</button><span class="hint" id="metapdf-status" role="status" aria-live="polite">Choose a PDF to begin.</span></div>
+    </section></div>`,
+    init(root){
+      const q=s=>root.querySelector(s),input=q('#metapdf-file'),btn=q('#metapdf-run'),status=q('#metapdf-status');
+      btn.addEventListener('click',async()=>{
+        const f=input.files&&input.files[0];if(!f){status.textContent='Please choose a PDF file first.';return;}
+        btn.disabled=true;btn.textContent='Updating…';
+        try{
+          const {PDFDocument}=await loadPdfLib(),pdf=await PDFDocument.load(await bytes(f));
+          pdf.setTitle(q('#metapdf-title').value.trim());pdf.setAuthor(q('#metapdf-author').value.trim());
+          pdf.setSubject(q('#metapdf-subject').value.trim());
+          const words=q('#metapdf-keywords').value.split(',').map(x=>x.trim()).filter(Boolean);
+          pdf.setKeywords(words);pdf.setCreator('MA22 Smart Suite');pdf.setProducer('MA22 Smart Suite PDF Tools');
+          save(await pdf.save(),safeName(q('#metapdf-name').value)+'.pdf');
+          status.textContent='Metadata updated. Your revised PDF download should begin.';
+        }catch(e){console.error('MA22 PDF Metadata',e);status.textContent=e.message||'Could not update metadata. The PDF may be damaged or password-protected.';}
+        finally{btn.disabled=false;btn.textContent='Update & Download PDF';}
+      });
+    }
+  };
+
+  if(typeof renderTools==='function')renderTools();
+})();
+</script>
+<style id="ma22-pro-refinement-phase8">
+/* Premium language chooser and speech controls */
+.ma22-lang-trigger{width:100%;min-height:50px;border:1px solid #e4e6ef;border-radius:14px;background:#fff;color:#202333;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px system-ui,sans-serif;text-align:left;box-shadow:0 3px 12px rgba(25,35,65,.045)}
+.ma22-lang-trigger small{display:block;color:#85899a;font-size:11px;font-weight:500;margin-top:3px}
+.ma22-lang-trigger .ma22-lang-current{display:flex;align-items:center;gap:10px}
+.ma22-lang-trigger .ma22-lang-globe{width:34px;height:34px;border-radius:11px;background:#f1edff;color:#6744d6;display:grid;place-items:center;font-size:17px}
+.ma22-lang-trigger .ma22-lang-chevron{color:#777}
+.ma22-lang-backdrop{position:fixed;inset:0;background:rgba(17,22,38,.46);z-index:99990;display:flex;align-items:center;justify-content:center;padding:18px}
+.ma22-lang-dialog{width:min(100%,460px);max-height:min(78vh,720px);overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.24);display:flex;flex-direction:column;color:#202333}
+.ma22-lang-head{padding:19px 20px 14px;border-bottom:1px solid #eff0f4}
+.ma22-lang-head strong{font-size:18px;display:block}.ma22-lang-head p{margin:5px 0 0;color:#85899a;font-size:12px}
+.ma22-lang-search{margin:12px 16px 8px;width:calc(100% - 32px);border:1px solid #e7e8ef;border-radius:12px;padding:12px 13px;font-size:14px;outline:none}
+.ma22-lang-list{overflow:auto;padding:4px 10px 12px}
+.ma22-lang-option{width:100%;border:0;background:#fff;color:#252839;padding:12px 12px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:12px;min-height:54px}
+.ma22-lang-option:active,.ma22-lang-option:hover{background:#f6f4ff}
+.ma22-lang-option .ma22-lang-mark{width:34px;height:34px;border-radius:10px;background:#f4f5f8;display:grid;place-items:center;color:#565b6c;font-size:13px;font-weight:700}
+.ma22-lang-option .ma22-lang-name{flex:1;font-size:14px;font-weight:600}.ma22-lang-option .ma22-lang-native{display:block;color:#8b8e9d;font-size:11px;font-weight:400;margin-top:2px}
+.ma22-lang-option .ma22-lang-check{color:#6547d4;font-size:19px;opacity:0}.ma22-lang-option[aria-selected=true]{background:#f4f1ff}.ma22-lang-option[aria-selected=true] .ma22-lang-check{opacity:1}
+.ma22-speech-panel{margin:10px 0 12px;padding:13px;border:1px solid #e8e8f0;border-radius:15px;background:#fafaff;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ma22-speech-panel .field{margin:0}.ma22-speech-panel label{font-size:11px;font-weight:700;color:#555b6c;display:block;margin-bottom:6px}
+.ma22-speech-panel select{width:100%;min-height:40px;border:1px solid #e2e3eb;border-radius:10px;background:#fff;padding:0 9px;color:#282b39;font-size:12px}
+.ma22-speech-speed{grid-column:1/-1}.ma22-speech-speed input{width:100%;accent-color:#6a4add}.ma22-speech-speed .speed-caption{display:flex;justify-content:space-between;color:#777d8d;font-size:11px}
+.ma22-ai-actions{flex-wrap:wrap;align-items:center}
+.ma22-bg-note{font-size:12px;line-height:1.55;color:#707688;background:#f7f8fc;border:1px solid #eceef4;border-radius:12px;padding:10px 12px;margin:10px 0}
+.ma22-bg-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ma22-bg-preview figure{margin:0;padding:8px;border:1px solid #eceef4;border-radius:12px;background:#fff;min-width:0}
+.ma22-bg-preview img{display:block;width:100%;max-height:240px;object-fit:contain;background:repeating-conic-gradient(#eee 0% 25%,#fff 0% 50%) 50%/16px 16px;border-radius:8px}
+.ma22-bg-preview figcaption{font-size:11px;color:#707688;margin-top:6px;text-align:center}
+@media(max-width:520px){.ma22-lang-backdrop{padding:12px}.ma22-lang-dialog{max-height:82vh;border-radius:19px}.ma22-speech-panel{grid-template-columns:1fr 1fr}}
+</style>
+<script id="ma22-pro-refinement-phase8-js">
+(function(){
+ const LANG_META=[
+  ["auto","Same as input / follow my instruction","Automatic","AUTO"],
+  ["Urdu (اردو script)","Urdu","اردو","UR"],
+  ["Roman Urdu","Roman Urdu","Roman Urdu","RU"],
+  ["English","English","English","EN"],
+  ["Hindi (Devanagari script)","Hindi","हिन्दी","HI"],
+  ["Arabic","Arabic","العربية","AR"],
+  ["Punjabi","Punjabi","پنجابی","PA"],
+  ["Spanish","Spanish","Español","ES"],
+  ["French","French","Français","FR"],
+  ["German","German","Deutsch","DE"],
+  ["Chinese","Chinese","中文","ZH"]
+ ];
+ function enhanceLanguage(root){
+  const sel=root.querySelector("#ma22-ai-output-language");if(!sel||sel.dataset.ma22Enhanced)return;sel.dataset.ma22Enhanced="1";
+  const wrap=sel.closest(".field");if(!wrap)return;
+  sel.style.position="absolute";sel.style.width="1px";sel.style.height="1px";sel.style.opacity="0";sel.style.pointerEvents="none";sel.tabIndex=-1;
+  const trigger=document.createElement("button");trigger.type="button";trigger.className="ma22-lang-trigger";
+  trigger.innerHTML='<span class="ma22-lang-current"><span class="ma22-lang-globe">◎</span><span><span class="ma22-lang-label"></span><small>Choose the language for your result</small></span></span><span class="ma22-lang-chevron">⌄</span>';
+  wrap.appendChild(trigger);
+  const label=trigger.querySelector(".ma22-lang-label");
+  const current=()=>LANG_META.find(x=>x[0]===sel.value)||LANG_META[0];
+  const refresh=()=>label.textContent=current()[1]+(current()[0]==="Urdu (اردو script)"?" · اردو":"");
+  refresh();sel.addEventListener("change",refresh);
+  trigger.addEventListener("click",()=>{
+   const backdrop=document.createElement("div");backdrop.className="ma22-lang-backdrop";
+   const dialog=document.createElement("section");dialog.className="ma22-lang-dialog";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
+   dialog.innerHTML='<div class="ma22-lang-head"><strong>Output language</strong><p>Select how MA22 should write your result.</p></div><input class="ma22-lang-search" type="search" placeholder="Search languages…" aria-label="Search languages"><div class="ma22-lang-list"></div>';
+   const list=dialog.querySelector(".ma22-lang-list"),search=dialog.querySelector(".ma22-lang-search");
+   const paint=()=>{const q=search.value.trim().toLowerCase();list.innerHTML="";LANG_META.filter(x=>x.slice(1,3).join(" ").toLowerCase().includes(q)).forEach(x=>{
+    const b=document.createElement("button");b.type="button";b.className="ma22-lang-option";b.setAttribute("aria-selected",String(sel.value===x[0]));
+    const mark=document.createElement("span");mark.className="ma22-lang-mark";mark.textContent=x[3];
+    const name=document.createElement("span");name.className="ma22-lang-name";name.textContent=x[1];
+    const native=document.createElement("span");native.className="ma22-lang-native";native.textContent=x[2];
+    const check=document.createElement("span");check.className="ma22-lang-check";check.textContent="✓";
+    name.appendChild(native);b.append(mark,name,check);b.addEventListener("click",()=>{sel.value=x[0];sel.dispatchEvent(new Event("change",{bubbles:true}));refresh();backdrop.remove()});list.appendChild(b);
+   })};
+   paint();search.addEventListener("input",paint);backdrop.appendChild(dialog);document.body.appendChild(backdrop);search.focus();
+   backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.remove()});
+   const esc=e=>{if(e.key==="Escape"){backdrop.remove();document.removeEventListener("keydown",esc)}};
+   document.addEventListener("keydown",esc);
+  });
+ }
+ function enhanceAiVoice(root){
+  const speak=root.querySelector("#ma22-ai-speak"),stop=root.querySelector("#ma22-ai-stop");
+  if(!speak||!stop||speak.dataset.ma22Enhanced)return;speak.dataset.ma22Enhanced="1";
+  const panel=document.createElement("div");panel.className="ma22-speech-panel";
+  panel.innerHTML='<div class="field"><label>Voice style</label><select class="ma22-voice-gender"><option value="female">Female</option><option value="male">Male</option><option value="any">Any available voice</option></select></div><div class="field"><label>Voice</label><select class="ma22-voice-choice"><option value="">Default device voice</option></select></div><div class="field ma22-speech-speed"><label>Speaking speed</label><input class="ma22-voice-rate" type="range" min="0.65" max="1.15" step="0.05" value="0.8"><div class="speed-caption"><span>Slower</span><strong class="ma22-rate-value">0.80×</strong><span>Normal</span></div></div>';
+  const actions=speak.closest(".ma22-ai-actions");if(actions)actions.insertAdjacentElement("afterend",panel);
+  const gender=panel.querySelector(".ma22-voice-gender"),voice=panel.querySelector(".ma22-voice-choice"),rate=panel.querySelector(".ma22-voice-rate"),rateValue=panel.querySelector(".ma22-rate-value");
+  const classify=n=>/female|woman|zira|samantha|victoria|karen|hazel|susan|heera|kalpana|lekha|sara|tessa|monica|paulina|amelie|anna|alice|aditi|veena|hema|helena|lucia|ioana/i.test(n)?"female":/\bmale\b|david|mark|james|daniel|ravi|hemant|fred|alex|tom|rishi|thomas|diego|jorge|pablo|mourad|rocko|eddy/i.test(n)?"male":"other";
+  const voices=()=>window.speechSynthesis?window.speechSynthesis.getVoices():[];
+  const refresh=()=>{const lang=(root.querySelector("#ma22-ai-output-language")?.value||"auto");const locale=({"Urdu (اردو script)":"ur","Roman Urdu":"ur","English":"en","Hindi (Devanagari script)":"hi","Arabic":"ar","Punjabi":"pa","Spanish":"es","French":"fr","German":"de","Chinese":"zh"}[lang]||"");const list=voices().filter(v=>(!locale||v.lang.toLowerCase().startsWith(locale))&&(gender.value==="any"||classify(v.name)===gender.value));voice.innerHTML="";if(!list.length){const o=document.createElement("option");o.value="";o.textContent="No matching voice on this device";voice.appendChild(o);return}list.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" · "+v.lang;voice.appendChild(o)});};
+  gender.addEventListener("change",refresh);root.querySelector("#ma22-ai-output-language")?.addEventListener("change",refresh);
+  rate.addEventListener("input",()=>rateValue.textContent=(+rate.value).toFixed(2)+"×");
+  if(window.speechSynthesis){window.speechSynthesis.addEventListener?.("voiceschanged",refresh);setTimeout(refresh,250);}
+  speak.addEventListener("click",e=>{
+   e.preventDefault();e.stopImmediatePropagation();
+   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+   const raw=root.querySelector("#ma22-ai-result")?.dataset.rawAnswer||root.querySelector("#ma22-ai-result")?.textContent||"";
+   if(!raw.trim())return;
+   window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(raw);
+   const lang=root.querySelector("#ma22-ai-output-language")?.value||"auto";
+   u.lang=({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR","German":"de-DE","Chinese":"zh-CN"}[lang]||"en-US");
+   u.rate=Number(rate.value)||0.8;const selected=voices().filter(v=>{const code=u.lang.split("-")[0].toLowerCase();return v.lang.toLowerCase().startsWith(code)&&(gender.value==="any"||classify(v.name)===gender.value)})[Number(voice.value)];
+   if(selected)u.voice=selected;
+   u.onend=()=>{speak.disabled=false;stop.disabled=true};u.onerror=()=>{speak.disabled=false;stop.disabled=true};
+   speak.disabled=true;stop.disabled=false;window.speechSynthesis.speak(u);
+  },true);
+  stop.addEventListener("click",()=>{window.speechSynthesis?.cancel();speak.disabled=false;stop.disabled=true;});
+ }
+ function improveBackgroundTool(root,id){
+  const panel=root.querySelector(".tm-panel")||root;
+  if(!["background-remover","background-changer"].includes(id))return;
+  if(panel.querySelector(".ma22-bg-note"))return;
+  const note=document.createElement("div");note.className="ma22-bg-note";
+  note.textContent="Improved edge-aware removal: the tool samples the image edges and removes only connected background areas. Best results still come from plain or evenly lit backgrounds; hair and complex scenes may need AI segmentation.";
+  const target=panel.querySelector("#tu-out");if(target)target.insertAdjacentElement("beforebegin",note);
+  const tol=panel.querySelector("#tu-tol");if(tol){tol.min="10";tol.max="100";tol.value="35";const label=tol.closest(".field")?.querySelector("label");if(label)label.textContent="Background sensitivity";}
+ }
+ function install(){
+  if(typeof window.showTool!=="function"||window.showTool.__ma22Phase8)return;
+  const old=window.showTool;
+  const wrapped=function(id){const result=old.apply(this,arguments);setTimeout(()=>{const root=document.getElementById("toolBody")||document.getElementById("modalBody")||document;enhanceLanguage(root);enhanceAiVoice(root);improveBackgroundTool(root,id);},0);return result};
+  wrapped.__ma22Phase8=true;window.showTool=wrapped;
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
+ setTimeout(install,500);
+})();
+</script>
+<script id="ma22-spreadsheet-studio-phase8">
+(function(){
+ const loadXlsx=()=>new Promise((resolve,reject)=>{
+  if(window.XLSX)return resolve(window.XLSX);
+  const old=document.querySelector('script[data-ma22-xlsx]');
+  if(old){old.addEventListener('load',()=>window.XLSX?resolve(window.XLSX):reject(new Error('Spreadsheet engine failed to start.')),{once:true});old.addEventListener('error',()=>reject(new Error('Could not load spreadsheet engine.')),{once:true});return;}
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.async=true;s.dataset.ma22Xlsx='1';
+  s.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error('Spreadsheet engine failed to start.'));s.onerror=()=>reject(new Error('Could not load spreadsheet engine. Check your connection.'));document.head.appendChild(s);
+ });
+ const add=(id,name,desc,ui)=>{if(!tools.some(t=>t.id===id))tools.push({id,name,desc,cat:"developer",kind:"spreadsheet"});const t=tools.find(t=>t.id===id);t.future=false;t.desc=desc;TOOL_UI[id]=ui;};
+ const shell=(title,desc,accept,extra)=>`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card"><div class="ma22-pdf-kicker">SPREADSHEET STUDIO</div><h3>${title}</h3><p class="ma22-pdf-muted">${desc}</p><div class="field"><label for="sheet-file">Choose file</label><input id="sheet-file" type="file" accept="${accept}"></div>${extra||""}<div class="ma22-pdf-export"><button class="btn" id="sheet-run" type="button">Convert & Download</button><span class="hint" id="sheet-status" role="status" aria-live="polite">Choose a file to begin.</span></div></section></div>`;
+ add("csv-to-excel","CSV to Excel Converter","Convert CSV files into Excel workbooks (.xlsx) in your browser.",{
+  html:shell("CSV to Excel","Convert comma-separated data into a formatted Excel workbook.",".csv,text/csv",'<div class="field"><label for="sheet-name">Worksheet name</label><input id="sheet-name" maxlength="31" value="Data"></div>'),
+  init(root){const q=s=>root.querySelector(s);q("#sheet-run").onclick=async()=>{const f=q("#sheet-file").files[0];if(!f){q("#sheet-status").textContent="Choose a CSV file first.";return;}const b=q("#sheet-run"),st=q("#sheet-status");b.disabled=true;try{const X=await loadXlsx(),txt=await f.text(),wb=X.read(txt,{type:"string"}),ws=wb.Sheets[wb.SheetNames[0]];const name=(q("#sheet-name").value.trim()||"Data").slice(0,31);const out=X.utils.book_new();X.utils.book_append_sheet(out,ws,name);X.writeFile(out,(f.name.replace(/\.csv$/i,"")||"spreadsheet")+".xlsx");st.textContent="Excel workbook created. Your download should begin.";}catch(e){st.textContent=e.message||"Could not convert this CSV file.";}finally{b.disabled=false;}};}
+ });
+ add("excel-to-csv","Excel to CSV Converter","Export a worksheet from an Excel workbook as a CSV file.",{
+  html:shell("Excel to CSV","Choose an Excel workbook and export one worksheet as CSV.",".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+  init(root){const q=s=>root.querySelector(s);q("#sheet-run").onclick=async()=>{const f=q("#sheet-file").files[0];if(!f){q("#sheet-status").textContent="Choose an Excel file first.";return;}const b=q("#sheet-run"),st=q("#sheet-status");b.disabled=true;try{const X=await loadXlsx(),wb=X.read(await f.arrayBuffer(),{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],csv=X.utils.sheet_to_csv(ws);const blob=new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(f.name.replace(/\.(xlsx|xls)$/i,"")||"spreadsheet")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);st.textContent="CSV file created from worksheet: "+wb.SheetNames[0];}catch(e){st.textContent=e.message||"Could not convert this workbook.";}finally{b.disabled=false;}};}
+ });
+ add("spreadsheet-viewer","Excel & CSV Viewer","Preview rows and columns from CSV and Excel files.",{
+  html:shell("Spreadsheet preview","Open a CSV or Excel file and preview its first 100 rows.",".csv,.xlsx,.xls,text/csv",'<div class="field"><label>Preview</label><div id="sheet-preview" class="result">Your spreadsheet preview will appear here.</div></div>'),
+  init(root){const q=s=>root.querySelector(s),input=q("#sheet-file"),st=q("#sheet-status"),preview=q("#sheet-preview");input.addEventListener("change",async()=>{const f=input.files[0];if(!f)return;try{const X=await loadXlsx(),wb=X.read(await f.arrayBuffer(),{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],rows=X.utils.sheet_to_json(ws,{header:1,raw:false}).slice(0,100);if(!rows.length){preview.textContent="This worksheet is empty.";return;}const table=document.createElement("table");table.style.cssText="width:100%;border-collapse:collapse;font-size:12px;display:block;overflow:auto;max-height:360px";rows.forEach((row,i)=>{const tr=document.createElement("tr");row.forEach(cell=>{const td=document.createElement(i===0?"th":"td");td.textContent=String(cell??"");td.style.cssText="border:1px solid #e5e7ef;padding:7px;text-align:left;white-space:nowrap";tr.appendChild(td)});table.appendChild(tr)});preview.replaceChildren(table);st.textContent=`${wb.SheetNames[0]} · showing up to ${rows.length} rows`;}catch(e){st.textContent=e.message||"Could not read this spreadsheet.";}});q("#sheet-run").textContent="Load Preview";q("#sheet-run").onclick=()=>input.dispatchEvent(new Event("change")); }
+ });
+ if(typeof renderTools==="function")renderTools();
+})();
+</script>
 </body>
 </html>
