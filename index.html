@@ -675,6 +675,36 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:560px){.tm-modal-body{padding:12px!important}.ma22-pdf-card,.ma22-pdf-preview{padding:12px}.ma22-pdf-export{align-items:stretch}.ma22-pdf-export .btn{width:100%}.ma22-sharebar{justify-content:flex-start}}
 </style>
 
+<style id="ma22-professional-workspace">
+/* MA22 Professional full-screen tool workspace */
+#modalBackdrop{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#f4f6fb!important;backdrop-filter:none!important}
+#modalBackdrop .modal{width:100%!important;height:100dvh!important;max-height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#modalBackdrop .modal-head{flex:0 0 auto;padding:16px clamp(18px,4vw,42px)!important;background:#fff!important;border-bottom:1px solid #e8ebf2!important}
+#modalBackdrop .modal-head h2{font-size:clamp(20px,2.2vw,27px)!important;color:#182033!important}
+#modalBackdrop .modal-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,34px)!important;background:#fff!important;width:100%;max-width:1120px;margin:0 auto}
+#modalBackdrop .tm-banner{border-radius:18px!important;margin-bottom:22px!important}
+#modalBackdrop .tm-panel{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
+#modalBackdrop .field textarea,#modalBackdrop .field input,#modalBackdrop .field select{background:#f8f9fc!important;color:#182033!important;border-color:#e3e7ef!important;font-size:15px!important}
+#modalBackdrop .result,#modalBackdrop .ma22-ai-result{background:#f7f8fc!important;color:#182033!important;border:1px solid #e7eaf1!important;border-radius:15px!important;line-height:1.75!important;font-size:15px!important;padding:18px!important}
+#modalBackdrop [data-share="instagram"],#modalBackdrop #plShare{display:none!important}
+#modalBackdrop .ma22-sharebar{justify-content:flex-end!important;margin:14px 0!important}
+#modalBackdrop .ma22-share-icon{width:38px!important;height:38px!important;background:#fff!important}
+@media(min-width:900px){#modalBackdrop .modal-body{padding:34px 52px!important}}
+@media(prefers-reduced-motion:no-preference){#modalBackdrop.show .modal{animation:ma22WorkspaceIn .18s ease-out}}
+@keyframes ma22WorkspaceIn{from{opacity:.94;transform:translateY(5px)}to{opacity:1;transform:none}}
+</style>
+<style id="ma22-ai-voice-upgrade">
+/* AI voice + language controls */
+.ma22-ai-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0 15px}
+.ma22-ai-controls .field{margin:0;flex:1 1 220px;min-width:180px}
+.ma22-ai-controls select{width:100%;padding:11px 12px;border:1px solid #e3e7ef;border-radius:12px;background:#f8f9fc;color:#182033}
+.ma22-voice-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #e3e7ef;background:#fff;color:#273249;border-radius:12px;padding:10px 13px;font-weight:700;font-size:13px}
+.ma22-voice-btn:disabled{opacity:.45;cursor:not-allowed}
+.ma22-voice-btn.active{background:#f1edff;border-color:#8b75ee;color:#5b42ce}
+#ma22-ai-result{direction:auto;text-align:start;unicode-bidi:plaintext}
+#modalBackdrop .tm-panel{max-width:100%!important}
+@media(max-width:650px){.ma22-ai-controls{align-items:stretch}.ma22-ai-controls .field{flex-basis:100%}.ma22-voice-btn{flex:1;justify-content:center}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -1991,6 +2021,8 @@ function tmSeo(t){
  const m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",t.desc+" Free, fast and runs in your browser.");
 }
 function closeModalSilent(){
+ try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+ try{if(window.__ma22ActiveRecognition)window.__ma22ActiveRecognition.stop();window.__ma22ActiveRecognition=null;}catch(e){}
  backdrop.classList.remove("show");body.innerHTML="";document.getElementById("modalShare").hidden=true;
  document.title=TM_DEF_TITLE;const m=document.querySelector('meta[name="description"]');if(m&&TM_DEF_DESC)m.setAttribute("content",TM_DEF_DESC);
 }
@@ -2011,7 +2043,7 @@ function showTool(id){
  const fb=`<details class="tm-feedback-later"><summary>Give feedback</summary>${tmFeedback(id)}</details>`;
  if(ui){
   const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
-  const actions=`<div class="tm-actions">${sampleBtn}${id==="create-pdf"?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
+  const actions=`<div class="tm-actions">${sampleBtn}${(id==="create-pdf"||id.startsWith("ai-")||id.endsWith("-writer")||id==="tone-detector"||id==="idea-generator"||id==="essay-outliner"||id==="title-generator"||id==="business-name-generator"||id==="bio-writer"||id==="ai-proofreader"||id==="interview-question-generator"||id==="image-prompt-generator"||id==="code-explainer")?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
   showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${shareBar}${how}${relHTML}${fb}`);
   ui.init(body);
   const tryBtn=tuq(body,"#tm-try");
@@ -2081,7 +2113,7 @@ function showTool(id){
  const fb=`<details class="tm-feedback-later"><summary>Give feedback</summary>${tmFeedback(id)}</details>`;
  if(ui){
   const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
-  const actions=`<div class="tm-actions">${sampleBtn}${id==="create-pdf"?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
+  const actions=`<div class="tm-actions">${sampleBtn}${(id==="create-pdf"||id.startsWith("ai-")||id.endsWith("-writer")||id==="tone-detector"||id==="idea-generator"||id==="essay-outliner"||id==="title-generator"||id==="business-name-generator"||id==="bio-writer"||id==="ai-proofreader"||id==="interview-question-generator"||id==="image-prompt-generator"||id==="code-explainer")?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
   showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${shareBar}${how}${relHTML}${fb}`);
   ui.init(body);
   const tryBtn=tuq(body,"#tm-try");
@@ -2677,20 +2709,42 @@ function qrEncode(text){
    ${id==="ai-translator"?'<div class="field"><label for="ma22-ai-language">Translate into</label><input id="ma22-ai-language" type="text" placeholder="e.g. English, Urdu, Arabic" value="English"></div>':""}
    ${["ai-writer","ai-rewriter","email-reply-writer","caption-writer","product-description-writer","cover-letter-writer","social-post-writer","script-writer","bio-writer","ad-copy-generator","story-generator"].includes(id)?'<div class="field"><label for="ma22-ai-tone">Style / tone</label><select id="ma22-ai-tone"><option>Professional</option><option>Friendly</option><option>Simple and clear</option><option>Persuasive</option><option>Creative</option><option>Formal</option></select></div>':""}
    ${id==="ai-seo"?'<div class="field"><label for="ma22-ai-keywords">Target keywords (optional)</label><input id="ma22-ai-keywords" type="text" placeholder="e.g. smart tools, free online tools"></div>':""}
+   <div class="ma22-ai-controls">
+    <div class="field"><label for="ma22-ai-output-language">Output language</label><select id="ma22-ai-output-language"><option value="auto">Same as input / follow my instruction</option><option value="Urdu (اردو script)">Urdu (اردو)</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi (Devanagari script)">Hindi (हिन्दी)</option><option value="Arabic">Arabic (العربية)</option><option value="Punjabi">Punjabi</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Chinese">Chinese</option></select></div>
+    <button class="ma22-voice-btn" type="button" id="ma22-ai-mic" aria-label="Speak input">🎙️ Speak</button>
+   </div>
    <div class="tu-actions"><button class="btn small" type="button" id="ma22-ai-run">Generate with AI</button><span class="hint" id="ma22-ai-status" role="status"></span></div>
    <div class="result" id="ma22-ai-result" aria-live="polite">Your AI result will appear here.</div>
-   <div class="tu-actions" style="margin-top:10px"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button></div>`,
+   <div class="tu-actions" style="margin-top:10px;align-items:center;gap:8px"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button><button class="ma22-voice-btn" type="button" id="ma22-ai-speak" disabled>🔊 Listen</button><button class="ma22-voice-btn" type="button" id="ma22-ai-stop" disabled>■ Stop</button></div>`,
    init(r){
-    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy");
+    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy"),languageSel=r.querySelector("#ma22-ai-output-language"),mic=r.querySelector("#ma22-ai-mic"),speak=r.querySelector("#ma22-ai-speak"),stopSpeak=r.querySelector("#ma22-ai-stop");
+    let recognition=null;
+    const speechLocale=()=>({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR","German":"de-DE","Chinese":"zh-CN"}[languageSel.value]||"en-US");
+    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SpeechRecognition){mic.disabled=true;mic.title="Voice input is not supported in this browser. Try Chrome."}
+    mic.addEventListener("click",()=>{
+     if(!SpeechRecognition){status.textContent="Voice input is not supported in this browser.";return}
+     try{if(recognition){recognition.stop();recognition=null;window.__ma22ActiveRecognition=null;mic.classList.remove("active");mic.textContent="🎙️ Speak";return}
+      recognition=new SpeechRecognition();window.__ma22ActiveRecognition=recognition;recognition.lang=speechLocale();recognition.interimResults=true;recognition.continuous=false;
+      recognition.onstart=()=>{mic.classList.add("active");mic.textContent="Listening…";status.textContent="Listening. Speak now."};
+      recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}if(finalText)input.value=(input.value.trim()?input.value.trim()+" ":"")+finalText;else if(interim)status.textContent="Hearing: "+interim;};
+      recognition.onerror=e=>{status.textContent=e.error==="not-allowed"?"Microphone permission was denied.":"Voice input error: "+e.error};
+      recognition.onend=()=>{recognition=null;mic.classList.remove("active");mic.textContent="🎙️ Speak";if(!status.textContent.startsWith("Voice input error"))status.textContent="Voice input finished."};recognition.start();
+     }catch(e){recognition=null;status.textContent="Could not start microphone. Check browser permission."}
+    });
+    speak.addEventListener("click",()=>{const raw=out.dataset.rawAnswer||out.textContent;if(!raw.trim()||!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(raw);u.lang=speechLocale();u.onstart=()=>{speak.disabled=true;stopSpeak.disabled=false};u.onend=u.onerror=()=>{speak.disabled=false;stopSpeak.disabled=true};window.speechSynthesis.speak(u)});
+    stopSpeak.addEventListener("click",()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();speak.disabled=!out.dataset.rawAnswer;stopSpeak.disabled=true});
     run.addEventListener("click",async()=>{
      const value=input.value.trim();if(!value){status.textContent="Please enter some text first.";input.focus();return}
      const tone=r.querySelector("#ma22-ai-tone")?.value||"Natural";
-     const language=r.querySelector("#ma22-ai-language")?.value.trim()||"English";
+     const translateLanguage=r.querySelector("#ma22-ai-language")?.value.trim()||"";
+     const chosenLanguage=languageSel.value;
+     const language=translateLanguage||((chosenLanguage==="auto")?"Same language and script as the user's input, unless the user explicitly requests another language":"Write the entire answer in "+chosenLanguage);
      const keywords=r.querySelector("#ma22-ai-keywords")?.value.trim()||"";
-     const options=[`Tone: ${tone}`,`Target language: ${language}`,keywords?`Target keywords: ${keywords}`:""].filter(Boolean).join("\n");
-     const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nReturn only the finished result. Be accurate, clear and helpful.`;
+     const options=[`Tone: ${tone}`,`Output language: ${language}`,keywords?`Target keywords: ${keywords}`:""].filter(Boolean).join("\n");
+     const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nDetect the language of the user input and follow any explicitly requested output language. If the user asks for Urdu, write in proper Urdu script (اردو), not Roman Urdu. If the user asks for Roman Urdu, use Roman Urdu. If no language is specified, respond in the same language and script as the user. Preserve requested language for headings, labels, examples and the entire answer. Return only the finished result. Be accurate, clear and helpful.`;
      run.disabled=true;copy.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
-     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;status.textContent="Done."}
+     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;speak.disabled=!window.speechSynthesis;status.textContent="Done."}
      catch(e){console.error("MA22 AI error",e);out.textContent="AI request failed. Please try again in a moment.";status.textContent=(e&&e.message?e.message:"Check Firebase AI Logic and App Check setup.").slice(0,180)}
      finally{run.disabled=false}
     });
