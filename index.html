@@ -675,89 +675,6 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:560px){.tm-modal-body{padding:12px!important}.ma22-pdf-card,.ma22-pdf-preview{padding:12px}.ma22-pdf-export{align-items:stretch}.ma22-pdf-export .btn{width:100%}.ma22-sharebar{justify-content:flex-start}}
 </style>
 
-<style id="ma22-professional-workspace">
-/* MA22 Professional full-screen tool workspace */
-#modalBackdrop{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#f4f6fb!important;backdrop-filter:none!important}
-#modalBackdrop .modal{width:100%!important;height:100dvh!important;max-height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
-#modalBackdrop .modal-head{flex:0 0 auto;padding:16px clamp(18px,4vw,42px)!important;background:#fff!important;border-bottom:1px solid #e8ebf2!important}
-#modalBackdrop .modal-head h2{font-size:clamp(20px,2.2vw,27px)!important;color:#182033!important}
-#modalBackdrop .modal-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,34px)!important;background:#fff!important;width:100%;max-width:1120px;margin:0 auto}
-#modalBackdrop .tm-banner{border-radius:18px!important;margin-bottom:22px!important}
-#modalBackdrop .tm-panel{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
-#modalBackdrop .field textarea,#modalBackdrop .field input,#modalBackdrop .field select{background:#f8f9fc!important;color:#182033!important;border-color:#e3e7ef!important;font-size:15px!important}
-#modalBackdrop .result,#modalBackdrop .ma22-ai-result{background:#f7f8fc!important;color:#182033!important;border:1px solid #e7eaf1!important;border-radius:15px!important;line-height:1.75!important;font-size:15px!important;padding:18px!important}
-#modalBackdrop [data-share="instagram"],#modalBackdrop #plShare{display:none!important}
-#modalBackdrop .ma22-sharebar{justify-content:flex-end!important;margin:14px 0!important}
-#modalBackdrop .ma22-share-icon{width:38px!important;height:38px!important;background:#fff!important}
-@media(min-width:900px){#modalBackdrop .modal-body{padding:34px 52px!important}}
-@media(prefers-reduced-motion:no-preference){#modalBackdrop.show .modal{animation:ma22WorkspaceIn .18s ease-out}}
-@keyframes ma22WorkspaceIn{from{opacity:.94;transform:translateY(5px)}to{opacity:1;transform:none}}
-</style>
-<style id="ma22-workspace-phase2-fixes">
-/* Phase 2: strengthen the full-screen workspace on narrow phones and wide desktops. */
-#modalBackdrop{width:100%;height:100%;height:100dvh;overflow:hidden!important;padding:0!important}
-#modalBackdrop .modal{width:100%;max-width:100%;min-width:0;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;overflow:hidden;box-sizing:border-box}
-#modalBackdrop .modal-head{width:100%;min-width:0;box-sizing:border-box;gap:12px}
-#modalBackdrop .modal-head h2{min-width:0;overflow-wrap:anywhere}
-#modalBackdrop .modal-body{width:100%;min-width:0;max-width:1120px;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
-#modalBackdrop .tm-panel,#modalBackdrop .tm-banner,#modalBackdrop .tm-actions,#modalBackdrop .ma22-sharebar,#modalBackdrop .tm-how,#modalBackdrop .tm-compact-related,#modalBackdrop .tm-feedback-later{min-width:0;max-width:100%;box-sizing:border-box}
-#modalBackdrop .tm-panel>*{min-width:0;max-width:100%}
-#modalBackdrop input,#modalBackdrop textarea,#modalBackdrop select,#modalBackdrop button{max-width:100%;box-sizing:border-box}
-#modalBackdrop img,#modalBackdrop canvas,#modalBackdrop video,#modalBackdrop iframe{max-width:100%}
-#modalBackdrop pre,#modalBackdrop code{white-space:pre-wrap;overflow-wrap:anywhere}
-#modalBackdrop .ma22-sharebar{justify-content:flex-end;gap:8px}
-@media(max-width:650px){
- #modalBackdrop .modal-head{padding:13px 16px!important}
- #modalBackdrop .modal-body{padding:16px!important}
- #modalBackdrop .tm-banner{padding:14px!important}
- #modalBackdrop .tm-actions{gap:8px;flex-wrap:wrap}
- #modalBackdrop .ma22-share-icon{width:40px;height:40px;flex:0 0 40px}
- #modalBackdrop .field textarea{min-height:124px}
-}
-@media(min-width:1100px){
- #modalBackdrop .modal-body{max-width:1180px;padding-left:56px!important;padding-right:56px!important}
-}
-</style>
-<style id="ma22-ai-voice-upgrade">
-/* AI voice + language controls: compact, accessible and mobile-safe */
-.ma22-ai-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 15px;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
-.ma22-ai-controls .field{margin:0;flex:1 1 220px;min-width:0;max-width:100%}
-.ma22-ai-controls select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid #e3e7ef;border-radius:12px;background:#f8f9fc;color:#182033}
-.ma22-voice-btn{display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #e3e7ef;background:#fff;color:#273249;border-radius:13px;cursor:pointer}
-.ma22-voice-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ma22-voice-btn:disabled{opacity:.45;cursor:not-allowed}
-.ma22-voice-btn.active{background:#f1edff;border-color:#8b75ee;color:#5b42ce;box-shadow:0 0 0 3px #8b75ee1c}
-.ma22-voice-btn:focus-visible{outline:3px solid #8b75ee55;outline-offset:2px}
-#ma22-ai-result{direction:auto;text-align:start;unicode-bidi:plaintext;overflow-wrap:anywhere;word-break:normal}
-#modalBackdrop .tm-panel{max-width:100%!important;width:100%;min-width:0;box-sizing:border-box}
-#modalBackdrop .modal-body{box-sizing:border-box;overflow-x:hidden!important;min-width:0}
-#modalBackdrop .modal-body *{max-width:100%;box-sizing:border-box}
-#modalBackdrop .field,#modalBackdrop .tu-actions,#modalBackdrop .ma22-ai-controls{min-width:0;max-width:100%}
-@media(max-width:650px){
- .ma22-ai-controls{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:end;gap:9px}
- .ma22-ai-controls .field{width:100%;min-width:0}
- .ma22-ai-controls .field label{overflow-wrap:anywhere}
- .ma22-ai-controls .ma22-voice-btn{justify-self:end;align-self:end}
- #modalBackdrop .modal-body{padding:16px!important}
- #modalBackdrop .tm-banner{max-width:100%;overflow-wrap:anywhere}
- #modalBackdrop .field textarea,#modalBackdrop .field input,#modalBackdrop .field select{min-width:0;max-width:100%}
-}
-</style>
-<style id="ma22-ai-studio-phase3">
-.ma22-ai-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.ma22-ai-actions .btn{min-height:40px}
-.ma22-ai-actions .ma22-voice-btn{width:40px;height:40px;min-width:40px;flex-basis:40px}
-.ma22-ai-actions .ma22-voice-btn svg{width:18px;height:18px}
-.ma22-ai-history{margin-top:14px;border:1px solid #e7eaf1;border-radius:14px;background:#fff;overflow:hidden}
-.ma22-ai-history>summary{padding:12px 14px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#273249;display:flex;justify-content:space-between;align-items:center}
-.ma22-ai-history>summary::-webkit-details-marker{display:none}
-.ma22-ai-history-list{padding:0 12px 12px;display:grid;gap:8px}
-.ma22-ai-history-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #edf0f5;border-radius:10px;background:#f8f9fc;min-width:0}
-.ma22-ai-history-item button{border:0;background:transparent;color:#273249;text-align:left;cursor:pointer;min-width:0;flex:1;font:inherit;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ma22-ai-history-item .ma22-ai-delete{flex:0 0 auto;color:#9b3445;font-size:11px}
-.ma22-ai-history-empty{font-size:12px;color:#7a8496;padding:8px 2px}
-@media(max-width:560px){.ma22-ai-actions{gap:7px}.ma22-ai-actions .btn{flex:1 1 auto}.ma22-ai-history-item{padding:9px}}
-</style>
 </head>
 <body>
 <header class="topbar">
@@ -1091,9 +1008,6 @@ const tools = [
 const FUTURE_TOOLS={"image": [["Background Remover", "Remove image backgrounds automatically.", "wand"], ["Image Cropper", "Crop images to any size or aspect ratio.", "crop"], ["Image Rotator & Flipper", "Rotate or flip images in one click.", "rotate"], ["WebP Converter", "Convert images to and from WebP format.", "swap"], ["Image Format Converter", "Convert between JPG, PNG, WebP, GIF and BMP.", "swap"], ["Image Watermark", "Add text or logo watermarks to your photos.", "drop"], ["Image Color Picker", "Pick exact colour codes from any image.", "palette"], ["Photo Filters & Effects", "Adjust brightness, contrast and apply filters.", "sun"], ["Image to Base64", "Turn images into Base64 strings.", "code"], ["Favicon Generator", "Create favicons from any image.", "star"], ["Blur & Pixelate Tool", "Hide faces or sensitive details in photos.", "eyeoff"], ["Image Upscaler", "Enlarge images while keeping them sharp.", "trend"], ["Collage Maker", "Combine photos into a neat collage.", "grid"], ["Image to Text (OCR)", "Extract text from images and screenshots.", "type"], ["Passport Photo Maker", "Make passport and ID photos at the right size.", "user"], ["EXIF Data Viewer", "View and remove hidden photo metadata.", "search"], ["SVG to PNG Converter", "Convert SVG graphics into PNG images.", "swap"], ["Bulk Image Compressor", "Compress many images at once.", "compress"], ["GIF Maker", "Create animated GIFs from images.", "play"], ["Image Border & Frame", "Add borders and frames to pictures.", "layers"], ["Image Splitter", "Split an image into equal grid tiles.", "split"], ["Image Brightness Editor", "Fine-tune light, shadows and colour balance.", "sun"]], "pdf": [["Create PDF", "Build a brand new PDF document from scratch.", "filePlus"], ["Edit PDF", "Edit text, images and pages inside a PDF.", "edit"], ["Image to PDF", "Turn one or many images into a PDF.", "image"], ["PDF to Word", "Convert PDF files into editable Word documents.", "file"], ["PDF to Excel", "Extract PDF tables into Excel spreadsheets.", "file"], ["PDF to PowerPoint", "Convert PDF pages into PowerPoint slides.", "file"], ["PDF to JPG", "Save each PDF page as a JPG image.", "image"], ["PDF to PNG", "Save each PDF page as a PNG image.", "image"], ["Word to PDF", "Convert Word documents into PDF.", "file"], ["Excel to PDF", "Convert spreadsheets into PDF.", "file"], ["PowerPoint to PDF", "Convert presentations into PDF.", "file"], ["HTML to PDF", "Convert web pages or HTML code into PDF.", "code"], ["Text to PDF", "Write or paste text and save it as a PDF.", "type"], ["Split PDF", "Split one PDF into multiple files.", "split"], ["Compress PDF", "Reduce PDF file size with good quality.", "compress"], ["Rotate PDF Pages", "Rotate single or all pages of a PDF.", "rotate"], ["Delete PDF Pages", "Remove unwanted pages from a PDF.", "scissors"], ["Reorder PDF Pages", "Rearrange PDF pages by drag and drop.", "sort"], ["Extract PDF Pages", "Pull selected pages into a new PDF.", "download"], ["Add PDF Watermark", "Stamp text or image watermarks on a PDF.", "drop"], ["Add Page Numbers", "Number the pages of any PDF.", "hash"], ["Protect PDF", "Lock a PDF with a password.", "lock"], ["Unlock PDF", "Remove password protection from a PDF.", "unlock"], ["Sign PDF", "Add your signature to a PDF.", "edit"], ["PDF OCR", "Make scanned PDFs searchable and selectable.", "search"], ["Extract PDF Text", "Copy all text out of a PDF.", "type"], ["Fill PDF Forms", "Fill and save PDF forms online.", "list"], ["Annotate & Highlight PDF", "Highlight, comment and mark up PDFs.", "edit"], ["Crop PDF", "Trim margins and crop PDF pages.", "crop"], ["Edit PDF Metadata", "Change title, author and keywords of a PDF.", "tag"], ["Compare PDFs", "Spot differences between two PDF files.", "layers"], ["Flatten PDF", "Merge form fields and layers into plain content.", "layers"]], "calculator": [["Scientific Calculator", "Advanced maths with functions and memory.", "calc"], ["Date Difference Calculator", "Find days, months and years between two dates.", "calendar"], ["Discount Calculator", "Work out sale prices and savings.", "percent"], ["GST / VAT Calculator", "Add or remove tax from any amount.", "percent"], ["Tip Calculator", "Split bills and calculate tips quickly.", "dollar"], ["EMI Calculator", "Calculate monthly instalments for any loan.", "dollar"], ["Compound Interest Calculator", "See how your savings grow over time.", "trend"], ["Simple Interest Calculator", "Calculate simple interest on a principal amount.", "dollar"], ["Mortgage Calculator", "Estimate home loan payments and interest.", "home"], ["Salary & Tax Calculator", "Estimate take-home pay after tax.", "briefcase"], ["Calorie Calculator", "Find your daily calorie needs.", "flame"], ["Fraction Calculator", "Add, subtract, multiply and divide fractions.", "calc"], ["Average Calculator", "Find mean, median and mode of numbers.", "chart"], ["Ratio Calculator", "Solve and simplify ratios.", "scale"], ["Time Duration Calculator", "Add or subtract hours, minutes and seconds.", "clock"], ["Profit Margin Calculator", "Calculate profit, margin and markup.", "pie"], ["GPA Calculator", "Calculate your grade point average.", "badge"], ["Due Date Calculator", "Estimate a pregnancy due date.", "calendar"], ["Zakat Calculator", "Calculate zakat on your savings and assets.", "heart"], ["Fuel Cost Calculator", "Estimate trip fuel cost and consumption.", "flame"], ["SIP Calculator", "Plan returns on monthly investments.", "trend"], ["Retirement Calculator", "Plan how much you need to retire comfortably.", "home"], ["Ideal Weight Calculator", "Find a healthy weight range for your height.", "scale"], ["Water Intake Calculator", "Find how much water you need each day.", "drop"], ["Break-Even Calculator", "Find the sales needed to cover your costs.", "chart"]], "text": [["Character Counter", "Count characters with and without spaces.", "hash"], ["Text Reverser", "Reverse text, words or letters.", "repeat"], ["Lorem Ipsum Generator", "Generate placeholder text for designs.", "align"], ["Sort Text Lines", "Sort lines alphabetically or numerically.", "sort"], ["Find & Replace", "Find and replace text in bulk.", "search"], ["Slug Generator", "Turn titles into clean URL slugs.", "link"], ["Text Diff Checker", "Compare two texts and see the changes.", "layers"], ["Remove Extra Spaces", "Clean extra spaces and blank lines.", "scissors"], ["Line Counter", "Count lines in any text.", "list"], ["Text to Speech", "Listen to your text read aloud.", "speaker"], ["Speech to Text", "Dictate and convert your voice to text.", "mic"], ["Morse Code Translator", "Convert text to Morse code and back.", "bolt"], ["Palindrome Checker", "Check if a word or phrase is a palindrome.", "repeat"], ["Text to Binary", "Convert text to binary and back.", "code"], ["Fancy Text Generator", "Create stylish text for social media.", "star"], ["Readability Checker", "Check how easy your writing is to read.", "book"], ["Keyword Density Checker", "Analyse keyword frequency in your content.", "chart"], ["Line Numberer", "Add line numbers to any text.", "list"], ["Email Extractor", "Pull email addresses out of any text.", "at"], ["Text Repeater", "Repeat text any number of times.", "repeat"], ["Remove Line Breaks", "Join broken lines into clean paragraphs.", "align"], ["Number to Words", "Write numbers out in words.", "type"], ["Text Summary Counter", "Count paragraphs, sentences and unique words.", "hash"]], "developer": [["HTML Formatter", "Beautify and indent HTML code.", "code"], ["CSS Minifier", "Compress CSS for faster websites.", "compress"], ["JavaScript Minifier", "Minify JavaScript to cut file size.", "compress"], ["Regex Tester", "Test regular expressions with live matches.", "search"], ["UUID Generator", "Generate unique UUIDs instantly.", "key"], ["Hash Generator", "Create MD5, SHA-1 and SHA-256 hashes.", "hash"], ["JWT Decoder", "Decode and inspect JSON Web Tokens.", "key"], ["Color Code Converter", "Convert HEX, RGB and HSL colours.", "palette"], ["Password Generator", "Create strong, random passwords.", "lock"], ["Markdown Previewer", "Write Markdown and preview it live.", "file"], ["SQL Formatter", "Format and tidy SQL queries.", "db"], ["XML Formatter", "Format and validate XML data.", "braces"], ["YAML to JSON", "Convert YAML into JSON.", "swap"], ["CSV to JSON", "Convert CSV data into JSON.", "swap"], ["JSON to CSV", "Convert JSON data into CSV.", "swap"], ["Cron Expression Generator", "Build cron schedules without guesswork.", "clock"], ["Timestamp Converter", "Convert Unix timestamps to readable dates.", "clock"], ["User Agent Parser", "Read browser and device details from a user agent.", "terminal"], ["HTML Entity Encoder", "Encode or decode HTML entities.", "code"], ["CSS Gradient Generator", "Design CSS gradients and copy the code.", "palette"], ["Box Shadow Generator", "Create CSS box shadows visually.", "layers"], ["Meta Tag Generator", "Generate SEO and social meta tags.", "tag"], ["Robots.txt Generator", "Create a robots.txt file for your site.", "file"], ["Sitemap Generator", "Generate an XML sitemap for your website.", "globe"], ["HTTP Status Code Lookup", "Understand any HTTP status code quickly.", "search"], ["IP Address Lookup", "Look up location and details of an IP address.", "pin"]], "converter": [["Weight Converter", "Convert grams, kilograms, pounds and ounces.", "scale"], ["Area Converter", "Convert square metres, feet, acres and more.", "grid"], ["Volume Converter", "Convert litres, millilitres, gallons and cups.", "drop"], ["Speed Converter", "Convert km/h, mph, m/s and knots.", "bolt"], ["Time Converter", "Convert seconds, minutes, hours and days.", "clock"], ["Data Storage Converter", "Convert bytes, KB, MB, GB and TB.", "db"], ["Currency Converter", "Convert between world currencies.", "dollar"], ["Number Base Converter", "Convert binary, octal, decimal and hex.", "code"], ["Pressure Converter", "Convert pascal, bar, psi and atm.", "thermo"], ["Energy Converter", "Convert joules, calories and kilowatt-hours.", "bolt"], ["Angle Converter", "Convert degrees, radians and gradians.", "ruler"], ["Fuel Economy Converter", "Convert km/l, mpg and l/100km.", "flame"], ["Time Zone Converter", "Compare time across cities and zones.", "globe"], ["Shoe Size Converter", "Convert shoe sizes between regions.", "ruler"], ["Cooking Measurement Converter", "Convert cups, spoons, grams and millilitres.", "drop"], ["Power Converter", "Convert watts, kilowatts and horsepower.", "bolt"], ["Frequency Converter", "Convert hertz, kilohertz and megahertz.", "music"], ["Roman Numeral Converter", "Convert numbers to Roman numerals and back.", "type"]], "ai": [["Grammar Fixer", "Fix grammar, spelling and punctuation with AI.", "badge"], ["Email Reply Writer", "Draft polite, professional email replies.", "mail"], ["Caption Writer", "Generate catchy captions for your posts.", "message"], ["AI Paraphraser", "Rephrase sentences in fresh words.", "repeat"], ["Blog Outline Generator", "Plan blog posts with a clear outline.", "list"], ["Product Description Writer", "Write product descriptions that sell.", "box"], ["Resume Builder", "Create a strong, well-structured resume.", "briefcase"], ["Cover Letter Writer", "Generate tailored cover letters.", "mail"], ["AI Chat Assistant", "Ask questions and get instant answers.", "bot"], ["Code Explainer", "Understand any code in plain language.", "code"], ["Image Prompt Generator", "Create detailed prompts for AI image tools.", "image"], ["Story Generator", "Spin up stories from a short idea.", "book"], ["Interview Question Generator", "Practise with role-specific interview questions.", "user"], ["Ad Copy Generator", "Write short, persuasive ad copy.", "bolt"], ["Title Generator", "Get headline ideas for any topic.", "type"], ["Tone Detector", "Detect the tone and mood of your text.", "smile"], ["Idea Generator", "Brainstorm ideas for any project.", "sparkle"], ["Social Post Writer", "Write ready-to-post social media updates.", "message"], ["Script Writer", "Draft video and podcast scripts.", "video"], ["Business Name Generator", "Find brandable names for your business.", "briefcase"], ["Bio Writer", "Write short bios for profiles and websites.", "user"], ["AI Proofreader", "Polish your writing before you publish.", "search"], ["Essay Outliner", "Structure essays with a clear plan.", "list"]], "creator": [["Hashtag Generator", "Find relevant hashtags for your posts.", "hash"], ["Instagram Bio Generator", "Write standout Instagram bios.", "user"], ["Instagram Caption Generator", "Get caption ideas for Instagram posts.", "message"], ["YouTube Title Generator", "Create click-worthy video titles.", "play"], ["YouTube Tag Generator", "Generate SEO tags for your videos.", "tag"], ["YouTube Description Generator", "Write optimised video descriptions.", "file"], ["Thumbnail Downloader", "Download thumbnails from any YouTube video.", "download"], ["Logo Maker", "Design a simple logo for your brand.", "star"], ["QR Code Generator", "Create QR codes for links, text and Wi-Fi.", "qr"], ["Meme Maker", "Make memes with custom text on any image.", "smile"], ["Username Generator", "Find unique usernames for any platform.", "at"], ["Emoji Picker", "Search and copy emojis instantly.", "smile"], ["Fancy Font Generator", "Create stylish fonts for bios and posts.", "type"], ["Social Media Image Resizer", "Resize images for every social platform.", "crop"], ["Banner Maker", "Design banners for channels and pages.", "image"], ["Poster Maker", "Create posters and flyers quickly.", "image"], ["Channel Name Generator", "Get name ideas for your channel.", "video"], ["Reel Script Writer", "Plan short-form reel and Shorts scripts.", "video"], ["TikTok Hashtag Finder", "Discover trending hashtags for TikTok.", "hash"], ["Video Script Template", "Structure videos with ready-made templates.", "file"], ["Content Calendar Planner", "Plan your posting schedule ahead.", "calendar"], ["Instagram Post Maker", "Design square and portrait posts.", "camera"], ["Link-in-Bio Page Maker", "Build a simple page for all your links.", "link"], ["Color Palette Generator", "Generate matching colour palettes.", "palette"], ["Gradient Background Maker", "Create gradient backgrounds for designs.", "palette"], ["Business Card Maker", "Design printable business cards.", "briefcase"], ["Invitation Card Maker", "Make invitation cards for any event.", "mail"], ["Profile Picture Maker", "Create round avatars and profile photos.", "user"], ["Video Idea Generator", "Never run out of content ideas.", "sparkle"], ["Podcast Title Generator", "Find catchy podcast and episode titles.", "mic"], ["LinkedIn Headline Generator", "Write a professional LinkedIn headline.", "briefcase"], ["Facebook Cover Maker", "Design Facebook cover photos.", "image"], ["X Thread Formatter", "Split long posts into numbered threads.", "list"], ["Shorts Idea Generator", "Get quick ideas for YouTube Shorts.", "bolt"]]};
 (function(){const used=new Set(tools.map(t=>t.id));Object.keys(FUTURE_TOOLS).forEach(cat=>FUTURE_TOOLS[cat].forEach(([name,desc,glyph])=>{let id=name.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');while(used.has(id))id+='-2';used.add(id);tools.push({id,name,desc,cat,tag:'FUTURE',future:true,glyph});}));})();
 
-[
-  {id:"youtube-thumbnail-concept-generator",name:"YouTube Thumbnail Concept Generator",desc:"Create professional thumbnail concepts, layouts and short text ideas with AI.",cat:"creator",tag:"AI",kind:"ai",task:"thumbnail concept"},
-].forEach(t=>{if(!tools.some(x=>x.id===t.id))tools.push(t);});
 const grid = document.getElementById("toolsGrid");
 let activeCategory = "all";
 let searchTerm = "";
@@ -2077,8 +1991,6 @@ function tmSeo(t){
  const m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",t.desc+" Free, fast and runs in your browser.");
 }
 function closeModalSilent(){
- try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
- try{if(window.__ma22ActiveRecognition)window.__ma22ActiveRecognition.stop();window.__ma22ActiveRecognition=null;}catch(e){}
  backdrop.classList.remove("show");body.innerHTML="";document.getElementById("modalShare").hidden=true;
  document.title=TM_DEF_TITLE;const m=document.querySelector('meta[name="description"]');if(m&&TM_DEF_DESC)m.setAttribute("content",TM_DEF_DESC);
 }
@@ -2095,11 +2007,11 @@ function showTool(id){
  const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
  const rel=tmRelated(t);
  const relHTML=(rel.length && !["create-pdf","pdf-pages","rotate-pdf","merge-pdf"].includes(id))?`<details class="tm-compact-related"><summary>Related tools</summary><div class="rel">${rel.slice(0,3).map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></details>`:"";
- const shareBar=`<div class="ma22-sharebar" aria-label="Share this tool"><button type="button" class="ma22-share-icon" data-share="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.6 1.4-.4.4-1.1.7-1.8.6-1-.1-2.3-.7-3.6-1.8-1.1-.9-2-2.1-2.3-3.1-.3-.9 0-1.7.3-2.2Z"/></svg></button><button type="button" class="ma22-share-icon" data-share="more" aria-label="More sharing options" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div>`;
+ const shareBar=`<div class="ma22-sharebar" aria-label="Share this tool"><button type="button" class="ma22-share-icon" data-share="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.6 1.4-.4.4-1.1.7-1.8.6-1-.1-2.3-.7-3.6-1.8-1.1-.9-2-2.1-2.3-3.1-.3-.9 0-1.7.3-2.2Z"/></svg></button><button type="button" class="ma22-share-icon" data-share="instagram" aria-label="Share using Instagram or another app" title="Instagram / Share"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></button><button type="button" class="ma22-share-icon" data-share="more" aria-label="More sharing options" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div>`;
  const fb=`<details class="tm-feedback-later"><summary>Give feedback</summary>${tmFeedback(id)}</details>`;
  if(ui){
   const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
-  const actions=`<div class="tm-actions">${sampleBtn}${(id==="create-pdf"||id.startsWith("ai-")||id.endsWith("-writer")||id==="tone-detector"||id==="idea-generator"||id==="essay-outliner"||id==="title-generator"||id==="business-name-generator"||id==="bio-writer"||id==="ai-proofreader"||id==="interview-question-generator"||id==="image-prompt-generator"||id==="code-explainer")?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
+  const actions=`<div class="tm-actions">${sampleBtn}${id==="create-pdf"?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
   showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${shareBar}${how}${relHTML}${fb}`);
   ui.init(body);
   const tryBtn=tuq(body,"#tm-try");
@@ -2165,11 +2077,11 @@ function showTool(id){
  const how=`<details class="tm-how" style="--tc:${col}"><summary><span>How to use</span><span class="tm-chev">${TM_CHEV}</span></summary><ol class="tm-steps">${steps}</ol>${tip}</details>`;
  const rel=tmRelated(t);
  const relHTML=(rel.length && !["create-pdf","pdf-pages","rotate-pdf","merge-pdf"].includes(id))?`<details class="tm-compact-related"><summary>Related tools</summary><div class="rel">${rel.slice(0,3).map(r=>`<button type="button" data-rel="${r.id}">${escapeHtml(r.name)}</button>`).join("")}</div></details>`:"";
- const shareBar=`<div class="ma22-sharebar" aria-label="Share this tool"><button type="button" class="ma22-share-icon" data-share="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.6 1.4-.4.4-1.1.7-1.8.6-1-.1-2.3-.7-3.6-1.8-1.1-.9-2-2.1-2.3-3.1-.3-.9 0-1.7.3-2.2Z"/></svg></button><button type="button" class="ma22-share-icon" data-share="more" aria-label="More sharing options" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div>`;
+ const shareBar=`<div class="ma22-sharebar" aria-label="Share this tool"><button type="button" class="ma22-share-icon" data-share="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.6 1.4-.4.4-1.1.7-1.8.6-1-.1-2.3-.7-3.6-1.8-1.1-.9-2-2.1-2.3-3.1-.3-.9 0-1.7.3-2.2Z"/></svg></button><button type="button" class="ma22-share-icon" data-share="instagram" aria-label="Share using Instagram or another app" title="Instagram / Share"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></button><button type="button" class="ma22-share-icon" data-share="more" aria-label="More sharing options" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div>`;
  const fb=`<details class="tm-feedback-later"><summary>Give feedback</summary>${tmFeedback(id)}</details>`;
  if(ui){
   const sampleBtn=TM_SAMPLE[id]?`<button class="btn secondary small" type="button" id="tm-try">Try an example</button>`:"";
-  const actions=`<div class="tm-actions">${sampleBtn}${(id==="create-pdf"||id.startsWith("ai-")||id.endsWith("-writer")||id==="tone-detector"||id==="idea-generator"||id==="essay-outliner"||id==="title-generator"||id==="business-name-generator"||id==="bio-writer"||id==="ai-proofreader"||id==="interview-question-generator"||id==="image-prompt-generator"||id==="code-explainer")?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
+  const actions=`<div class="tm-actions">${sampleBtn}${id==="create-pdf"?"":`<button class="btn secondary small" type="button" id="tm-copy">Copy result</button>`}</div>`;
   showModal(t.name,`${banner}<div class="tm-panel">${ui.html}${actions}</div>${shareBar}${how}${relHTML}${fb}`);
   ui.init(body);
   const tryBtn=tuq(body,"#tm-try");
@@ -2432,264 +2344,7 @@ TOOL_UI["invoice-generator"]={html:`<div class="tu-row"><div class="field"><labe
 <p><b>Billed to:</b><br>${v("#tu-b")}</p>
 <table><thead><tr><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">Amount</th></tr></thead><tbody>${lines}</tbody></table>
 <div class="tot">Subtotal: ${nb(t.sub,2)}<br>Tax (${escapeHtml(tuq(r,"#tu-e").value||0)}%): ${nb(t.tax,2)}<br><b>Total due: ${nb(t.total,2)}</b></div>
-<div class="foot">Created with MA22 Invoice Generator.</div>
-<style id="ma22-spreadsheet-pro-style">
-.ma22-sheet-app{display:flex;flex-direction:column;gap:12px}
-.ma22-sheet-toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.ma22-sheet-toolbar button,.ma22-sheet-toolbar select,.ma22-sheet-toolbar input{min-height:38px;border:1px solid #e2e5ed;border-radius:10px;background:#fff;padding:7px 10px;color:#293044;font-size:12px}
-.ma22-sheet-toolbar button{font-weight:650}
-.ma22-sheet-toolbar button.primary{background:#6246d7;color:white;border-color:#6246d7}
-.ma22-sheet-toolbar button:disabled{opacity:.45}
-.ma22-sheet-formula{display:grid;grid-template-columns:70px 1fr;gap:8px}
-.ma22-sheet-formula input{width:100%;min-width:0;border:1px solid #e1e4ed;border-radius:10px;padding:10px;font-size:13px}
-.ma22-sheet-gridwrap{overflow:auto;max-height:56vh;border:1px solid #e4e7ef;border-radius:12px;background:#fff}
-.ma22-sheet-grid{border-collapse:separate;border-spacing:0;min-width:100%;font-size:12px}
-.ma22-sheet-grid th{position:sticky;top:0;z-index:2;background:#f3f4f8;color:#687084;font-weight:700}
-.ma22-sheet-grid th,.ma22-sheet-grid td{border-right:1px solid #edf0f4;border-bottom:1px solid #edf0f4;padding:0;min-width:112px}
-.ma22-sheet-grid th:first-child,.ma22-sheet-grid td:first-child{position:sticky;left:0;z-index:1;min-width:42px;width:42px;text-align:center;background:#f7f8fb;color:#81879a}
-.ma22-sheet-grid th:first-child{z-index:3}
-.ma22-sheet-grid td[contenteditable=true]{padding:9px 8px;min-height:35px;outline:none;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
-.ma22-sheet-grid td[contenteditable=true]:focus{box-shadow:inset 0 0 0 2px #7659e7;background:#fbfaff}
-.ma22-sheet-grid td.formula-cell{color:#4e3bb0;background:#faf8ff}
-.ma22-sheet-status{font-size:11px;color:#7b8191;line-height:1.5}
-.ma22-sheet-help{background:#f7f8fc;border:1px solid #eceef4;padding:10px 12px;border-radius:12px;color:#6d7485;font-size:11px;line-height:1.55}
-.ma22-sheet-mobile{font-size:11px;color:#767d8f}
-@media(max-width:560px){.ma22-sheet-toolbar button,.ma22-sheet-toolbar select{flex:1}.ma22-sheet-grid th,.ma22-sheet-grid td{min-width:100px}.ma22-sheet-grid td:first-child,.ma22-sheet-grid th:first-child{min-width:36px;width:36px}}
-</style>
-<script id="ma22-advanced-spreadsheet-phase9">
-(function(){
- const loadX=()=>new Promise((resolve,reject)=>{
-  if(window.XLSX)return resolve(window.XLSX);
-  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.async=true;
-  s.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error("Spreadsheet engine could not start."));
-  s.onerror=()=>reject(new Error("Could not load the spreadsheet engine. Check your internet connection."));
-  document.head.appendChild(s);
- });
- const colName=n=>{let s="";while(n>=0){s=String.fromCharCode(n%26+65)+s;n=Math.floor(n/26)-1;}return s;};
- const safeFile=s=>(s||"ma22-workbook").replace(/\.[^.]+$/,"").replace(/[^a-z0-9-_ ]/gi,"").trim()||"ma22-workbook";
- const add=(id,name,desc,ui)=>{
-  let t=tools.find(x=>x.id===id);if(!t){t={id,name,desc,cat:"office"};tools.push(t);}
-  t.name=name;t.desc=desc;t.cat="office";t.future=false;t.tag="PRO";TOOL_UI[id]=ui;
- };
- const ui={
- html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
- <div class="ma22-pdf-kicker">MA22 · SPREADSHEET STUDIO</div><h3>Advanced Spreadsheet Editor</h3>
- <p class="ma22-pdf-muted">Import an Excel or CSV file, edit cells, search, sort, remove duplicates and export your workbook. You can also start with a blank sheet.</p>
- <div class="ma22-sheet-app">
-  <div class="field"><label for="ma22-sheet-file">Import Excel / CSV</label><input id="ma22-sheet-file" type="file" accept=".xlsx,.xls,.csv,text/csv"></div>
-  <div class="ma22-sheet-toolbar">
-   <button type="button" id="ma22-sheet-blank">New blank sheet</button>
-   <button type="button" id="ma22-sheet-row">+ Add row</button>
-   <button type="button" id="ma22-sheet-col">+ Add column</button>
-   <button type="button" id="ma22-sheet-dedupe">Remove duplicates</button>
-   <button type="button" id="ma22-sheet-sort">Sort A–Z</button>
-   <button type="button" id="ma22-sheet-export" class="primary">Export Excel</button>
-  </div>
-  <div class="ma22-sheet-toolbar">
-   <input id="ma22-sheet-search" type="search" placeholder="Search in all cells…" aria-label="Search spreadsheet">
-   <select id="ma22-sheet-sortcol" aria-label="Sort column"><option value="0">Column A</option></select>
-   <select id="ma22-sheet-format" aria-label="Export format"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option></select>
-  </div>
-  <div class="ma22-sheet-formula"><input id="ma22-sheet-address" value="A1" aria-label="Cell address"><input id="ma22-sheet-formula-input" placeholder="Cell value or formula, e.g. =SUM(B2:B10)" aria-label="Cell value or formula"></div>
-  <div class="ma22-sheet-gridwrap"><table class="ma22-sheet-grid" id="ma22-sheet-grid"><tbody><tr><td>Import a workbook or tap New blank sheet.</td></tr></tbody></table></div>
-  <div class="ma22-sheet-status" id="ma22-sheet-status" role="status" aria-live="polite">Ready. Workbook processing stays in your browser.</div>
-  <div class="ma22-sheet-help"><b>Formula support:</b> =SUM(A1:A5), =AVERAGE(A1:A5), =MIN(A1:A5), =MAX(A1:A5), =COUNT(A1:A5). Enter formulas in a cell using the formula bar. Exported Excel files retain supported formulas.</div>
-  <div class="ma22-sheet-mobile">Tip: On mobile, swipe horizontally to reach more columns. Tap a cell to edit it.</div>
- </div></section></div>`,
- init(root){
-  const q=s=>root.querySelector(s),file=q("#ma22-sheet-file"),grid=q("#ma22-sheet-grid"),status=q("#ma22-sheet-status");
-  let rows=[["Column A","Column B","Column C"],["","",""],["","",""]],selected=[0,0],filename="ma22-workbook";
-  const setStatus=s=>status.textContent=s;
-  const parseRef=s=>{const m=String(s).toUpperCase().match(/^([A-Z]+)(\d+)$/);if(!m)return null;let c=0;for(const ch of m[1])c=c*26+ch.charCodeAt(0)-64;return [Number(m[2])-1,c-1];};
-  const valueAt=(r,c)=>rows[r]?.[c]??"";
-  const rangeValues=(a,b)=>{const x=parseRef(a),y=parseRef(b);if(!x||!y)return[];const vals=[];for(let r=Math.min(x[0],y[0]);r<=Math.max(x[0],y[0]);r++)for(let c=Math.min(x[1],y[1]);c<=Math.max(x[1],y[1]);c++){const n=Number(valueAt(r,c));if(valueAt(r,c)!==""&&Number.isFinite(n))vals.push(n);}return vals;};
-  const formulaValue=(v)=>{
-   if(typeof v!=="string"||!v.startsWith("="))return v;
-   const m=v.trim().match(/^=(SUM|AVERAGE|MIN|MAX|COUNT)\(([A-Z]+\d+):([A-Z]+\d+)\)$/i);if(!m)return "#FORMULA?";
-   const a=rangeValues(m[2],m[3]),fn=m[1].toUpperCase();if(fn==="COUNT")return a.length;
-   if(!a.length)return fn==="SUM"?0:"#DIV/0!";
-   if(fn==="SUM")return a.reduce((x,y)=>x+y,0);
-   if(fn==="AVERAGE")return a.reduce((x,y)=>x+y,0)/a.length;
-   if(fn==="MIN")return Math.min(...a);return Math.max(...a);
-  };
-  const ensure=()=>{const cols=Math.max(1,...rows.map(r=>r.length));rows=rows.map(r=>{const a=r.slice(0,40);while(a.length<cols)a.push("");return a;});if(rows.length>5000)rows=rows.slice(0,5000);};
-  const draw=()=>{
-   ensure();const cols=rows[0]?.length||1;const sort=q("#ma22-sheet-sortcol");const old=Number(sort.value)||0;sort.innerHTML="";
-   for(let c=0;c<cols;c++){const o=document.createElement("option");o.value=c;o.textContent="Column "+colName(c);sort.appendChild(o);}sort.value=String(Math.min(old,cols-1));
-   grid.innerHTML="";const head=document.createElement("tr");const corner=document.createElement("th");corner.textContent="#";head.appendChild(corner);
-   for(let c=0;c<cols;c++){const th=document.createElement("th");th.textContent=colName(c);head.appendChild(th);}grid.appendChild(head);
-   const term=q("#ma22-sheet-search").value.toLowerCase();
-   rows.forEach((row,r)=>{
-    if(r>0&&term&&!row.some(v=>String(v??"").toLowerCase().includes(term)))return;
-    const tr=document.createElement("tr"),idx=document.createElement("td");idx.textContent=String(r+1);tr.appendChild(idx);
-    for(let c=0;c<cols;c++){const td=document.createElement("td");td.contentEditable="true";td.spellcheck=false;const raw=String(row[c]??"");const result=formulaValue(raw);td.textContent=String(result??"");if(raw.startsWith("=")){td.classList.add("formula-cell");td.title=raw;}
-     td.dataset.r=r;td.dataset.c=c;td.addEventListener("focus",()=>{selected=[r,c];q("#ma22-sheet-address").value=colName(c)+(r+1);q("#ma22-sheet-formula-input").value=String(rows[r][c]??"");});
-     td.addEventListener("input",()=>{rows[r][c]=td.textContent;});td.addEventListener("blur",()=>{rows[r][c]=td.textContent;});
-     tr.appendChild(td);}grid.appendChild(tr);
-   });
-   setStatus(`${rows.length} rows · ${cols} columns · ${filename}`);
-  };
-  const loadData=(data,name)=>{
-   if(!data.length){setStatus("The selected worksheet is empty.");return;}
-   rows=data.map(r=>r.map(v=>v==null?"":String(v)));filename=safeFile(name||"ma22-workbook");selected=[0,0];q("#ma22-sheet-address").value="A1";q("#ma22-sheet-formula-input").value=rows[0]?.[0]||"";draw();
-  };
-  const newSheet=()=>loadData([["Name","Category","Amount"],["Example item","General","100"],["Second item","General","250"]],"ma22-new-sheet");
-  q("#ma22-sheet-blank").onclick=newSheet;
-  file.addEventListener("change",async()=>{
-   const f=file.files?.[0];if(!f)return;
-   try{setStatus("Reading workbook…");const X=await loadX(),wb=X.read(await f.arrayBuffer(),{type:"array",cellFormula:true}),sheet=wb.Sheets[wb.SheetNames[0]],data=X.utils.sheet_to_json(sheet,{header:1,defval:"",raw:false});loadData(data,f.name);}
-   catch(e){setStatus(e.message||"Could not read this workbook.");}
-  });
-  q("#ma22-sheet-row").onclick=()=>{if(rows.length>=5000){setStatus("Maximum 5,000 rows reached.");return;}rows.push(Array(rows[0]?.length||1).fill(""));draw();};
-  q("#ma22-sheet-col").onclick=()=>{if((rows[0]?.length||1)>=40){setStatus("Maximum 40 columns reached.");return;}rows.forEach(r=>r.push(""));draw();};
-  q("#ma22-sheet-dedupe").onclick=()=>{if(rows.length<2)return;const seen=new Set(),head=rows[0],body=rows.slice(1).filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true;});const removed=rows.length-1-body.length;rows=[head,...body];draw();setStatus(`Removed ${removed} duplicate row(s).`);};
-  q("#ma22-sheet-sort").onclick=()=>{const c=Number(q("#ma22-sheet-sortcol").value)||0,head=rows[0],body=rows.slice(1).sort((a,b)=>String(a[c]??"").localeCompare(String(b[c]??""),undefined,{numeric:true,sensitivity:"base"}));rows=[head,...body];draw();setStatus("Sorted column "+colName(c)+" from A to Z.");};
-  q("#ma22-sheet-search").addEventListener("input",draw);
-  q("#ma22-sheet-address").addEventListener("change",()=>{const ref=parseRef(q("#ma22-sheet-address").value);if(!ref||ref[0]>=rows.length||ref[1]>=rows[0].length){setStatus("Cell address is outside the current sheet.");return;}selected=ref;q("#ma22-sheet-formula-input").value=String(rows[ref[0]][ref[1]]??"");});
-  q("#ma22-sheet-formula-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const [r,c]=selected;if(!rows[r])return;rows[r][c]=q("#ma22-sheet-formula-input").value;draw();}});
-  q("#ma22-sheet-export").onclick=async()=>{
-   try{const X=await loadX(),fmt=q("#ma22-sheet-format").value,wb=X.utils.book_new(),ws=X.utils.aoa_to_sheet(rows);
-    rows.forEach((row,r)=>row.forEach((v,c)=>{if(typeof v==="string"&&v.startsWith("=")){const cell=ws[X.utils.encode_cell({r,c})];if(cell)cell.f=v.slice(1);}}));
-    X.utils.book_append_sheet(wb,ws,"MA22 Sheet");if(fmt==="csv"){const csv=X.utils.sheet_to_csv(ws),blob=new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
-    else X.writeFile(wb,filename+".xlsx");setStatus("Export complete. Your file download should begin.");
-   }catch(e){setStatus(e.message||"Could not export this spreadsheet.");}
-  };
-  newSheet();
- }
- };
- add("advanced-spreadsheet-editor","Advanced Spreadsheet Editor","Edit Excel and CSV files, work with formulas, search, sort, remove duplicates and export.",ui);
- add("spreadsheet-data-cleaner","Spreadsheet Data Cleaner","Use the advanced spreadsheet workspace to search, sort and remove duplicate rows.",ui);
- if(typeof renderTools==="function")renderTools();
-})();
-</script>
-
-
-<style id="ma22-chat-voice-phase10">
-/* Dedicated conversational assistant */
-.ma22-chat-app{display:flex;flex-direction:column;height:min(70vh,760px);min-height:440px;background:#fff;border:1px solid #e8eaf0;border-radius:18px;overflow:hidden}
-.ma22-chat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #edf0f4;background:#fff}
-.ma22-chat-brand{display:flex;align-items:center;gap:10px;font-weight:750;color:#252b3a;font-size:14px}
-.ma22-chat-avatar{width:34px;height:34px;border-radius:12px;background:#f0ebff;color:#6546d5;display:grid;place-items:center;font-size:17px}
-.ma22-chat-sub{font-size:10px;color:#858b9a;font-weight:500;margin-top:2px}
-.ma22-chat-clear,.ma22-chat-settings{border:1px solid #e7e9ef;background:#fff;border-radius:10px;min-height:36px;padding:7px 10px;color:#626a7c;font-size:11px;font-weight:650}
-.ma22-chat-messages{flex:1;overflow:auto;padding:16px 13px;display:flex;flex-direction:column;gap:14px;background:#fafbfe}
-.ma22-chat-empty{margin:auto;text-align:center;max-width:290px;color:#747b8d;font-size:13px;line-height:1.6}
-.ma22-chat-empty b{display:block;color:#252b3a;font-size:17px;margin-bottom:6px}
-.ma22-chat-msg{max-width:90%;display:flex;flex-direction:column;gap:5px}
-.ma22-chat-msg.user{align-self:flex-end;align-items:flex-end}
-.ma22-chat-msg.assistant{align-self:flex-start;align-items:flex-start}
-.ma22-chat-bubble{padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
-.ma22-chat-msg.user .ma22-chat-bubble{background:#6848d9;color:#fff;border-bottom-right-radius:5px}
-.ma22-chat-msg.assistant .ma22-chat-bubble{background:#fff;color:#293044;border:1px solid #e8eaf0;border-bottom-left-radius:5px}
-.ma22-chat-msg.assistant .ma22-chat-bubble p{margin:0 0 9px}.ma22-chat-msg.assistant .ma22-chat-bubble p:last-child{margin-bottom:0}
-.ma22-chat-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ma22-chat-tools button{border:1px solid #e7e9ef;background:#fff;border-radius:9px;padding:5px 9px;font-size:10px;color:#60697c}
-.ma22-chat-tools button:disabled{opacity:.45}
-.ma22-chat-compose{padding:11px;border-top:1px solid #eceef3;background:#fff}
-.ma22-chat-compose textarea{display:block;width:100%;min-height:56px;max-height:130px;resize:vertical;border:1px solid #e2e5ed;border-radius:13px;padding:11px 12px;font:inherit;font-size:13px;outline:none}
-.ma22-chat-compose textarea:focus{border-color:#8c75e6;box-shadow:0 0 0 3px rgba(108,78,218,.09)}
-.ma22-chat-compose-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-.ma22-chat-compose-left,.ma22-chat-compose-right{display:flex;align-items:center;gap:7px}
-.ma22-chat-iconbtn{width:38px;height:38px;border:1px solid #e5e7ee;border-radius:11px;background:#fff;color:#50596c;display:grid;place-items:center;font-size:16px}
-.ma22-chat-send{border:0;border-radius:11px;background:#6848d9;color:#fff;padding:0 17px;height:38px;font-size:12px;font-weight:750}
-.ma22-chat-send:disabled{opacity:.5}
-.ma22-chat-settings-panel{display:none;padding:10px 12px;background:#fafaff;border-top:1px solid #eceef4;grid-template-columns:1fr 1fr;gap:9px}
-.ma22-chat-settings-panel.open{display:grid}
-.ma22-chat-settings-panel label{font-size:10px;font-weight:700;color:#687084;display:block;margin-bottom:5px}
-.ma22-chat-settings-panel select{width:100%;height:36px;border:1px solid #e1e4ec;border-radius:9px;background:#fff;padding:0 8px;font-size:11px}
-.ma22-chat-speed{grid-column:1/-1}
-.ma22-chat-speed input{width:100%;accent-color:#6848d9}
-.ma22-chat-speed small{display:flex;justify-content:space-between;color:#777f90;font-size:10px}
-.ma22-chat-note{font-size:10px;color:#7e8595;line-height:1.5;grid-column:1/-1}
-.ma22-chat-typing{display:flex;gap:4px;padding:4px 2px}.ma22-chat-typing i{width:6px;height:6px;background:#9991ba;border-radius:50%;animation:ma22typing 1s infinite ease-in-out}.ma22-chat-typing i:nth-child(2){animation-delay:.15s}.ma22-chat-typing i:nth-child(3){animation-delay:.3s}
-@keyframes ma22typing{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-@media(max-width:560px){.ma22-chat-app{height:calc(100dvh - 245px);min-height:420px;border-radius:14px}.ma22-chat-msg{max-width:94%}.ma22-chat-settings-panel{grid-template-columns:1fr 1fr}}
-</style>
-<script id="ma22-chat-voice-phase10-js">
-(function(){
- const chatUI={
- html:`<div class="ma22-chat-app">
-  <div class="ma22-chat-top"><div class="ma22-chat-brand"><span class="ma22-chat-avatar">✦</span><span>MA22 Assistant<div class="ma22-chat-sub">Conversational AI · Your language, your pace</div></span></div><button type="button" class="ma22-chat-clear" id="ma22-chat-clear">New chat</button></div>
-  <div class="ma22-chat-messages" id="ma22-chat-messages" aria-live="polite"><div class="ma22-chat-empty"><b>How can I help?</b>Ask anything, explain a task, or continue a conversation. Replies will appear here.</div></div>
-  <div class="ma22-chat-settings-panel" id="ma22-chat-settings">
-   <div><label for="ma22-chat-language">Reply language</label><select id="ma22-chat-language"><option value="auto">Same as my message</option><option value="Urdu">Urdu · اردو</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi">Hindi · हिन्दी</option><option value="Arabic">Arabic · العربية</option><option value="Punjabi">Punjabi</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Chinese">Chinese</option></select></div>
-   <div><label for="ma22-chat-gender">Voice preference</label><select id="ma22-chat-gender"><option value="any">All available voices</option><option value="female">Female voices only</option><option value="male">Male voices only</option></select></div>
-   <div><label for="ma22-chat-voice">Device voice</label><select id="ma22-chat-voice"><option value="">Default available voice</option></select></div>
-   <div class="ma22-chat-speed"><label for="ma22-chat-rate">Speaking speed · <b id="ma22-chat-rate-label">0.80×</b></label><input id="ma22-chat-rate" type="range" min="0.55" max="1.2" step="0.05" value="0.8"><small><span>Slower</span><span>Normal</span></small></div>
-   <div class="ma22-chat-note" id="ma22-chat-voice-note">Voice options depend on voices installed by your browser and device. MA22 will use the exact voice you select.</div>
-  </div>
-  <div class="ma22-chat-compose"><textarea id="ma22-chat-input" placeholder="Message MA22…" aria-label="Message MA22"></textarea>
-   <div class="ma22-chat-compose-row"><div class="ma22-chat-compose-left"><button type="button" class="ma22-chat-iconbtn" id="ma22-chat-mic" title="Voice input" aria-label="Voice input">🎙</button><button type="button" class="ma22-chat-settings" id="ma22-chat-settings-toggle">Voice & language</button></div><div class="ma22-chat-compose-right"><button type="button" class="ma22-chat-send" id="ma22-chat-send">Send ↑</button></div></div>
-  </div>
- </div>`,
- init(root){
-  const q=s=>root.querySelector(s),messages=q("#ma22-chat-messages"),input=q("#ma22-chat-input"),send=q("#ma22-chat-send"),mic=q("#ma22-chat-mic"),settings=q("#ma22-chat-settings"),gender=q("#ma22-chat-gender"),voiceSel=q("#ma22-chat-voice"),rate=q("#ma22-chat-rate"),rateLabel=q("#ma22-chat-rate-label"),lang=q("#ma22-chat-language"),voiceNote=q("#ma22-chat-voice-note");
-  const key="ma22-chat-conversation-v2";let history=[];let busy=false;let recognition=null;
-  try{history=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(history))history=[];}catch(_){history=[];}
-  const classify=n=>{const x=String(n).toLowerCase();if(/female|woman|zira|samantha|victoria|karen|hazel|susan|heera|kalpana|lekha|sara|tessa|monica|paulina|amelie|anna|alice|aditi|veena|helena|lucia|google हिन्दी|google urdu/i.test(x))return"female";if(/\bmale\b|david|mark|james|daniel|ravi|hemant|fred|alex|tom|rishi|thomas|diego|jorge|pablo|rocko|eddy/i.test(x))return"male";return"unknown";};
-  const allVoices=()=>window.speechSynthesis?window.speechSynthesis.getVoices():[];
-  const refreshVoices=()=>{
-   const all=allVoices(),g=gender.value,filtered=all.filter(v=>g==="any"||classify(v.name)===g);
-   voiceSel.innerHTML="";
-   if(!filtered.length){const o=document.createElement("option");o.value="";o.textContent="No matching voice installed";voiceSel.appendChild(o);voiceNote.textContent=`No ${g} voice was identified on this device. Choose “All available voices” or install another voice in Android text-to-speech settings.`;return;}
-   filtered.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" · "+v.lang;voiceSel.appendChild(o);});
-   voiceNote.textContent=`${filtered.length} matching voice(s) available. The chosen device voice will be used for playback.`;
-  };
-  gender.addEventListener("change",refreshVoices);if(window.speechSynthesis){window.speechSynthesis.addEventListener?.("voiceschanged",refreshVoices);setTimeout(refreshVoices,200);}
-  rate.addEventListener("input",()=>rateLabel.textContent=(+rate.value).toFixed(2)+"×");
-  q("#ma22-chat-settings-toggle").onclick=()=>settings.classList.toggle("open");
-  const persist=()=>{try{localStorage.setItem(key,JSON.stringify(history.slice(-60)));}catch(_){voiceNote.textContent="Conversation storage is full; older messages may not be saved on this device.";}};
-  const speakText=(text)=>{
-   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){voiceNote.textContent="Speech playback is not supported in this browser.";return;}
-   const list=allVoices(),g=gender.value,filtered=list.filter(v=>g==="any"||classify(v.name)===g);
-   if(!filtered.length){settings.classList.add("open");voiceNote.textContent=`No matching ${g} voice is installed. Select All available voices or install a voice in Android settings.`;return;}
-   const idx=Number(voiceSel.value)||0,chosen=filtered[idx]||filtered[0],u=new SpeechSynthesisUtterance(text);
-   u.voice=chosen;u.lang=chosen.lang||"en-US";u.rate=Number(rate.value)||0.8;u.pitch=g==="female"?1.08:g==="male"?0.94:1;
-   window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
-  };
-  const addMessage=(role,text)=>{
-   const empty=messages.querySelector(".ma22-chat-empty");if(empty)empty.remove();
-   const wrap=document.createElement("div");wrap.className="ma22-chat-msg "+role;
-   const bubble=document.createElement("div");bubble.className="ma22-chat-bubble";bubble.textContent=text;wrap.appendChild(bubble);
-   if(role==="assistant"){const actions=document.createElement("div");actions.className="ma22-chat-tools";const play=document.createElement("button");play.type="button";play.textContent="▶ Listen";play.onclick=()=>speakText(text);const copy=document.createElement("button");copy.type="button";copy.textContent="Copy message";copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent="Copied";}catch(_){copy.textContent="Copy unavailable";}};actions.append(play,copy);wrap.appendChild(actions);}
-   messages.appendChild(wrap);messages.scrollTop=messages.scrollHeight;
-  };
-  const restore=()=>{messages.innerHTML="";if(!history.length){messages.innerHTML='<div class="ma22-chat-empty"><b>How can I help?</b>Ask anything, explain a task, or continue a conversation. Replies will appear here.</div>';return;}history.forEach(m=>addMessage(m.role,m.text));};
-  restore();
-  const sendMessage=async()=>{
-   const text=input.value.trim();if(!text||busy)return;busy=true;send.disabled=true;input.value="";
-   history.push({role:"user",text});addMessage("user",text);persist();
-   const typing=document.createElement("div");typing.className="ma22-chat-msg assistant";typing.innerHTML='<div class="ma22-chat-bubble"><span class="ma22-chat-typing"><i></i><i></i><i></i></span></div>';messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;
-   const language=lang.value==="auto"?"Reply in the same language and script as the latest user message.":"Reply entirely in "+lang.value+".";
-   const context=history.slice(-14).map(m=>(m.role==="user"?"User: ":"Assistant: ")+m.text).join("\n\n");
-   const prompt=`You are MA22 Assistant, a helpful conversational AI. Respond naturally like a thoughtful chat partner. ${language} Keep replies clear and appropriately concise. Remember the conversation context. Do not repeat the user's message unnecessarily.\n\nConversation:\n${context}\n\nAssistant reply:`;
-   try{
-    const answer=await window.askAI(prompt);typing.remove();history.push({role:"assistant",text:answer});addMessage("assistant",answer);persist();
-   }catch(e){typing.remove();const err="I couldn't get a reply just now. "+(e?.message||"Please try again.");history.push({role:"assistant",text:err});addMessage("assistant",err);persist();}
-   finally{busy=false;send.disabled=false;input.focus();}
-  };
-  send.addEventListener("click",sendMessage);
-  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
-  q("#ma22-chat-clear").onclick=()=>{if(busy)return;history=[];persist();restore();};
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){mic.disabled=true;mic.title="Voice input is not supported in this browser.";}
-  mic.onclick=()=>{
-   if(!SR)return;
-   if(recognition){recognition.stop();recognition=null;mic.textContent="🎙";return;}
-   try{recognition=new SR();recognition.continuous=false;recognition.interimResults=true;recognition.lang=({"Urdu":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR","German":"de-DE","Chinese":"zh-CN"}[lang.value]||"en-US");
-    recognition.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;if(t)input.value=t;};
-    recognition.onend=()=>{recognition=null;mic.textContent="🎙";};recognition.onerror=e=>{voiceNote.textContent="Microphone: "+e.error;};recognition.start();mic.textContent="■";
-   }catch(_){voiceNote.textContent="Could not start microphone. Check browser permission.";}
-  };
- }
- };
- const t=tools.find(x=>x.id==="ai-chat-assistant");if(t){t.desc="A dedicated conversational AI workspace with chat history, language selection and natural voice playback.";t.future=false;t.tag="AI";}
- TOOL_UI["ai-chat-assistant"]=chatUI;
- if(typeof renderTools==="function")renderTools();
-})();
-</script>
-
-</body></html>`;
+<div class="foot">Created with MA22 Invoice Generator.</div></body></html>`;
    dlFile(`invoice-${(tuq(r,"#tu-c").value||"001").replace(/[^\w-]/g,"")}.html`,"text/html",html)};
  }};
 
@@ -2980,7 +2635,7 @@ function qrEncode(text){
   if(!answer)throw new Error("The AI returned an empty response. Please try again.");
   return answer;
  }
- window.askAI=askAI;
+ window.askAI=askAI;window.ma22Model=model;window.ma22AI=AI;window.ma22Ai=ai;window.ma22Md=renderAIResult;window.ma22Fb={auth,db,Fs,Au};
  const aiToolSpecs={
   "ai-writer":{task:"write",label:"What would you like to write?",placeholder:"Describe your topic, audience and key points...",instruction:"Write a polished, useful draft based on the user's request."},
   "ai-summarizer":{task:"summarize",label:"Text to summarize",placeholder:"Paste the text you want summarized...",instruction:"Summarize the supplied text accurately. Preserve key facts and do not invent details."},
@@ -3013,67 +2668,29 @@ function qrEncode(text){
   "business-name-generator":{task:"business names",label:"Business concept",placeholder:"Describe industry, audience, brand personality and preferred words...",instruction:"Suggest distinctive brand name ideas and explain the naming rationale. Do not claim domain or trademark availability."},
   "bio-writer":{task:"bio",label:"Your details and platform",placeholder:"Share role, experience, strengths and platform...",instruction:"Write concise professional bio options using only provided facts."},
   "ai-proofreader":{task:"proofreading",label:"Text to proofread",placeholder:"Paste your draft...",instruction:"Proofread for grammar, spelling, punctuation, clarity and consistency while preserving meaning."},
-  "essay-outliner":{task:"essay outline",label:"Essay topic and requirements",placeholder:"Enter topic, academic level, word count and required points...",instruction:"Create a logical essay outline with thesis, sections, supporting points and conclusion. Do not fabricate citations."},
-  "youtube-title-generator":{task:"YouTube title strategy",label:"Video topic and key points",placeholder:"Describe the video, audience, main benefit and important points...",instruction:"Create 10 distinct YouTube title options. Balance clarity, search intent and curiosity without misleading clickbait. Mark 2 strongest options and explain briefly why."},
-  "youtube-description-generator":{task:"YouTube description writing",label:"Video details",placeholder:"Describe the video, chapters, links to include, audience and key takeaways...",instruction:"Write a ready-to-paste YouTube description with a strong first two lines, concise summary, useful calls to action, relevant disclosure placeholders where needed, and optional chapter placeholders. Never invent links or timestamps."},
-  "youtube-tag-generator":{task:"YouTube tags and keywords",label:"Video topic and niche",placeholder:"Enter the exact video subject, channel niche, language and target audience...",instruction:"Generate relevant YouTube tags and keyword phrases, grouped by primary, supporting and long-tail relevance. Avoid unrelated trending tags and do not claim these are live search-volume results."},
-  "reel-script-writer":{task:"YouTube Shorts and Reels script",label:"Short video brief",placeholder:"Describe the subject, audience, key message and desired action...",instruction:"Write a concise short-form video script with a strong first-second hook, spoken lines, suggested on-screen text, visual cues and a clear ending. Keep it suitable for the requested duration."},
-  "shorts-idea-generator":{task:"YouTube Shorts ideas",label:"Channel niche and audience",placeholder:"Describe your channel niche, audience, interests and content limits...",instruction:"Generate original, practical Shorts ideas. For each give a hook, concept, simple shot plan and viewer payoff. Avoid repeating the same idea."},
-  "content-calendar-planner":{task:"Creator content calendar",label:"Channel and publishing goals",placeholder:"Describe your niche, audience, posting frequency, goals and available production time...",instruction:"Create a realistic content calendar with dates or day numbers, content format, topic, hook and production notes. Respect the requested posting frequency and do not assume current trends."},
-  "youtube-thumbnail-concept-generator":{task:"YouTube thumbnail concept",label:"Video topic and thumbnail goal",placeholder:"Describe the video, audience, emotion and any must-include visual elements...",instruction:"Create 3 distinct thumbnail concepts with composition, focal subject, background, colour direction, short readable text and mobile legibility notes. Do not claim to generate the image itself."}
+  "essay-outliner":{task:"essay outline",label:"Essay topic and requirements",placeholder:"Enter topic, academic level, word count and required points...",instruction:"Create a logical essay outline with thesis, sections, supporting points and conclusion. Do not fabricate citations."}
  };
  Object.entries(extraAISpecs).forEach(([id,spec])=>{aiToolSpecs[id]=spec;const t=tools.find(x=>x.id===id);if(t){t.future=false;t.kind="ai";t.task=spec.task;t.tag="AI";}});
- ["youtube-title-generator","youtube-description-generator","youtube-tag-generator","reel-script-writer","shorts-idea-generator","content-calendar-planner","youtube-thumbnail-concept-generator"].forEach(id=>{const t=tools.find(x=>x.id===id);if(t){t.future=false;t.kind="ai";t.tag="AI";}});
  Object.entries(aiToolSpecs).forEach(([id,spec])=>{
   TOOL_UI[id]={
    html:`<div class="field"><label for="ma22-ai-input">${spec.label}</label><textarea id="ma22-ai-input" placeholder="${spec.placeholder.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" required></textarea></div>
    ${id==="ai-translator"?'<div class="field"><label for="ma22-ai-language">Translate into</label><input id="ma22-ai-language" type="text" placeholder="e.g. English, Urdu, Arabic" value="English"></div>':""}
-   ${["ai-writer","ai-rewriter","email-reply-writer","caption-writer","product-description-writer","cover-letter-writer","social-post-writer","script-writer","bio-writer","ad-copy-generator","story-generator","youtube-title-generator","youtube-description-generator","reel-script-writer","shorts-idea-generator","youtube-thumbnail-concept-generator"].includes(id)?'<div class="field"><label for="ma22-ai-tone">Style / tone</label><select id="ma22-ai-tone"><option>Professional</option><option>Friendly</option><option>Simple and clear</option><option>Persuasive</option><option>Creative</option><option>Formal</option></select></div>':""}
+   ${["ai-writer","ai-rewriter","email-reply-writer","caption-writer","product-description-writer","cover-letter-writer","social-post-writer","script-writer","bio-writer","ad-copy-generator","story-generator"].includes(id)?'<div class="field"><label for="ma22-ai-tone">Style / tone</label><select id="ma22-ai-tone"><option>Professional</option><option>Friendly</option><option>Simple and clear</option><option>Persuasive</option><option>Creative</option><option>Formal</option></select></div>':""}
    ${id==="ai-seo"?'<div class="field"><label for="ma22-ai-keywords">Target keywords (optional)</label><input id="ma22-ai-keywords" type="text" placeholder="e.g. smart tools, free online tools"></div>':""}
-   ${["youtube-title-generator","youtube-description-generator","youtube-tag-generator","reel-script-writer","shorts-idea-generator","content-calendar-planner","youtube-thumbnail-concept-generator"].includes(id)?'<div class="field"><label for="ma22-ai-creator-context">Channel / platform details (optional)</label><input id="ma22-ai-creator-context" type="text" placeholder="e.g. Gaming channel, Pakistan audience, Urdu language"></div>':""}
-   <div class="ma22-ai-controls">
-    <div class="field"><label for="ma22-ai-output-language">Output language</label><select id="ma22-ai-output-language"><option value="auto">Same as input / follow my instruction</option><option value="Urdu (اردو script)">Urdu (اردو)</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi (Devanagari script)">Hindi (हिन्दी)</option><option value="Arabic">Arabic (العربية)</option><option value="Punjabi">Punjabi</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Chinese">Chinese</option></select></div>
-    <button class="ma22-voice-btn" type="button" id="ma22-ai-mic" aria-label="Start voice input" title="Voice input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button>
-   </div>
    <div class="tu-actions"><button class="btn small" type="button" id="ma22-ai-run">Generate with AI</button><span class="hint" id="ma22-ai-status" role="status"></span></div>
    <div class="result" id="ma22-ai-result" aria-live="polite">Your AI result will appear here.</div>
-   <div class="ma22-ai-actions"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button><button class="btn secondary small" type="button" id="ma22-ai-save" disabled>Save result</button><button class="ma22-voice-btn" type="button" id="ma22-ai-speak" aria-label="Listen to result" title="Listen to result" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><button class="ma22-voice-btn" type="button" id="ma22-ai-stop" aria-label="Stop audio" title="Stop audio" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div><details class="ma22-ai-history"><summary><span>Saved results on this device</span><span aria-hidden="true">⌄</span></summary><div class="ma22-ai-history-list" id="ma22-ai-history-list"><div class="ma22-ai-history-empty">No saved results yet.</div></div></details>`,
+   <div class="tu-actions" style="margin-top:10px"><button class="btn secondary small" type="button" id="ma22-ai-copy" disabled>Copy result</button></div>`,
    init(r){
-    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy"),saveBtn=r.querySelector("#ma22-ai-save"),historyList=r.querySelector("#ma22-ai-history-list"),languageSel=r.querySelector("#ma22-ai-output-language"),mic=r.querySelector("#ma22-ai-mic"),speak=r.querySelector("#ma22-ai-speak"),stopSpeak=r.querySelector("#ma22-ai-stop");
-    let recognition=null;
-    const micIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
-    const speechLocale=()=>({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR","German":"de-DE","Chinese":"zh-CN"}[languageSel.value]||"en-US");
-    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-    const historyKey="ma22-ai-history-v1:"+id;
-    const readHistory=()=>{try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");return Array.isArray(v)?v:[]}catch(_){return []}};
-    const paintHistory=()=>{const items=readHistory();historyList.innerHTML="";if(!items.length){historyList.innerHTML='<div class="ma22-ai-history-empty">No saved results yet. Generate a result and tap Save result.</div>';return}items.forEach((item,index)=>{const row=document.createElement("div");row.className="ma22-ai-history-item";const load=document.createElement("button");load.type="button";load.textContent=(item.title||item.input||"Saved result").slice(0,90);load.title="Restore this saved result";load.addEventListener("click",()=>{input.value=item.input||"";out.textContent=item.answer||"";out.dataset.rawAnswer=item.answer||"";copy.disabled=!item.answer;saveBtn.disabled=!item.answer;speak.disabled=!item.answer||!("speechSynthesis" in window);status.textContent="Saved result restored."});const del=document.createElement("button");del.type="button";del.className="ma22-ai-delete";del.textContent="Delete";del.addEventListener("click",()=>{try{const next=readHistory();next.splice(index,1);localStorage.setItem(historyKey,JSON.stringify(next));paintHistory()}catch(_){status.textContent="Could not update saved results on this device."}});row.append(load,del);historyList.append(row)})};
-    paintHistory();
-    saveBtn.addEventListener("click",()=>{const answer=out.dataset.rawAnswer||"";if(!answer.trim())return;try{const items=readHistory();items.unshift({title:(input.value||"Saved result").trim().slice(0,120),input:input.value,answer,createdAt:Date.now()});localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)));paintHistory();status.textContent="Saved on this device."}catch(_){status.textContent="Device storage is unavailable or full. Copy the result instead."}});
-    if(!SpeechRecognition){mic.disabled=true;mic.title="Voice input is not supported in this browser. Try Chrome."}
-    mic.addEventListener("click",()=>{
-     if(!SpeechRecognition){status.textContent="Voice input is not supported in this browser.";return}
-     try{if(recognition){recognition.stop();recognition=null;window.__ma22ActiveRecognition=null;mic.classList.remove("active");mic.innerHTML=micIcon;mic.setAttribute("aria-label","Start voice input");mic.title="Voice input";return}
-      recognition=new SpeechRecognition();window.__ma22ActiveRecognition=recognition;recognition.lang=speechLocale();recognition.interimResults=true;recognition.continuous=false;
-      recognition.onstart=()=>{mic.classList.add("active");mic.setAttribute("aria-label","Stop voice input");mic.title="Listening — tap to stop";status.textContent="Listening. Speak now."};
-      recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}if(finalText)input.value=(input.value.trim()?input.value.trim()+" ":"")+finalText;else if(interim)status.textContent="Hearing: "+interim;};
-      recognition.onerror=e=>{status.textContent=e.error==="not-allowed"?"Microphone permission was denied. Allow microphone access in browser settings.":e.error==="no-speech"?"No speech detected. Please try again.":"Voice input error: "+e.error};
-      recognition.onend=()=>{recognition=null;mic.classList.remove("active");mic.innerHTML=micIcon;mic.setAttribute("aria-label","Start voice input");mic.title="Voice input";if(!status.textContent.startsWith("Voice input error"))status.textContent="Voice input finished."};recognition.start();
-     }catch(e){recognition=null;status.textContent="Could not start microphone. Check browser permission."}
-    });
-    speak.addEventListener("click",()=>{const raw=out.dataset.rawAnswer||out.textContent;if(!raw.trim()||!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(raw);u.lang=speechLocale();u.onstart=()=>{speak.disabled=true;stopSpeak.disabled=false};u.onend=u.onerror=()=>{speak.disabled=false;stopSpeak.disabled=true};window.speechSynthesis.speak(u)});
-    stopSpeak.addEventListener("click",()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();speak.disabled=!out.dataset.rawAnswer;stopSpeak.disabled=true});
+    const input=r.querySelector("#ma22-ai-input"),run=r.querySelector("#ma22-ai-run"),status=r.querySelector("#ma22-ai-status"),out=r.querySelector("#ma22-ai-result"),copy=r.querySelector("#ma22-ai-copy");
     run.addEventListener("click",async()=>{
      const value=input.value.trim();if(!value){status.textContent="Please enter some text first.";input.focus();return}
      const tone=r.querySelector("#ma22-ai-tone")?.value||"Natural";
-     const translateLanguage=r.querySelector("#ma22-ai-language")?.value.trim()||"";
-     const chosenLanguage=languageSel.value;
-     const language=translateLanguage||((chosenLanguage==="auto")?"Same language and script as the user's input, unless the user explicitly requests another language":"Write the entire answer in "+chosenLanguage);
+     const language=r.querySelector("#ma22-ai-language")?.value.trim()||"English";
      const keywords=r.querySelector("#ma22-ai-keywords")?.value.trim()||"";
-     const creatorContext=r.querySelector("#ma22-ai-creator-context")?.value.trim()||"";
-     const options=[`Tone: ${tone}`,`Output language: ${language}`,keywords?`Target keywords: ${keywords}`:"",creatorContext?`Channel / platform context: ${creatorContext}`:""].filter(Boolean).join("\n");
-     const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nDetect the language of the user input and follow any explicitly requested output language. If the user asks for Urdu, write in proper Urdu script (اردو), not Roman Urdu. If the user asks for Roman Urdu, use Roman Urdu. If no language is specified, respond in the same language and script as the user. Preserve requested language for headings, labels, examples and the entire answer. Return only the finished result. Be accurate, clear and helpful.`;
-     run.disabled=true;copy.disabled=true;saveBtn.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
-     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;saveBtn.disabled=false;speak.disabled=!window.speechSynthesis;status.textContent="Done."}
+     const options=[`Tone: ${tone}`,`Target language: ${language}`,keywords?`Target keywords: ${keywords}`:""].filter(Boolean).join("\n");
+     const prompt=`You are the MA22 ${spec.task} assistant. ${spec.instruction}\n\n${options}\n\nUser input:\n${value}\n\nReturn only the finished result. Be accurate, clear and helpful.`;
+     run.disabled=true;copy.disabled=true;status.textContent="Generating...";out.textContent="Please wait while Gemini prepares your result.";
+     try{const answer=await askAI(prompt);out.innerHTML=renderAIResult(answer);out.dataset.rawAnswer=answer;copy.disabled=false;status.textContent="Done."}
      catch(e){console.error("MA22 AI error",e);out.textContent="AI request failed. Please try again in a moment.";status.textContent=(e&&e.message?e.message:"Check Firebase AI Logic and App Check setup.").slice(0,180)}
      finally{run.disabled=false}
     });
@@ -3246,526 +2863,294 @@ function qrEncode(text){
 })();
 
 </script>
-
-<style id="ma22-chat-phase4-style">
-.ma22-chat-app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;min-width:0;width:100%;max-width:100%;min-height:540px}
-.ma22-chat-side,.ma22-chat-main{background:#fff;border:1px solid #e8ebf2;border-radius:16px;min-width:0;overflow:hidden}
-.ma22-chat-side{display:flex;flex-direction:column;padding:12px;gap:10px}
-.ma22-chat-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ma22-chat-side-title{font-weight:800;color:#20283a;font-size:14px}
-.ma22-chat-new{width:100%;justify-content:center}
-.ma22-chat-list{display:grid;gap:6px;overflow:auto;max-height:430px}
-.ma22-chat-history-row{display:flex;align-items:center;gap:4px;min-width:0;border:1px solid #edf0f5;border-radius:10px;background:#fafbfe;padding:4px}
-.ma22-chat-history-open{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:8px;color:#30394d;font:inherit;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
-.ma22-chat-history-open.active{color:#5b43cb;font-weight:800}
-.ma22-chat-history-delete{border:0;background:transparent;color:#9b3445;padding:7px;cursor:pointer;border-radius:8px}
-.ma22-chat-main{display:flex;flex-direction:column;min-height:540px}
-.ma22-chat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #edf0f5}
-.ma22-chat-top strong{font-size:14px;color:#20283a}
-.ma22-chat-top select{max-width:190px;min-width:0;border:1px solid #e2e6ee;border-radius:10px;padding:8px;background:#fff;color:#293247}
-.ma22-chat-messages{flex:1;min-height:310px;max-height:56vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:#fff}
-.ma22-chat-empty{margin:auto;text-align:center;max-width:420px;padding:24px 12px;color:#788196}
-.ma22-chat-empty-mark{width:52px;height:52px;border-radius:17px;background:#f1edff;color:#654bd5;display:grid;place-items:center;font-size:25px;margin:0 auto 12px}
-.ma22-chat-empty h3{margin:0 0 7px;color:#252e40;font-size:19px}
-.ma22-chat-empty p{margin:0;font-size:13px;line-height:1.6}
-.ma22-chat-msg{max-width:min(88%,680px);padding:12px 14px;border-radius:15px;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
-.ma22-chat-msg.user{align-self:flex-end;background:#eeeaff;color:#30265f;border-bottom-right-radius:5px}
-.ma22-chat-msg.assistant{align-self:flex-start;background:#f5f7fb;color:#273247;border-bottom-left-radius:5px}
-.ma22-chat-msg-meta{font-size:10px;color:#8992a3;margin-bottom:4px;font-weight:800;letter-spacing:.04em}
-.ma22-chat-compose{padding:12px;border-top:1px solid #edf0f5;background:#fff}
-.ma22-chat-compose textarea{width:100%;min-height:76px;max-height:180px;resize:vertical;border:1px solid #e1e5ed;border-radius:13px;padding:12px;background:#fafbfe;color:#20283a;font:inherit;font-size:14px;box-sizing:border-box}
-.ma22-chat-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
-.ma22-chat-compose-left,.ma22-chat-compose-right{display:flex;align-items:center;gap:7px}
-.ma22-chat-icon{width:38px;height:38px;border:1px solid #e4e7ef;border-radius:11px;background:#fff;color:#44506a;display:grid;place-items:center;cursor:pointer}
-.ma22-chat-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ma22-chat-icon:disabled{opacity:.45;cursor:not-allowed}
-.ma22-chat-status{font-size:11px;color:#7c8699;min-height:16px}
-.ma22-chat-mobile-history{display:none}
-@media(max-width:760px){
- .ma22-chat-app{grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
- .ma22-chat-side{padding:9px}
- .ma22-chat-side-head{cursor:pointer}
- .ma22-chat-side-head .ma22-chat-mobile-history{display:inline}
- .ma22-chat-list{display:none;max-height:160px}
- .ma22-chat-side.open .ma22-chat-list{display:grid}
- .ma22-chat-main{min-height:500px}
- .ma22-chat-messages{min-height:300px;max-height:48vh;padding:13px}
- .ma22-chat-msg{max-width:94%;font-size:13px}
- .ma22-chat-top{padding:11px}
- .ma22-chat-top select{max-width:155px}
-}
+<style>
+/* categories: show every category (no hidden sideways scroll) */
+.category-grid{flex-wrap:wrap!important;overflow:visible!important}
+/* assistant */
+#maFab{position:fixed;right:18px;bottom:22px;z-index:900;width:58px;height:58px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--primary);box-shadow:0 10px 28px rgba(87,48,220,.38);cursor:grab;touch-action:none;transition:transform .15s}
+#maFab:active{transform:scale(.94);cursor:grabbing}#maFab svg{width:26px;height:26px}
+#maAsst{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+#maAsst[hidden]{display:none}
+#maAsst header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+#maAsst header .t{flex:1;min-width:0;line-height:1.2}#maAsst header small{color:var(--muted);font-size:12px}
+.ma-ib{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;min-width:40px;height:40px;display:inline-grid;place-items:center;font:600 13px inherit;cursor:pointer;padding:0 10px}
+.ma-ib svg{width:20px;height:20px}#maVL{height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:0 6px;font-size:12px}
+#maMsgs{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+#maMsgs>*{width:100%;max-width:820px;margin:0 auto}
+#maEmpty{text-align:center;padding-top:6vh}#maEmpty h2{font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 6px}#maEmpty p{margin:0 0 20px;color:var(--muted)}
+.ma-sug{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ma-sug button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 16px;font:600 13px inherit;cursor:pointer}
+.ma-sug button:hover{border-color:var(--primary);color:var(--primary)}
+.ma-m{display:flex}.ma-m.u{justify-content:flex-end}
+.ma-b{max-width:88%;padding:11px 15px;border-radius:18px;line-height:1.65;overflow-wrap:anywhere;font-size:15px}
+.ma-m.u .ma-b{background:var(--primary);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+.ma-m.a .ma-b{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px;max-width:100%}
+.ma-b p{margin:0 0 10px}.ma-b p:last-child{margin:0}.ma-b ul,.ma-b ol{padding-left:22px;margin:6px 0 10px}.ma-b pre{white-space:pre-wrap;background:var(--surface2);padding:12px;border-radius:10px;overflow:auto}.ma-b code{background:var(--surface2);padding:1px 5px;border-radius:5px}.ma-b h1,.ma-b h2,.ma-b h3{font-family:'Space Grotesk',sans-serif;margin:12px 0 6px;font-size:17px}
+.ma-b img.gen{max-width:100%;border-radius:12px;display:block;margin-top:8px}.ma-b .ma-th{max-width:140px;max-height:120px;border-radius:10px;margin:0 6px 6px 0}
+.ma-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ma-act button,.ma-act a{border:1px solid var(--line);background:var(--surface2);color:var(--primary);border-radius:10px;padding:7px 12px;font:700 12px inherit;cursor:pointer;text-decoration:none}
+.ma-dots{display:inline-flex;gap:5px}.ma-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:maD 1s infinite}.ma-dots i:nth-child(2){animation-delay:.15s}.ma-dots i:nth-child(3){animation-delay:.3s}@keyframes maD{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#maDock{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface);position:relative}
+#maDock>*{max-width:820px;margin-left:auto;margin-right:auto}
+#maAtt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#maAtt:empty{display:none}
+.ma-at{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:4px 8px;font-size:12px;max-width:180px}.ma-at img{width:32px;height:32px;object-fit:cover;border-radius:6px}.ma-at span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ma-at b{cursor:pointer;padding:0 2px}
+#maDock .row{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:6px}
+#maIn{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(--text);font:15px inherit;max-height:140px;padding:9px 6px}
+#maSend{background:var(--primary);color:#fff;border-color:var(--primary)}#maSend:disabled{opacity:.45}#maMic.on{background:#e5484d;color:#fff;border-color:#e5484d}
+#maMenu{position:absolute;bottom:calc(100% - 4px);left:14px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px;max-width:none!important;margin:0!important;z-index:3}
+#maMenu[hidden]{display:none}#maMenu button{border:0;background:none;color:var(--text);text-align:left;padding:10px 14px;border-radius:10px;font:600 14px inherit;cursor:pointer}#maMenu button:hover{background:var(--soft)}
+#maDock .fine{margin:8px auto 0;text-align:center;font-size:11px;color:var(--muted)}
+#maHist{position:absolute;inset:0;z-index:5;background:var(--bg);overflow-y:auto;padding:16px}.hh{display:flex;justify-content:space-between;align-items:center;max-width:820px;margin:0 auto 14px}.hi{display:flex;gap:8px;max-width:820px;margin:0 auto 10px}.hi>button:first-child{flex:1;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;padding:12px 14px;cursor:pointer;font:600 14px inherit}.hi small{display:block;color:var(--muted);margin-top:2px;font-weight:400}#maHl .muted{max-width:820px;margin:0 auto;color:var(--muted)}
 </style>
-<script id="ma22-chat-phase4">
-(function(){
-  const chatTool = tools.find(t=>t.id==="ai-chat-assistant");
-  if(!chatTool) return;
-  chatTool.future=false; chatTool.kind="ai"; chatTool.tag="AI";
-  chatTool.desc="A dedicated AI chat workspace with conversation history, language selection and voice controls.";
-  const STORE="ma22-chat-conversations-v1";
-  const safeRead=()=>{try{const x=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(x)?x:[]}catch(e){return []}};
-  const safeWrite=x=>{try{localStorage.setItem(STORE,JSON.stringify(x.slice(0,30)));return true}catch(e){return false}};
-  const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const newConversation=()=>({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:"New chat",updatedAt:Date.now(),messages:[]});
-  TOOL_UI["ai-chat-assistant"]={
-    html:`<div class="ma22-chat-app">
-      <aside class="ma22-chat-side" id="ma22-chat-side">
-        <div class="ma22-chat-side-head" id="ma22-chat-side-toggle"><span class="ma22-chat-side-title">Your conversations</span><span class="ma22-chat-mobile-history">⌄</span></div>
-        <button type="button" class="btn small ma22-chat-new" id="ma22-chat-new">＋ New chat</button>
-        <div class="ma22-chat-list" id="ma22-chat-list"><div class="ma22-chat-history-empty">Your chats will appear here.</div></div>
-        <p class="hint" style="margin:0">Chats are saved on this device.</p>
-      </aside>
-      <section class="ma22-chat-main">
-        <div class="ma22-chat-top"><strong>MA22 AI Assistant</strong>
-          <select id="ma22-chat-language" aria-label="Response language">
-            <option value="same">Auto · Same as your message</option><option value="Urdu (اردو script)">Urdu · اردو</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi (Devanagari script)">Hindi · हिन्दी</option><option value="Arabic">Arabic · العربية</option><option value="Punjabi">Punjabi</option><option value="Spanish">Spanish</option><option value="French">French</option>
-          </select>
-        </div>
-        <div class="ma22-chat-messages" id="ma22-chat-messages" aria-live="polite">
-          <div class="ma22-chat-empty"><div class="ma22-chat-empty-mark">✦</div><h3>How can I help?</h3><p>Ask a question, explore an idea, write something or continue a conversation. Choose your response language above.</p></div>
-        </div>
-        <div class="ma22-chat-compose">
-          <textarea id="ma22-chat-input" placeholder="Message MA22..." aria-label="Write a message"></textarea>
-          <div class="ma22-chat-compose-actions">
-            <div class="ma22-chat-compose-left">
-              <button class="ma22-chat-icon" type="button" id="ma22-chat-mic" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button>
-              <button class="ma22-chat-icon" type="button" id="ma22-chat-export" title="Export conversation" aria-label="Export conversation"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3"/></svg></button>
-              <span class="ma22-chat-status" id="ma22-chat-status" role="status"></span>
-            </div>
-            <div class="ma22-chat-compose-right">
-              <button class="ma22-chat-icon" type="button" id="ma22-chat-stop" title="Stop speaking" aria-label="Stop speaking" disabled><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
-              <button class="btn small" type="button" id="ma22-chat-send">Send ↑</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>`,
-    init(root){
-      const $=s=>root.querySelector(s),list=$("#ma22-chat-list"),messages=$("#ma22-chat-messages"),input=$("#ma22-chat-input"),send=$("#ma22-chat-send"),status=$("#ma22-chat-status"),lang=$("#ma22-chat-language"),side=$("#ma22-chat-side");
-      let chats=safeRead(),active=null,busy=false,recognition=null;
-      const activeChat=()=>chats.find(c=>c.id===active);
-      const persist=()=>safeWrite(chats.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)));
-      const titleFor=s=>String(s||"New chat").trim().replace(/\s+/g," ").slice(0,46)||"New chat";
-      const renderList=()=>{
-        list.innerHTML="";
-        if(!chats.length){list.innerHTML='<div class="ma22-chat-history-empty">No conversations yet.</div>';return}
-        chats.forEach(c=>{
-          const row=document.createElement("div");row.className="ma22-chat-history-row";
-          const open=document.createElement("button");open.type="button";open.className="ma22-chat-history-open"+(c.id===active?" active":"");open.textContent=c.title||"New chat";open.addEventListener("click",()=>{active=c.id;renderAll();side.classList.remove("open")});
-          const del=document.createElement("button");del.type="button";del.className="ma22-chat-history-delete";del.textContent="×";del.title="Delete conversation";del.setAttribute("aria-label","Delete conversation");del.addEventListener("click",()=>{chats=chats.filter(x=>x.id!==c.id);if(active===c.id)active=chats[0]?.id||null;persist();renderAll()});
-          row.append(open,del);list.append(row);
-        });
-      };
-      const renderMessages=()=>{
-        const c=activeChat();messages.innerHTML="";
-        if(!c||!c.messages.length){messages.innerHTML='<div class="ma22-chat-empty"><div class="ma22-chat-empty-mark">✦</div><h3>How can I help?</h3><p>Ask a question, explore an idea, write something or continue a conversation.</p></div>';return}
-        c.messages.forEach(m=>{
-          const bubble=document.createElement("div");bubble.className="ma22-chat-msg "+(m.role==="user"?"user":"assistant");
-          const meta=document.createElement("div");meta.className="ma22-chat-msg-meta";meta.textContent=m.role==="user"?"YOU":"MA22 AI";
-          const body=document.createElement("div");body.textContent=m.text||"";
-          bubble.append(meta,body);
-          if(m.role==="assistant"){
-            const listen=document.createElement("button");listen.type="button";listen.className="ma22-chat-icon";listen.style.marginTop="8px";listen.style.width="32px";listen.style.height="32px";listen.title="Listen to response";listen.setAttribute("aria-label","Listen to response");listen.innerHTML='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
-            listen.addEventListener("click",()=>{if(!("speechSynthesis" in window)){status.textContent="Speech playback is not supported in this browser.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.text);u.lang=({ "Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR"})[lang.value]||"en-US";speechSynthesis.speak(u)});
-            bubble.append(listen);
-          }
-          messages.append(bubble);
-        });
-        messages.scrollTop=messages.scrollHeight;
-      };
-      const renderAll=()=>{renderList();renderMessages()};
-      const startNew=()=>{const c=newConversation();chats.unshift(c);active=c.id;persist();renderAll();input.focus()};
-      if(chats.length){active=chats[0].id}else{const c=newConversation();chats=[c];active=c.id;persist()}
-      renderAll();
-      $("#ma22-chat-new").addEventListener("click",startNew);
-      $("#ma22-chat-side-toggle").addEventListener("click",()=>side.classList.toggle("open"));
-      const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#ma22-chat-mic");
-      if(!SpeechRecognition){mic.disabled=true;mic.title="Voice input is not supported in this browser. Try Chrome."}
-      mic.addEventListener("click",()=>{
-        if(!SpeechRecognition){status.textContent="Voice input is not supported in this browser.";return}
-        if(recognition){try{recognition.stop()}catch(e){}recognition=null;window.__ma22ActiveRecognition=null;mic.classList.remove("active");return}
-        try{
-          recognition=new SpeechRecognition();window.__ma22ActiveRecognition=recognition;recognition.lang=({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR"})[lang.value]||"en-US";recognition.interimResults=true;recognition.continuous=false;
-          recognition.onstart=()=>{mic.classList.add("active");status.textContent="Listening…"};
-          recognition.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;if(finalText)input.value=(input.value.trim()?input.value.trim()+" ":"")+finalText};
-          recognition.onerror=e=>{status.textContent=e.error==="not-allowed"?"Microphone permission denied.":"Voice input error: "+e.error};
-          recognition.onend=()=>{recognition=null;window.__ma22ActiveRecognition=null;mic.classList.remove("active");if(!status.textContent.startsWith("Voice input error"))status.textContent="Voice input finished."};
-          recognition.start();
-        }catch(e){recognition=null;status.textContent="Could not start microphone. Check browser permission."}
-      });
-      const stop=$("#ma22-chat-stop");
-      stop.addEventListener("click",()=>{if(window.speechSynthesis)speechSynthesis.cancel();stop.disabled=true});
-      const exportBtn=$("#ma22-chat-export");
-      exportBtn.addEventListener("click",()=>{
-        const c=activeChat();if(!c||!c.messages.length){status.textContent="There is no conversation to export yet.";return}
-        const content=c.messages.map(m=>(m.role==="user"?"You":"MA22 AI")+":\n"+m.text).join("\n\n");
-        const blob=new Blob([content],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(c.title||"ma22-chat").replace(/[^a-z0-9-_]+/gi,"-").slice(0,40)+".txt";a.click();URL.revokeObjectURL(url);status.textContent="Conversation exported.";
-      });
-      const sendMessage=async()=>{
-        if(busy)return;const text=input.value.trim();if(!text){input.focus();return}
-        const c=activeChat();if(!c)return;
-        if(!c.messages.length)c.title=titleFor(text);
-        c.messages.push({role:"user",text,at:Date.now()});input.value="";c.updatedAt=Date.now();persist();renderAll();
-        busy=true;send.disabled=true;status.textContent="MA22 is thinking…";
-        const langText=lang.value==="same"?"Respond in the same language and writing system used by the user's latest message unless they explicitly request another language.":`Respond entirely in ${lang.value}.`;
-        const context=c.messages.slice(-13).map(m=>(m.role==="user"?"User":"Assistant")+": "+m.text).join("\n\n");
-        const prompt=`You are MA22, a helpful conversational AI assistant. Continue this conversation naturally and remember the context included below. ${langText} For Urdu, use Urdu script unless Roman Urdu is explicitly selected. Be accurate, clear, respectful and concise; do not claim to browse, execute code, or access files unless those capabilities are actually available. If unsure, say so.\n\nConversation:\n${context}\n\nAssistant:`;
-        try{
-          if(typeof window.askAI!=="function")throw new Error("AI service is still starting. Please wait a moment and try again.");
-          const answer=await window.askAI(prompt);
-          const current=activeChat();if(current&&current.id===c.id){current.messages.push({role:"assistant",text:answer,at:Date.now()});current.updatedAt=Date.now();persist();renderAll()}
-          status.textContent="Ready.";
-        }catch(e){
-          const current=activeChat();if(current&&current.id===c.id){current.messages.push({role:"assistant",text:"I couldn't complete that request. "+(e.message||"Please try again."),at:Date.now()});persist();renderAll()}
-          status.textContent=(e.message||"AI request failed.").slice(0,140);
-        }finally{busy=false;send.disabled=false;input.focus()}
-      };
-      send.addEventListener("click",sendMessage);
-      input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
-    }
-  };
-  renderTools();
-})();
-</script>
-
-
-<style id="ma22-image-studio-phase6">
-/* Image Studio: responsive workspace polish, scoped to image tools */
-body:has(.ma22-image-studio-note) .tm-panel{min-width:0}
-.ma22-image-studio-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #e8eaf2;border-radius:12px;background:#fbfcff;color:#59647a;font-size:12px;line-height:1.55;margin:0 0 12px}
-.ma22-image-studio-note strong{display:block;color:#263149;font-size:13px;margin-bottom:2px}
-.ma22-image-studio-note svg{width:19px;height:19px;flex:0 0 auto;color:#6b55d9}
-.tm-panel img,.tm-panel canvas{max-width:100%;height:auto}
-.tm-panel input[type=file]{max-width:100%}
-@media(max-width:640px){
- .tm-panel .tu-row{grid-template-columns:minmax(0,1fr)!important}
- .tm-panel .tu-actions{flex-wrap:wrap}
- .tm-panel .tu-actions .btn{max-width:100%}
-}
-</style>
-<script id="ma22-image-studio-phase6">
-(function(){
-  const imageDescriptions={
-    "background-remover":"Remove a plain, single-colour background in your browser. Complex backgrounds may need a dedicated AI service.",
-    "image-cropper":"Crop to common aspect ratios for posts, thumbnails, stories and videos.",
-    "image-rotator-flipper":"Rotate images and flip horizontally or vertically.",
-    "webp-converter":"Convert supported images to WebP in your browser.",
-    "image-format-converter":"Convert supported image formats using your browser.",
-    "image-watermark":"Add a text watermark and control its opacity.",
-    "photo-filters-effects":"Adjust brightness, contrast and saturation.",
-    "image-to-base64":"Convert an image into a Base64 data URL.",
-    "image-info":"Inspect dimensions, file format, file size and aspect ratio.",
-    "background-changer":"Replace a plain, single-colour background with a selected colour.",
-    "image-compressor":"Reduce image file size with adjustable output quality.",
-    "image-resizer":"Resize images with width and height controls.",
-    "jpg-png":"Convert JPG images to PNG.",
-    "png-jpg":"Convert PNG images to JPG."
-  };
-  let activated=0;
-  tools.forEach(t=>{
-    if(t.cat==="image" && TOOL_UI[t.id]){
-      t.future=false;
-      t.tag=t.tag==="POPULAR"?"POPULAR":"READY";
-      if(imageDescriptions[t.id]) t.desc=imageDescriptions[t.id];
-      activated++;
-    }
-  });
-  const oldOpen=window.openTool;
-  // Do not replace the app's navigation or modal lifecycle.
-  console.info("MA22 Image Studio ready tools:",activated);
-})();
-</script>
-
 <script>
-/* MA22 Phase 7 — Document Studio + PDF Pro additions */
 (function(){
-  const addTool=(id,name,desc,kind)=>{
-    let t=tools.find(x=>x.id===id);
-    if(!t){t={id,name,desc,cat:'pdf',kind};tools.push(t);}
-    t.future=false;t.desc=desc;t.kind=kind||t.kind;
-  };
-  addTool('image-to-pdf','Image to PDF','Combine JPG and PNG images into one PDF document.','pdf-image');
-  addTool('extract-pdf-pages','Extract PDF Pages','Save selected pages from a PDF as a separate document.','pdf-extract');
-  addTool('edit-pdf-metadata','PDF Metadata Editor','Update the title, author, subject and keywords stored in a PDF.','pdf-metadata');
-
-  const loadPdfLib=()=>new Promise((resolve,reject)=>{
-    if(window.PDFLib)return resolve(window.PDFLib);
-    const old=document.querySelector('script[data-ma22-pdflib]');
-    if(old){
-      old.addEventListener('load',()=>window.PDFLib?resolve(window.PDFLib):reject(new Error('PDF engine did not initialise.')),{once:true});
-      old.addEventListener('error',()=>reject(new Error('Could not load the PDF engine. Check your connection.')),{once:true});
-      return;
-    }
-    const sc=document.createElement('script');
-    sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
-    sc.async=true;sc.dataset.ma22Pdflib='1';
-    sc.onload=()=>window.PDFLib?resolve(window.PDFLib):reject(new Error('PDF engine did not initialise.'));
-    sc.onerror=()=>reject(new Error('Could not load the PDF engine. Check your connection.'));
-    document.head.appendChild(sc);
-  });
-  const bytes=async f=>new Uint8Array(await f.arrayBuffer());
-  const save=(data,name)=>{
-    const blob=new Blob([data],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1800);
-  };
-  const safeName=s=>(s||'ma22-document').trim().replace(/\.pdf$/i,'').replace(/[^a-z0-9-_ ]/gi,'').trim()||'ma22-document';
-
-  TOOL_UI['image-to-pdf']={
-    html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
-      <div class="ma22-pdf-kicker">DOCUMENT STUDIO</div><h3>Convert images into one PDF</h3>
-      <p class="ma22-pdf-muted">Choose multiple JPG or PNG images. They will be placed in order, one image per PDF page. Processing happens in your browser.</p>
-      <div class="field"><label for="imgpdf-files">Select images</label><input id="imgpdf-files" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple></div>
-      <div class="tu-row"><div class="field"><label for="imgpdf-size">Page size</label><select id="imgpdf-size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="image">Fit page to image</option></select></div>
-      <div class="field"><label for="imgpdf-layout">Orientation</label><select id="imgpdf-layout"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
-      <div class="field"><label for="imgpdf-name">PDF file name</label><input id="imgpdf-name" maxlength="70" value="ma22-images"></div>
-      <div class="ma22-pdf-export"><button class="btn" id="imgpdf-run" type="button">Create PDF</button><span class="hint" id="imgpdf-status" role="status" aria-live="polite">Select one or more images to begin.</span></div>
-    </section></div>`,
-    init(root){
-      const q=s=>root.querySelector(s),input=q('#imgpdf-files'),btn=q('#imgpdf-run'),status=q('#imgpdf-status');
-      btn.addEventListener('click',async()=>{
-        const files=[...(input.files||[])];
-        if(!files.length){status.textContent='Please select at least one JPG or PNG image.';return;}
-        if(files.length>60){status.textContent='For a smoother experience, select no more than 60 images at once.';return;}
-        if(files.some(f=>!['image/jpeg','image/png'].includes(f.type))){status.textContent='Only JPG and PNG images are supported.';return;}
-        btn.disabled=true;btn.textContent='Creating PDF…';status.textContent='Preparing your images…';
-        try{
-          const {PDFDocument}=await loadPdfLib(),pdf=await PDFDocument.create();
-          const size=q('#imgpdf-size').value,land=q('#imgpdf-layout').value==='landscape';
-          for(let i=0;i<files.length;i++){
-            status.textContent=`Adding image ${i+1} of ${files.length}…`;
-            const raw=await bytes(files[i]),img=files[i].type==='image/png'?await pdf.embedPng(raw):await pdf.embedJpg(raw);
-            let pw,ph;
-            if(size==='image'){pw=img.width;ph=img.height;}
-            else {pw=size==='a4'?595.28:612;ph=size==='a4'?841.89:792;if(land)[pw,ph]=[ph,pw];}
-            const page=pdf.addPage([pw,ph]),margin=size==='image'?0:24,scale=Math.min((pw-margin*2)/img.width,(ph-margin*2)/img.height);
-            const w=img.width*scale,h=img.height*scale;
-            page.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
-          }
-          const data=await pdf.save();save(data,safeName(q('#imgpdf-name').value)+'.pdf');
-          status.textContent=`Done! Created a ${files.length}-page PDF. Your download should begin.`;
-        }catch(e){console.error('MA22 Image to PDF',e);status.textContent=e.message||'Could not create the PDF. Try smaller images.';}
-        finally{btn.disabled=false;btn.textContent='Create PDF';}
-      });
-    }
-  };
-
-  TOOL_UI['extract-pdf-pages']={
-    html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
-      <div class="ma22-pdf-kicker">PDF WORKSPACE</div><h3>Extract selected pages</h3>
-      <p class="ma22-pdf-muted">Create a new PDF containing only the pages you choose. Enter page numbers or ranges, for example 1, 3-5, 8.</p>
-      <div class="field"><label for="extractpdf-file">Choose a PDF file</label><input id="extractpdf-file" type="file" accept="application/pdf"></div>
-      <div class="field"><label for="extractpdf-pages">Pages to extract</label><input id="extractpdf-pages" placeholder="Example: 1, 3-5, 8"></div>
-      <div class="field"><label for="extractpdf-name">Output file name</label><input id="extractpdf-name" maxlength="70" value="ma22-extracted-pages"></div>
-      <div class="ma22-pdf-export"><button class="btn" id="extractpdf-run" type="button">Extract & Download</button><span class="hint" id="extractpdf-status" role="status" aria-live="polite">Choose a PDF to begin.</span></div>
-    </section></div>`,
-    init(root){
-      const q=s=>root.querySelector(s),input=q('#extractpdf-file'),spec=q('#extractpdf-pages'),btn=q('#extractpdf-run'),status=q('#extractpdf-status');
-      btn.addEventListener('click',async()=>{
-        const f=input.files&&input.files[0],raw=spec.value.trim();
-        if(!f){status.textContent='Please choose a PDF file first.';return;}
-        if(!raw){status.textContent='Enter the page numbers you want to extract.';return;}
-        btn.disabled=true;btn.textContent='Extracting…';
-        try{
-          const {PDFDocument}=await loadPdfLib(),src=await PDFDocument.load(await bytes(f)),total=src.getPageCount(),selected=[];
-          raw.split(',').forEach(part=>{
-            const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-            if(!m)throw new Error('Use page numbers like 1, 3-5, 8.');
-            const a=Number(m[1]),b=Number(m[2]||m[1]);
-            if(a<1||b<a||b>total)throw new Error(`Page range ${part.trim()} is invalid. This PDF has ${total} pages.`);
-            for(let n=a;n<=b;n++){if(selected.includes(n-1))throw new Error(`Page ${n} is listed more than once.`);selected.push(n-1);}
-          });
-          if(!selected.length)throw new Error('No pages were selected.');
-          const out=await PDFDocument.create(),pages=await out.copyPages(src,selected);
-          pages.forEach(p=>out.addPage(p));
-          save(await out.save(),safeName(q('#extractpdf-name').value)+'.pdf');
-          status.textContent=`Success! Extracted ${selected.length} page${selected.length===1?'':'s'} from ${total}.`;
-        }catch(e){console.error('MA22 Extract PDF Pages',e);status.textContent=e.message||'Could not extract pages. The PDF may be damaged or password-protected.';}
-        finally{btn.disabled=false;btn.textContent='Extract & Download';}
-      });
-    }
-  };
-
-  TOOL_UI['edit-pdf-metadata']={
-    html:`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card">
-      <div class="ma22-pdf-kicker">PDF DOCUMENT DETAILS</div><h3>Edit PDF metadata</h3>
-      <p class="ma22-pdf-muted">Update the document information stored inside a PDF. This does not change visible page content.</p>
-      <div class="field"><label for="metapdf-file">Choose a PDF file</label><input id="metapdf-file" type="file" accept="application/pdf"></div>
-      <div class="field"><label for="metapdf-title">Title</label><input id="metapdf-title" maxlength="160" placeholder="Document title"></div>
-      <div class="field"><label for="metapdf-author">Author</label><input id="metapdf-author" maxlength="120" placeholder="Author or company"></div>
-      <div class="field"><label for="metapdf-subject">Subject</label><input id="metapdf-subject" maxlength="200" placeholder="Document subject"></div>
-      <div class="field"><label for="metapdf-keywords">Keywords</label><input id="metapdf-keywords" maxlength="300" placeholder="Comma-separated keywords"></div>
-      <div class="field"><label for="metapdf-name">Output file name</label><input id="metapdf-name" maxlength="70" value="ma22-metadata-updated"></div>
-      <div class="ma22-pdf-export"><button class="btn" id="metapdf-run" type="button">Update & Download PDF</button><span class="hint" id="metapdf-status" role="status" aria-live="polite">Choose a PDF to begin.</span></div>
-    </section></div>`,
-    init(root){
-      const q=s=>root.querySelector(s),input=q('#metapdf-file'),btn=q('#metapdf-run'),status=q('#metapdf-status');
-      btn.addEventListener('click',async()=>{
-        const f=input.files&&input.files[0];if(!f){status.textContent='Please choose a PDF file first.';return;}
-        btn.disabled=true;btn.textContent='Updating…';
-        try{
-          const {PDFDocument}=await loadPdfLib(),pdf=await PDFDocument.load(await bytes(f));
-          pdf.setTitle(q('#metapdf-title').value.trim());pdf.setAuthor(q('#metapdf-author').value.trim());
-          pdf.setSubject(q('#metapdf-subject').value.trim());
-          const words=q('#metapdf-keywords').value.split(',').map(x=>x.trim()).filter(Boolean);
-          pdf.setKeywords(words);pdf.setCreator('MA22 Smart Suite');pdf.setProducer('MA22 Smart Suite PDF Tools');
-          save(await pdf.save(),safeName(q('#metapdf-name').value)+'.pdf');
-          status.textContent='Metadata updated. Your revised PDF download should begin.';
-        }catch(e){console.error('MA22 PDF Metadata',e);status.textContent=e.message||'Could not update metadata. The PDF may be damaged or password-protected.';}
-        finally{btn.disabled=false;btn.textContent='Update & Download PDF';}
-      });
-    }
-  };
-
-  if(typeof renderTools==='function')renderTools();
+ const $=id=>document.getElementById(id);
+ const SPARK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12.8 7.4 16.6 11.2 22 12C16.6 12.8 12.8 16.6 12 22C11.2 16.6 7.4 12.8 2 12C7.4 11.2 11.2 7.4 12 2Z"/></svg>';
+ const IC={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'};
+ const root=document.createElement("div");root.id="maAsst";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","MA22 Assistant");
+ root.innerHTML=`<header><button class="ma-ib" id="maBack" type="button" aria-label="Close assistant">${IC.back}</button><div class="t"><b>MA22 Assistant</b><br><small>Ask anything, in any language</small></div><select id="maVL" aria-label="Voice language"><option value="">Voice: Auto</option><option value="en-US">English</option><option value="ur-PK">اردو</option><option value="hi-IN">हिन्दी</option><option value="ar-SA">العربية</option><option value="bn-BD">বাংলা</option><option value="pa-IN">ਪੰਜਾਬੀ</option></select><button class="ma-ib" id="maHis" type="button" aria-label="Chat history">${IC.clock}</button><button class="ma-ib" id="maNew" type="button">New</button></header><div id="maHist" hidden><div class="hh"><b>Chat history</b><button class="ma-ib" id="maHx" type="button">Close</button></div><div id="maHl"></div></div>
+ <div id="maMsgs"><div id="maEmpty"><h2>How can I help you today?</h2><p>Type, speak, or attach a photo. Tap a suggestion to start.</p><div class="ma-sug" id="maSug"></div></div></div>
+ <div id="maDock"><div id="maMenu" hidden><button type="button" data-a="photo">Photo or image</button><button type="button" data-a="cam">Take a photo</button><button type="button" data-a="file">PDF or text file</button><button type="button" data-a="img">Create an image</button></div><div id="maAtt"></div><div class="row"><button class="ma-ib" id="maPlus" type="button" aria-label="Attach">${IC.plus}</button><textarea id="maIn" rows="1" placeholder="Message MA22 Assistant"></textarea><button class="ma-ib" id="maMic" type="button" aria-label="Speak">${IC.mic}</button><button class="ma-ib" id="maSend" type="button" aria-label="Send">${IC.send}</button></div><p class="fine">AI can make mistakes. Check important information.</p><input type="file" id="maFile" hidden multiple></div>`;
+ document.body.appendChild(root);
+ const msgs=$("maMsgs"),inp=$("maIn"),sendB=$("maSend");let att=[],chat=null,busy=false,open=false,cid=null,log=[];
+ /* floating button: tap to open, drag anywhere */
+ const fab=document.createElement("button");fab.id="maFab";fab.type="button";fab.setAttribute("aria-label","Open MA22 Assistant");fab.innerHTML=SPARK;document.body.appendChild(fab);
+ const clamp=()=>{const r=fab.getBoundingClientRect();if(!fab.style.left)return;fab.style.left=Math.max(8,Math.min(innerWidth-r.width-8,r.left))+"px";fab.style.top=Math.max(8,Math.min(innerHeight-r.height-8,r.top))+"px"};
+ try{const p=JSON.parse(localStorage.getItem("ma22-fab")||"null");if(p){fab.style.left=p.x*innerWidth+"px";fab.style.top=p.y*innerHeight+"px";fab.style.right="auto";fab.style.bottom="auto";clamp()}}catch(e){}
+ let dr=null;
+ fab.addEventListener("pointerdown",e=>{dr={x:e.clientX,y:e.clientY,l:fab.getBoundingClientRect().left,t:fab.getBoundingClientRect().top,m:false};fab.setPointerCapture(e.pointerId)});
+ fab.addEventListener("pointermove",e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(!dr.m&&Math.hypot(dx,dy)<7)return;dr.m=true;fab.style.right="auto";fab.style.bottom="auto";fab.style.left=dr.l+dx+"px";fab.style.top=dr.t+dy+"px";clamp()});
+ fab.addEventListener("pointerup",()=>{if(!dr)return;const m=dr.m;dr=null;if(m){const r=fab.getBoundingClientRect();try{localStorage.setItem("ma22-fab",JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(e){}}else openA()});
+ addEventListener("resize",clamp);
+ function openA(){if(open)return;open=true;root.hidden=false;fab.style.display="none";document.body.style.overflow="hidden";history.pushState({maAsst:1},"");setTimeout(()=>inp.focus(),50)}
+ function closeA(back){if(!open)return;open=false;root.hidden=true;fab.style.display="";document.body.style.overflow="";if(back!==false&&history.state&&history.state.maAsst)history.back()}
+ addEventListener("popstate",()=>{if(open)closeA(false)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)closeA()});
+ $("maBack").onclick=()=>closeA();
+ /* the AI Chat Assistant tool opens this full screen assistant */
+ const _show=window.showTool;window.showTool=function(id){if(id==="ai-chat-assistant"){openA();return}return _show.apply(this,arguments)};
+ /* suggestions: tools open directly, others start a chat */
+ const SUG=[["Compress an image","tool","image-compressor"],["Merge PDF files","tool","merge-pdf"],["Make a QR code","tool","qr-code-generator"],["Calculate my age","tool","age-calculator"],["Summarize a text","tool","ai-summarizer"],["Write a professional email","ask","Write a professional email for me. First ask me what it is about."],["Create an image","fill","Create an image of "]];
+ const sg=$("maSug");SUG.forEach(([l,k,v])=>{if(k==="tool"&&!(window.tools||tools).find(t=>t.id===v))return;const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{if(k==="tool"){closeA();showTool(v)}else if(k==="ask")send(v);else{inp.value=v;inp.focus()}};sg.appendChild(b)});
+ /* attach menu */
+ const menu=$("maMenu"),fi=$("maFile");
+ $("maPlus").onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.hidden=true});
+ menu.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;menu.hidden=true;if(a==="img"){inp.value="Create an image of ";inp.focus();return}fi.accept=a==="file"?"application/pdf,text/plain,.txt,.md,.csv":"image/*";if(a==="cam")fi.setAttribute("capture","environment");else fi.removeAttribute("capture");fi.click()};
+ const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
+ fi.onchange=async()=>{for(const f of fi.files){if(f.size>8*1024*1024){toast("File too large (max 8 MB)");continue}try{att.push({name:f.name,type:f.type||"application/octet-stream",b64:await b64f(f),url:f.type.startsWith("image/")?URL.createObjectURL(f):""})}catch(e){}}fi.value="";drawAtt()};
+ const b64f=b64;
+ function drawAtt(){const a=$("maAtt");a.innerHTML="";att.forEach((x,i)=>{const d=document.createElement("div");d.className="ma-at";d.innerHTML=(x.url?`<img src="${x.url}" alt="">`:"")+`<span></span><b aria-label="Remove">×</b>`;d.querySelector("span").textContent=x.name;d.querySelector("b").onclick=()=>{att.splice(i,1);drawAtt()};a.appendChild(d)})}
+ /* voice input */
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+ $("maMic").onclick=()=>{const mb=$("maMic");if(!SR){toast("Voice input is not supported in this browser. Try Chrome.");return}if(rec){rec.stop();return}
+  rec=new SR();rec.lang=$("maVL").value||navigator.language||"en-US";rec.interimResults=true;rec.continuous=false;const base=inp.value?inp.value+" ":"";mb.classList.add("on");
+  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;inp.value=base+t;grow()};
+  rec.onerror=e=>{if(e.error==="not-allowed")toast("Please allow microphone access")};rec.onend=()=>{mb.classList.remove("on");rec=null;inp.focus()};try{rec.start()}catch(e){rec=null;mb.classList.remove("on")}};
+ const grow=()=>{inp.style.height="auto";inp.style.height=Math.min(140,inp.scrollHeight)+"px"};inp.addEventListener("input",grow);
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&innerWidth>700){e.preventDefault();send()}});
+ sendB.onclick=()=>send();
+ $("maNew").onclick=()=>{chat=null;att=[];drawAtt();msgs.innerHTML="";msgs.appendChild($("maEmpty")||emptyEl())};
+ const keepEmpty=$("maEmpty");const emptyEl=()=>keepEmpty;
+ /* messages */
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const md=t=>typeof window.ma22Md==="function"?window.ma22Md(t):"<p>"+esc(t).replace(/\n/g,"<br>")+"</p>";
+ function add(kind,html){const e=$("maEmpty");if(e&&e.parentNode)e.remove();const m=document.createElement("div");m.className="ma-m "+kind;const b=document.createElement("div");b.className="ma-b";b.innerHTML=html;m.appendChild(b);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return b}
+ const SYS=()=>"You are MA22 Assistant, the helper inside MA22, a website of free online tools. Always reply in the same language and script the user writes in (Roman Urdu or Roman Hindi stays in Roman letters). Be clear, accurate, friendly and professional. When one of the MA22 tools can do the job, add a line like [[open:tool-id]] on its own, using only ids from this list: "+tools.map(t=>t.id+"="+t.name).join(", ");
+ const IMG_RE=/(\b(create|make|generate|draw|design)\b[^.]{0,40}\b(image|picture|photo|poster|logo|illustration|wallpaper)\b)|(\b(image|picture|tasveer|poster|logo)\b[^.]{0,20}\b(bana|banao|bana do|banado)\b)/i;
+ function finish(b,text,extra){const ids=[];text=text.replace(/\[\[open:([a-z0-9-]+)\]\]/gi,(_,id)=>{ids.push(id);return""});b.innerHTML=md(text.trim());const bar=document.createElement("div");bar.className="ma-act";
+  const rd=document.createElement("button");rd.type="button";rd.textContent="Read aloud";rd.onclick=()=>{if(!window.speechSynthesis){toast("Not supported here");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.innerText);if($("maVL").value)u.lang=$("maVL").value;speechSynthesis.speak(u)};bar.appendChild(rd);
+  const cp=document.createElement("button");cp.type="button";cp.textContent="Copy";cp.onclick=async()=>{try{await navigator.clipboard.writeText(b.innerText);toast("Copied")}catch(e){toast("Could not copy")}};bar.appendChild(cp);
+  ids.forEach(id=>{const t=tools.find(x=>x.id===id);if(!t)return;const o=document.createElement("button");o.type="button";o.textContent="Open "+t.name;o.onclick=()=>{closeA();showTool(id)};bar.insertBefore(o,bar.firstChild)});
+  b.appendChild(bar);if(extra)extra(b);msgs.scrollTop=msgs.scrollHeight}
+ async function send(forced){
+  if(busy)return;const text=(forced||inp.value).trim();if(!text&&!att.length)return;
+  if(left()<=0){add("a","<p>You have used today's free messages. Please come back tomorrow. Premium with unlimited messages is coming soon.</p>");return}
+  use();
+  const mine=att.slice();let h=mine.map(a=>a.url?`<img class="ma-th" src="${a.url}" alt="">`:`<div>📎 ${esc(a.name)}</div>`).join("");
+  add("u",h+esc(text));log.push({r:"u",t:text||(mine.length?"[Sent: "+mine.map(a=>a.name).join(", ")+"]":"")});inp.value="";grow();att=[];drawAtt();busy=true;sendB.disabled=true;
+  const bot=add("a",'<span class="ma-dots"><i></i><i></i><i></i></span>');
+  try{
+   if(!window.ma22Model)throw new Error("The assistant is still connecting. Check your internet and try again in a moment.");
+   if(IMG_RE.test(text)&&!mine.length){
+    const src=(await window.ma22GenImage(text)).src;
+    bot.innerHTML='<p>Here is your image.</p><img class="gen" alt="Generated image" src="'+src+'"><div class="ma-act"><a download="ma22-image.png" href="'+src+'">Download</a></div>';log.push({r:"a",t:"[Image created]"});persist();
+   }else{
+    if(!chat)chat=mkChat();
+    const parts=[{text:text||"Please look at the attached file and help me."}].concat(mine.map(a=>({inlineData:{data:a.b64,mimeType:a.type}})));
+    const r=await chat.sendMessage(parts);const ans=r.response.text()||"I could not produce an answer. Please try again.";finish(bot,ans);log.push({r:"a",t:ans});persist();
+   }
+  }catch(e){console.error("MA22 assistant",e);if(log.length&&log[log.length-1].r==="u")log.pop();bot.innerHTML='<p>'+esc(e&&e.message&&e.message.length<160?e.message:"Something went wrong. Please try again.")+'</p>'}
+  busy=false;sendB.disabled=false;msgs.scrollTop=msgs.scrollHeight;
+ }
+ /* ---- daily free limit (guests 5, logged-in 20) ---- */
+ const FB=()=>window.ma22Fb,usr=()=>FB()&&FB().auth&&FB().auth.currentUser;
+ const LIM=()=>usr()?20:5,day=()=>new Date().toISOString().slice(0,10);
+ const used=()=>{try{const u=JSON.parse(localStorage.getItem("ma22-ai-use")||"{}");return u.d===day()?u.n:0}catch(e){return 0}};
+ const left=()=>Math.max(0,LIM()-used());
+ const use=()=>{try{localStorage.setItem("ma22-ai-use",JSON.stringify({d:day(),n:used()+1}))}catch(e){}meter()};
+ function meter(){const f=root.querySelector(".fine");if(f)f.textContent="AI can make mistakes. "+left()+" free messages left today"+(usr()?".":". Log in for more.")}
+ meter();root.addEventListener("click",e=>{if(e.target.id==="maFab")meter()});fab.addEventListener("pointerup",()=>setTimeout(meter,0));
+ const mkChat=()=>window.ma22Model.startChat({history:[{role:"user",parts:[{text:SYS()}]},{role:"model",parts:[{text:"Understood. I will follow these rules."}]}].concat(log.slice(0,-1).filter(m=>m.t).map(m=>({role:m.r==="u"?"user":"model",parts:[{text:m.t}]})))});
+ /* ---- chat history: saved on this device, and in your account when logged in ---- */
+ const HK="ma22-chats",loadL=()=>{try{return JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){return[]}};
+ const saveL=l=>{try{localStorage.setItem(HK,JSON.stringify(l.slice(0,30)))}catch(e){}};
+ const cdoc=c=>{const u=usr();return u?FB().Fs.doc(FB().db,"users",u.uid,"chats",c.id):null};
+ function persist(){if(!log.length)return;if(!cid)cid="c"+Date.now().toString(36);const f=log.find(m=>m.r==="u");const c={id:cid,title:(f?f.t:"Chat").slice(0,60),updated:Date.now(),msgs:log.slice(-60)};saveL([c].concat(loadL().filter(x=>x.id!==cid)));const d=cdoc(c);if(d)FB().Fs.setDoc(d,c).catch(()=>{})}
+ async function pull(){const u=usr();if(!u)return;try{const F=FB().Fs,s=await F.getDocs(F.query(F.collection(FB().db,"users",u.uid,"chats"),F.orderBy("updated","desc"),F.limit(30)));const m=new Map(loadL().map(c=>[c.id,c]));s.forEach(d=>{const c=d.data();if(!m.has(c.id)||m.get(c.id).updated<c.updated)m.set(c.id,c)});saveL([...m.values()].sort((a,b)=>b.updated-a.updated))}catch(e){}}
+ async function showHist(){$("maHist").hidden=false;drawH();await pull();drawH();meter()}
+ function drawH(){const box=$("maHl");box.innerHTML="";const l=loadL();if(!l.length){box.innerHTML='<p class="muted">No saved chats yet.'+(usr()?"":" Log in to keep them on every device.")+"</p>";return}
+  l.forEach(c=>{const r=document.createElement("div");r.className="hi";const b=document.createElement("button");b.type="button";b.innerHTML="<span></span><small></small>";b.firstChild.textContent=c.title;b.lastChild.textContent=new Date(c.updated).toLocaleString();b.onclick=()=>openChat(c);
+   const x=document.createElement("button");x.type="button";x.className="ma-ib";x.textContent="×";x.setAttribute("aria-label","Delete chat");x.onclick=()=>{saveL(loadL().filter(z=>z.id!==c.id));const d=cdoc(c);if(d)FB().Fs.deleteDoc(d).catch(()=>{});if(cid===c.id)newChat();drawH()};r.append(b,x);box.appendChild(r)})}
+ function openChat(c){$("maHist").hidden=true;msgs.innerHTML="";cid=c.id;log=c.msgs.slice();chat=null;log.forEach(m=>{const b=add(m.r==="u"?"u":"a","");if(m.r==="u")b.textContent=m.t;else b.innerHTML=md(m.t.replace(/\[\[open:[a-z0-9-]+\]\]/gi,""))})}
+ function newChat(){chat=null;cid=null;log=[];att=[];drawAtt();msgs.innerHTML="";msgs.appendChild(keepEmpty)}
+ $("maHis").onclick=showHist;$("maHx").onclick=()=>{$("maHist").hidden=true};$("maNew").onclick=newChat;
 })();
 </script>
-<style id="ma22-pro-refinement-phase8">
-/* Premium language chooser and speech controls */
-.ma22-lang-trigger{width:100%;min-height:50px;border:1px solid #e4e6ef;border-radius:14px;background:#fff;color:#202333;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px system-ui,sans-serif;text-align:left;box-shadow:0 3px 12px rgba(25,35,65,.045)}
-.ma22-lang-trigger small{display:block;color:#85899a;font-size:11px;font-weight:500;margin-top:3px}
-.ma22-lang-trigger .ma22-lang-current{display:flex;align-items:center;gap:10px}
-.ma22-lang-trigger .ma22-lang-globe{width:34px;height:34px;border-radius:11px;background:#f1edff;color:#6744d6;display:grid;place-items:center;font-size:17px}
-.ma22-lang-trigger .ma22-lang-chevron{color:#777}
-.ma22-lang-backdrop{position:fixed;inset:0;background:rgba(17,22,38,.46);z-index:99990;display:flex;align-items:center;justify-content:center;padding:18px}
-.ma22-lang-dialog{width:min(100%,460px);max-height:min(78vh,720px);overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.24);display:flex;flex-direction:column;color:#202333}
-.ma22-lang-head{padding:19px 20px 14px;border-bottom:1px solid #eff0f4}
-.ma22-lang-head strong{font-size:18px;display:block}.ma22-lang-head p{margin:5px 0 0;color:#85899a;font-size:12px}
-.ma22-lang-search{margin:12px 16px 8px;width:calc(100% - 32px);border:1px solid #e7e8ef;border-radius:12px;padding:12px 13px;font-size:14px;outline:none}
-.ma22-lang-list{overflow:auto;padding:4px 10px 12px}
-.ma22-lang-option{width:100%;border:0;background:#fff;color:#252839;padding:12px 12px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:12px;min-height:54px}
-.ma22-lang-option:active,.ma22-lang-option:hover{background:#f6f4ff}
-.ma22-lang-option .ma22-lang-mark{width:34px;height:34px;border-radius:10px;background:#f4f5f8;display:grid;place-items:center;color:#565b6c;font-size:13px;font-weight:700}
-.ma22-lang-option .ma22-lang-name{flex:1;font-size:14px;font-weight:600}.ma22-lang-option .ma22-lang-native{display:block;color:#8b8e9d;font-size:11px;font-weight:400;margin-top:2px}
-.ma22-lang-option .ma22-lang-check{color:#6547d4;font-size:19px;opacity:0}.ma22-lang-option[aria-selected=true]{background:#f4f1ff}.ma22-lang-option[aria-selected=true] .ma22-lang-check{opacity:1}
-.ma22-speech-panel{margin:10px 0 12px;padding:13px;border:1px solid #e8e8f0;border-radius:15px;background:#fafaff;display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.ma22-speech-panel .field{margin:0}.ma22-speech-panel label{font-size:11px;font-weight:700;color:#555b6c;display:block;margin-bottom:6px}
-.ma22-speech-panel select{width:100%;min-height:40px;border:1px solid #e2e3eb;border-radius:10px;background:#fff;padding:0 9px;color:#282b39;font-size:12px}
-.ma22-speech-speed{grid-column:1/-1}.ma22-speech-speed input{width:100%;accent-color:#6a4add}.ma22-speech-speed .speed-caption{display:flex;justify-content:space-between;color:#777d8d;font-size:11px}
-.ma22-ai-actions{flex-wrap:wrap;align-items:center}
-.ma22-bg-note{font-size:12px;line-height:1.55;color:#707688;background:#f7f8fc;border:1px solid #eceef4;border-radius:12px;padding:10px 12px;margin:10px 0}
-.ma22-bg-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.ma22-bg-preview figure{margin:0;padding:8px;border:1px solid #eceef4;border-radius:12px;background:#fff;min-width:0}
-.ma22-bg-preview img{display:block;width:100%;max-height:240px;object-fit:contain;background:repeating-conic-gradient(#eee 0% 25%,#fff 0% 50%) 50%/16px 16px;border-radius:8px}
-.ma22-bg-preview figcaption{font-size:11px;color:#707688;margin-top:6px;text-align:center}
-@media(max-width:520px){.ma22-lang-backdrop{padding:12px}.ma22-lang-dialog{max-height:82vh;border-radius:19px}.ma22-speech-panel{grid-template-columns:1fr 1fr}}
+
+<style>
+.ma-tour-hl{outline:3px solid var(--primary)!important;outline-offset:4px;border-radius:14px;transition:outline .2s}
+#maTour{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:1500;width:min(92vw,380px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:16px 18px}
+#maTour b{font-family:'Space Grotesk',sans-serif;font-size:17px}#maTour p{margin:6px 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+#maTour .r{display:flex;justify-content:space-between;align-items:center;gap:10px}#maTour small{color:var(--muted)}
+#maTour button{border:0;border-radius:11px;padding:9px 16px;font:700 13px inherit;cursor:pointer}#maTour .n{background:var(--primary);color:#fff}#maTour .s{background:none;color:var(--muted)}
 </style>
-<script id="ma22-pro-refinement-phase8-js">
+<script>
+/* ===== Round 22: search-friendly tool pages (SEO) + welcome tour ===== */
 (function(){
- const LANG_META=[
-  ["auto","Same as input / follow my instruction","Automatic","AUTO"],
-  ["Urdu (اردو script)","Urdu","اردو","UR"],
-  ["Roman Urdu","Roman Urdu","Roman Urdu","RU"],
-  ["English","English","English","EN"],
-  ["Hindi (Devanagari script)","Hindi","हिन्दी","HI"],
-  ["Arabic","Arabic","العربية","AR"],
-  ["Punjabi","Punjabi","پنجابی","PA"],
-  ["Spanish","Spanish","Español","ES"],
-  ["French","French","Français","FR"],
-  ["German","German","Deutsch","DE"],
-  ["Chinese","Chinese","中文","ZH"]
- ];
- function enhanceLanguage(root){
-  const sel=root.querySelector("#ma22-ai-output-language");if(!sel||sel.dataset.ma22Enhanced)return;sel.dataset.ma22Enhanced="1";
-  const wrap=sel.closest(".field");if(!wrap)return;
-  sel.style.position="absolute";sel.style.width="1px";sel.style.height="1px";sel.style.opacity="0";sel.style.pointerEvents="none";sel.tabIndex=-1;
-  const trigger=document.createElement("button");trigger.type="button";trigger.className="ma22-lang-trigger";
-  trigger.innerHTML='<span class="ma22-lang-current"><span class="ma22-lang-globe">◎</span><span><span class="ma22-lang-label"></span><small>Choose the language for your result</small></span></span><span class="ma22-lang-chevron">⌄</span>';
-  wrap.appendChild(trigger);
-  const label=trigger.querySelector(".ma22-lang-label");
-  const current=()=>LANG_META.find(x=>x[0]===sel.value)||LANG_META[0];
-  const refresh=()=>label.textContent=current()[1]+(current()[0]==="Urdu (اردو script)"?" · اردو":"");
-  refresh();sel.addEventListener("change",refresh);
-  trigger.addEventListener("click",()=>{
-   const backdrop=document.createElement("div");backdrop.className="ma22-lang-backdrop";
-   const dialog=document.createElement("section");dialog.className="ma22-lang-dialog";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
-   dialog.innerHTML='<div class="ma22-lang-head"><strong>Output language</strong><p>Select how MA22 should write your result.</p></div><input class="ma22-lang-search" type="search" placeholder="Search languages…" aria-label="Search languages"><div class="ma22-lang-list"></div>';
-   const list=dialog.querySelector(".ma22-lang-list"),search=dialog.querySelector(".ma22-lang-search");
-   const paint=()=>{const q=search.value.trim().toLowerCase();list.innerHTML="";LANG_META.filter(x=>x.slice(1,3).join(" ").toLowerCase().includes(q)).forEach(x=>{
-    const b=document.createElement("button");b.type="button";b.className="ma22-lang-option";b.setAttribute("aria-selected",String(sel.value===x[0]));
-    const mark=document.createElement("span");mark.className="ma22-lang-mark";mark.textContent=x[3];
-    const name=document.createElement("span");name.className="ma22-lang-name";name.textContent=x[1];
-    const native=document.createElement("span");native.className="ma22-lang-native";native.textContent=x[2];
-    const check=document.createElement("span");check.className="ma22-lang-check";check.textContent="✓";
-    name.appendChild(native);b.append(mark,name,check);b.addEventListener("click",()=>{sel.value=x[0];sel.dispatchEvent(new Event("change",{bubbles:true}));refresh();backdrop.remove()});list.appendChild(b);
-   })};
-   paint();search.addEventListener("input",paint);backdrop.appendChild(dialog);document.body.appendChild(backdrop);search.focus();
-   backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.remove()});
-   const esc=e=>{if(e.key==="Escape"){backdrop.remove();document.removeEventListener("keydown",esc)}};
-   document.addEventListener("keydown",esc);
-  });
+ const http=/^https?:$/.test(location.protocol),ORIGIN=http?location.origin:"";
+ const q=(s)=>document.querySelector(s);
+ const metaD=q('meta[name="description"]'),base={t:document.title,d:metaD?metaD.content:""};
+ const setM=(sel,mk,val)=>{let e=q(sel);if(!e){e=document.createElement(mk[0]);e.setAttribute(mk[1],mk[2]);document.head.appendChild(e)}e.setAttribute(mk[3],val)};
+ function seo(){
+  const m=location.hash.match(/^#\/tool\/([^\/?#]+)/),id=m&&decodeURIComponent(m[1]),t=id&&tools.find(x=>x.id===id);
+  const title=t?t.name+" — Free Online Tool | MA22":base.t;
+  const desc=t?(t.desc+" Free, fast and private. Use "+t.name+" online with MA22.").slice(0,300):base.d;
+  const url=ORIGIN+(t?"/tools/"+id:"/");
+  document.title=title;
+  setM('meta[name="description"]',["meta","name","description","content"],desc);
+  setM('meta[property="og:title"]',["meta","property","og:title","content"],title);
+  setM('meta[property="og:description"]',["meta","property","og:description","content"],desc);
+  if(http){setM('meta[property="og:url"]',["meta","property","og:url","content"],url);setM('link[rel="canonical"]',["link","rel","canonical","href"],url)}
+  let ld=document.getElementById("ma22-ld");if(!ld){ld=document.createElement("script");ld.id="ma22-ld";ld.type="application/ld+json";document.head.appendChild(ld)}
+  ld.textContent=t?JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:t.name,description:t.desc,url:url,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}}):JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"MA22",url:ORIGIN+"/"});
  }
- function enhanceAiVoice(root){
-  const speak=root.querySelector("#ma22-ai-speak"),stop=root.querySelector("#ma22-ai-stop");
-  if(!speak||!stop||speak.dataset.ma22Enhanced)return;speak.dataset.ma22Enhanced="1";
-  const panel=document.createElement("div");panel.className="ma22-speech-panel";
-  panel.innerHTML='<div class="field"><label>Voice style</label><select class="ma22-voice-gender"><option value="female">Female</option><option value="male">Male</option><option value="any">Any available voice</option></select></div><div class="field"><label>Voice</label><select class="ma22-voice-choice"><option value="">Default device voice</option></select></div><div class="field ma22-speech-speed"><label>Speaking speed</label><input class="ma22-voice-rate" type="range" min="0.65" max="1.15" step="0.05" value="0.8"><div class="speed-caption"><span>Slower</span><strong class="ma22-rate-value">0.80×</strong><span>Normal</span></div></div>';
-  const actions=speak.closest(".ma22-ai-actions");if(actions)actions.insertAdjacentElement("afterend",panel);
-  const gender=panel.querySelector(".ma22-voice-gender"),voice=panel.querySelector(".ma22-voice-choice"),rate=panel.querySelector(".ma22-voice-rate"),rateValue=panel.querySelector(".ma22-rate-value");
-  const classify=n=>/female|woman|zira|samantha|victoria|karen|hazel|susan|heera|kalpana|lekha|sara|tessa|monica|paulina|amelie|anna|alice|aditi|veena|hema|helena|lucia|ioana/i.test(n)?"female":/\bmale\b|david|mark|james|daniel|ravi|hemant|fred|alex|tom|rishi|thomas|diego|jorge|pablo|mourad|rocko|eddy/i.test(n)?"male":"other";
-  const voices=()=>window.speechSynthesis?window.speechSynthesis.getVoices():[];
-  const refresh=()=>{const lang=(root.querySelector("#ma22-ai-output-language")?.value||"auto");const locale=({"Urdu (اردو script)":"ur","Roman Urdu":"ur","English":"en","Hindi (Devanagari script)":"hi","Arabic":"ar","Punjabi":"pa","Spanish":"es","French":"fr","German":"de","Chinese":"zh"}[lang]||"");const list=voices().filter(v=>(!locale||v.lang.toLowerCase().startsWith(locale))&&(gender.value==="any"||classify(v.name)===gender.value));voice.innerHTML="";if(!list.length){const o=document.createElement("option");o.value="";o.textContent="No matching voice on this device";voice.appendChild(o);return}list.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" · "+v.lang;voice.appendChild(o)});};
-  gender.addEventListener("change",refresh);root.querySelector("#ma22-ai-output-language")?.addEventListener("change",refresh);
-  rate.addEventListener("input",()=>rateValue.textContent=(+rate.value).toFixed(2)+"×");
-  if(window.speechSynthesis){window.speechSynthesis.addEventListener?.("voiceschanged",refresh);setTimeout(refresh,250);}
-  speak.addEventListener("click",e=>{
-   e.preventDefault();e.stopImmediatePropagation();
-   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
-   const raw=root.querySelector("#ma22-ai-result")?.dataset.rawAnswer||root.querySelector("#ma22-ai-result")?.textContent||"";
-   if(!raw.trim())return;
-   window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(raw);
-   const lang=root.querySelector("#ma22-ai-output-language")?.value||"auto";
-   u.lang=({"Urdu (اردو script)":"ur-PK","Roman Urdu":"ur-PK","English":"en-US","Hindi (Devanagari script)":"hi-IN","Arabic":"ar-SA","Punjabi":"pa-IN","Spanish":"es-ES","French":"fr-FR","German":"de-DE","Chinese":"zh-CN"}[lang]||"en-US");
-   u.rate=Number(rate.value)||0.8;const selected=voices().filter(v=>{const code=u.lang.split("-")[0].toLowerCase();return v.lang.toLowerCase().startsWith(code)&&(gender.value==="any"||classify(v.name)===gender.value)})[Number(voice.value)];
-   if(selected)u.voice=selected;
-   u.onend=()=>{speak.disabled=false;stop.disabled=true};u.onerror=()=>{speak.disabled=false;stop.disabled=true};
-   speak.disabled=true;stop.disabled=false;window.speechSynthesis.speak(u);
-  },true);
-  stop.addEventListener("click",()=>{window.speechSynthesis?.cancel();speak.disabled=false;stop.disabled=true;});
+ ["pushState","replaceState"].forEach(k=>{const o=history[k];history[k]=function(){const r=o.apply(this,arguments);setTimeout(seo,0);return r}});
+ addEventListener("hashchange",seo);addEventListener("popstate",()=>setTimeout(seo,0));
+ /* a visit to /tools/<id> opens that tool */
+ const pm=location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/);
+ if(pm&&http){try{history.replaceState(null,"","/#/tool/"+pm[1])}catch(e){}setTimeout(()=>{try{routeFromHash()}catch(e){}seo()},150)}else seo();
+ /* welcome tour (first visit only) */
+ const K="ma22-tour";let seen=false;try{seen=localStorage.getItem(K)==="1"}catch(e){}
+ if(seen||pm||/^#\/(tool|login|signup)/.test(location.hash))return;
+ const S=[["Search any tool","Type what you need, like “compress image”, and press Search.","#searchInput"],["Every category, in one view","All categories are shown here. Tap one to see only those tools.","#categoryGrid"],["Meet your AI Assistant","Tap this button to chat, speak or attach a photo. You can drag it anywhere you like.","#maFab"]];
+ let i=0,card=null,hl=null;
+ const end=()=>{try{localStorage.setItem(K,"1")}catch(e){}if(hl)hl.classList.remove("ma-tour-hl");if(card)card.remove()};
+ function step(){
+  const s=S[i],el=q(s[2]);if(hl)hl.classList.remove("ma-tour-hl");
+  if(!el){if(++i<S.length)step();else end();return}
+  hl=el;el.classList.add("ma-tour-hl");el.scrollIntoView({block:"center",behavior:"smooth"});
+  card.innerHTML='<b></b><p></p><div class="r"><small>'+(i+1)+" of "+S.length+'</small><span><button class="s" type="button">Skip</button><button class="n" type="button">'+(i===S.length-1?"Done":"Next")+"</button></span></div>";
+  card.querySelector("b").textContent=s[0];card.querySelector("p").textContent=s[1];
+  card.querySelector(".s").onclick=end;card.querySelector(".n").onclick=()=>{if(++i<S.length)step();else end()};
  }
- function improveBackgroundTool(root,id){
-  const panel=root.querySelector(".tm-panel")||root;
-  if(!["background-remover","background-changer"].includes(id))return;
-  if(panel.querySelector(".ma22-bg-note"))return;
-  const note=document.createElement("div");note.className="ma22-bg-note";
-  note.textContent="Improved edge-aware removal: the tool samples the image edges and removes only connected background areas. Best results still come from plain or evenly lit backgrounds; hair and complex scenes may need AI segmentation.";
-  const target=panel.querySelector("#tu-out");if(target)target.insertAdjacentElement("beforebegin",note);
-  const tol=panel.querySelector("#tu-tol");if(tol){tol.min="10";tol.max="100";tol.value="35";const label=tol.closest(".field")?.querySelector("label");if(label)label.textContent="Background sensitivity";}
- }
- function install(){
-  if(typeof window.showTool!=="function"||window.showTool.__ma22Phase8)return;
-  const old=window.showTool;
-  const wrapped=function(id){const result=old.apply(this,arguments);setTimeout(()=>{const root=document.getElementById("toolBody")||document.getElementById("modalBody")||document;enhanceLanguage(root);enhanceAiVoice(root);improveBackgroundTool(root,id);},0);return result};
-  wrapped.__ma22Phase8=true;window.showTool=wrapped;
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
- setTimeout(install,500);
+ setTimeout(()=>{card=document.createElement("div");card.id="maTour";card.setAttribute("role","dialog");card.setAttribute("aria-label","Welcome tour");document.body.appendChild(card);step()},1600);
 })();
 </script>
-<script id="ma22-spreadsheet-studio-phase8">
+
+<style>
+#msStudio{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+#msStudio[hidden]{display:none}
+#msStudio header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+#msStudio header .t{flex:1;line-height:1.2}#msStudio header small{color:var(--muted);font-size:12px}
+.ms-tabs{display:flex;gap:6px}.ms-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font:700 13px inherit;cursor:pointer}.ms-tabs .on{background:var(--primary);border-color:var(--primary);color:#fff}.ms-tabs button:disabled{opacity:.6;cursor:default}
+.ms-body{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr;align-content:start}
+@media(min-width:900px){.ms-body{grid-template-columns:380px 1fr;overflow:hidden}.ms-ctl,.ms-out{overflow-y:auto;max-height:100%}}
+.ms-ctl{padding:18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}.ms-out{padding:18px}
+.ms-ctl label{font:700 12px inherit;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px}
+#msPrompt{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:12px;font:15px/1.5 inherit;box-sizing:border-box}
+.ms-chips{display:flex;flex-wrap:wrap;gap:8px}.ms-chips button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 13px;font:600 13px inherit;cursor:pointer}.ms-chips .on{border-color:var(--primary);background:var(--soft);color:var(--primary)}
+.ms-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ms-btn{border:0;border-radius:14px;padding:14px 18px;background:var(--primary);color:#fff;font:800 15px inherit;cursor:pointer}.ms-btn:disabled{opacity:.55}.ms-ghost{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 13px;font:700 13px inherit;cursor:pointer}
+.ms-ref{display:flex;align-items:center;gap:10px}.ms-ref img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.ms-note{font-size:12px;color:var(--muted);line-height:1.5}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ms-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}.ms-card img{width:100%;display:block}.ms-card .m{padding:10px 12px;display:flex;flex-direction:column;gap:8px}.ms-card small{color:var(--muted);font-size:12px}
+.ms-sk{aspect-ratio:1/1;background:linear-gradient(100deg,var(--surface2) 30%,var(--soft) 50%,var(--surface2) 70%);background-size:200% 100%;animation:msSk 1.2s linear infinite;border-radius:16px;display:grid;place-items:center;color:var(--muted);font-size:13px}@keyframes msSk{to{background-position:-200% 0}}
+.ms-err{border:1px solid #f1b7bd;background:#fff3f4;color:#9b1c2c;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5}
+.ms-empty{text-align:center;color:var(--muted);padding:60px 10px}.ms-empty b{display:block;color:var(--text);font:700 20px 'Space Grotesk',sans-serif;margin-bottom:6px}
+</style>
+<script>
 (function(){
- const loadXlsx=()=>new Promise((resolve,reject)=>{
-  if(window.XLSX)return resolve(window.XLSX);
-  const old=document.querySelector('script[data-ma22-xlsx]');
-  if(old){old.addEventListener('load',()=>window.XLSX?resolve(window.XLSX):reject(new Error('Spreadsheet engine failed to start.')),{once:true});old.addEventListener('error',()=>reject(new Error('Could not load spreadsheet engine.')),{once:true});return;}
-  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.async=true;s.dataset.ma22Xlsx='1';
-  s.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error('Spreadsheet engine failed to start.'));s.onerror=()=>reject(new Error('Could not load spreadsheet engine. Check your connection.'));document.head.appendChild(s);
- });
- const add=(id,name,desc,ui)=>{if(!tools.some(t=>t.id===id))tools.push({id,name,desc,cat:"developer",kind:"spreadsheet"});const t=tools.find(t=>t.id===id);t.future=false;t.desc=desc;TOOL_UI[id]=ui;};
- const shell=(title,desc,accept,extra)=>`<div class="ma22-pdf-workspace"><section class="ma22-pdf-card"><div class="ma22-pdf-kicker">SPREADSHEET STUDIO</div><h3>${title}</h3><p class="ma22-pdf-muted">${desc}</p><div class="field"><label for="sheet-file">Choose file</label><input id="sheet-file" type="file" accept="${accept}"></div>${extra||""}<div class="ma22-pdf-export"><button class="btn" id="sheet-run" type="button">Convert & Download</button><span class="hint" id="sheet-status" role="status" aria-live="polite">Choose a file to begin.</span></div></section></div>`;
- add("csv-to-excel","CSV to Excel Converter","Convert CSV files into Excel workbooks (.xlsx) in your browser.",{
-  html:shell("CSV to Excel","Convert comma-separated data into a formatted Excel workbook.",".csv,text/csv",'<div class="field"><label for="sheet-name">Worksheet name</label><input id="sheet-name" maxlength="31" value="Data"></div>'),
-  init(root){const q=s=>root.querySelector(s);q("#sheet-run").onclick=async()=>{const f=q("#sheet-file").files[0];if(!f){q("#sheet-status").textContent="Choose a CSV file first.";return;}const b=q("#sheet-run"),st=q("#sheet-status");b.disabled=true;try{const X=await loadXlsx(),txt=await f.text(),wb=X.read(txt,{type:"string"}),ws=wb.Sheets[wb.SheetNames[0]];const name=(q("#sheet-name").value.trim()||"Data").slice(0,31);const out=X.utils.book_new();X.utils.book_append_sheet(out,ws,name);X.writeFile(out,(f.name.replace(/\.csv$/i,"")||"spreadsheet")+".xlsx");st.textContent="Excel workbook created. Your download should begin.";}catch(e){st.textContent=e.message||"Could not convert this CSV file.";}finally{b.disabled=false;}};}
- });
- add("excel-to-csv","Excel to CSV Converter","Export a worksheet from an Excel workbook as a CSV file.",{
-  html:shell("Excel to CSV","Choose an Excel workbook and export one worksheet as CSV.",".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
-  init(root){const q=s=>root.querySelector(s);q("#sheet-run").onclick=async()=>{const f=q("#sheet-file").files[0];if(!f){q("#sheet-status").textContent="Choose an Excel file first.";return;}const b=q("#sheet-run"),st=q("#sheet-status");b.disabled=true;try{const X=await loadXlsx(),wb=X.read(await f.arrayBuffer(),{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],csv=X.utils.sheet_to_csv(ws);const blob=new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(f.name.replace(/\.(xlsx|xls)$/i,"")||"spreadsheet")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);st.textContent="CSV file created from worksheet: "+wb.SheetNames[0];}catch(e){st.textContent=e.message||"Could not convert this workbook.";}finally{b.disabled=false;}};}
- });
- add("spreadsheet-viewer","Excel & CSV Viewer","Preview rows and columns from CSV and Excel files.",{
-  html:shell("Spreadsheet preview","Open a CSV or Excel file and preview its first 100 rows.",".csv,.xlsx,.xls,text/csv",'<div class="field"><label>Preview</label><div id="sheet-preview" class="result">Your spreadsheet preview will appear here.</div></div>'),
-  init(root){const q=s=>root.querySelector(s),input=q("#sheet-file"),st=q("#sheet-status"),preview=q("#sheet-preview");input.addEventListener("change",async()=>{const f=input.files[0];if(!f)return;try{const X=await loadXlsx(),wb=X.read(await f.arrayBuffer(),{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],rows=X.utils.sheet_to_json(ws,{header:1,raw:false}).slice(0,100);if(!rows.length){preview.textContent="This worksheet is empty.";return;}const table=document.createElement("table");table.style.cssText="width:100%;border-collapse:collapse;font-size:12px;display:block;overflow:auto;max-height:360px";rows.forEach((row,i)=>{const tr=document.createElement("tr");row.forEach(cell=>{const td=document.createElement(i===0?"th":"td");td.textContent=String(cell??"");td.style.cssText="border:1px solid #e5e7ef;padding:7px;text-align:left;white-space:nowrap";tr.appendChild(td)});table.appendChild(tr)});preview.replaceChildren(table);st.textContent=`${wb.SheetNames[0]} · showing up to ${rows.length} rows`;}catch(e){st.textContent=e.message||"Could not read this spreadsheet.";}});q("#sheet-run").textContent="Load Preview";q("#sheet-run").onclick=()=>input.dispatchEvent(new Event("change")); }
- });
- if(typeof renderTools==="function")renderTools();
+ const $=id=>document.getElementById(id);
+ const MODELS=["gemini-3.1-flash-image","gemini-3.1-flash-lite-image","gemini-2.5-flash-image"];
+ const usr=()=>window.ma22Fb&&window.ma22Fb.auth&&window.ma22Fb.auth.currentUser;
+ /* shared image maker (also used by the AI Assistant): tries newer models first, then falls back */
+ window.ma22GenImage=async function(prompt,ref){
+  const A=window.ma22AI,ai=window.ma22Ai;if(!A||!ai)throw new Error("AI is still connecting. Check your internet and try again.");
+  let last=null;
+  for(const name of MODELS){
+   try{
+    const m=A.getGenerativeModel(ai,{model:name,generationConfig:{responseModalities:name.indexOf("2.5")>-1?[A.ResponseModality.TEXT,A.ResponseModality.IMAGE]:[A.ResponseModality.IMAGE]}});
+    const parts=[{text:prompt}];if(ref)parts.push({inlineData:{data:ref.b64,mimeType:ref.type}});
+    const r=await m.generateContent(parts),p=r.response.inlineDataParts?r.response.inlineDataParts():[];
+    if(p.length)return{src:"data:"+p[0].inlineData.mimeType+";base64,"+p[0].inlineData.data,model:name,mime:p[0].inlineData.mimeType};
+    last=new Error("The model returned no image. Try describing it differently.");
+   }catch(e){last=e}
+  }
+  throw last||new Error("Could not create the image.");
+ };
+ const STYLES={"Photo":"Photorealistic, natural light, sharp detail.","Cinematic":"Cinematic still, dramatic lighting, shallow depth of field, film grain.","Anime":"Anime illustration, clean line art, vibrant colours.","3D render":"Polished 3D render, soft studio lighting, smooth materials.","Watercolor":"Watercolor painting, soft washes, textured paper.","Logo / flat":"Clean flat vector style, bold simple shapes, minimal colours.","Poster":"Bold graphic poster design, strong typography feel, striking composition."};
+ const RATIOS=[["1:1","Square"],["9:16","Story"],["16:9","Wide"],["4:5","Portrait"]];
+ let style="Photo",ratio="1:1",count=1,ref=null,items=[],busy=false;
+ const root=document.createElement("div");root.id="msStudio";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","MA22 Creator Studio");
+ root.innerHTML=`<header><button class="ms-ghost" id="msBack" type="button" aria-label="Close studio">← Back</button><div class="t"><b>Creator Studio</b><br><small>Turn ideas into images</small></div><div class="ms-tabs"><button class="on" type="button">Image</button><button type="button" disabled title="Coming soon">Video · Soon</button></div></header>
+ <div class="ms-body"><div class="ms-ctl"><div><label for="msPrompt">Describe your image</label><textarea id="msPrompt" placeholder="A cozy reading nook with warm light, rain on the window, plants everywhere"></textarea><div class="ms-row" style="margin-top:8px"><button class="ms-ghost" id="msImp" type="button">✧ Improve my prompt</button></div></div>
+ <div><label>Style</label><div class="ms-chips" id="msSt"></div></div><div><label>Shape</label><div class="ms-chips" id="msRa"></div></div>
+ <div><label>How many</label><div class="ms-chips" id="msCt"></div></div>
+ <div><label>Reference image (optional)</label><div class="ms-ref" id="msRef"><button class="ms-ghost" id="msPick" type="button">Add a photo to edit or restyle</button></div><input type="file" id="msFile" accept="image/*" hidden></div>
+ <button class="ms-btn" id="msGo" type="button">Create image</button><p class="ms-note" id="msLeft"></p></div>
+ <div class="ms-out"><div id="msErr"></div><div class="ms-grid" id="msGrid"></div><div class="ms-empty" id="msEmpty"><b>Your images will appear here</b>Write a prompt, pick a style and tap Create image.</div></div></div>`;
+ document.body.appendChild(root);
+ const chips=(id,arr,get,set)=>{const box=$(id);box.innerHTML="";arr.forEach(([v,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;if(get()===v)b.className="on";b.onclick=()=>{set(v);chips(id,arr,get,set)};box.appendChild(b)})};
+ const drawChips=()=>{chips("msSt",Object.keys(STYLES).map(k=>[k,k]),()=>style,v=>style=v);chips("msRa",RATIOS.map(r=>[r[0],r[0]+" · "+r[1]]),()=>ratio,v=>ratio=v);chips("msCt",[[1,"1 image"],[2,"2 images"]],()=>count,v=>count=v)};
+ /* soft daily limit: guests 2, logged-in 6 images */
+ const LIM=()=>usr()?6:2,day=()=>new Date().toISOString().slice(0,10);
+ const used=()=>{try{const u=JSON.parse(localStorage.getItem("ma22-img-use")||"{}");return u.d===day()?u.n:0}catch(e){return 0}};
+ const left=()=>Math.max(0,LIM()-used());
+ const meter=()=>{$("msLeft").textContent=left()+" free images left today"+(usr()?".":". Log in for more.")+" Images are made by AI and may not be perfect."};
+ const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
+ $("msPick").onclick=()=>$("msFile").click();
+ $("msFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024){toast("Image too large (max 8 MB)");return}ref={b64:await b64(f),type:f.type,url:URL.createObjectURL(f)};const box=$("msRef");box.innerHTML='<img alt="Reference"><button class="ms-ghost" type="button">Remove</button>';box.querySelector("img").src=ref.url;box.querySelector("button").onclick=()=>{ref=null;box.innerHTML='<button class="ms-ghost" id="msPick2" type="button">Add a photo to edit or restyle</button>';$("msPick2").onclick=()=>$("msFile").click()};e.target.value=""};
+ $("msImp").onclick=async()=>{const p=$("msPrompt").value.trim();if(!p){toast("Write a few words first");return}if(typeof window.askAI!=="function"){toast("AI is still connecting");return}const b=$("msImp");b.disabled=true;b.textContent="Improving...";try{const a=await window.askAI("Rewrite this as one vivid, specific image-generation prompt (subject, setting, lighting, mood, composition). Keep the same language. Return only the prompt, no quotes.\n\n"+p);$("msPrompt").value=a.trim().replace(/^["']|["']$/g,"")}catch(e){toast("Could not improve the prompt")}b.disabled=false;b.textContent="✧ Improve my prompt"};
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const friendly=e=>{const m=String(e&&e.message||e);if(/block|safety|SAFETY|prohibit/i.test(m))return"This prompt was blocked by the safety rules. Please reword it.";if(/billing|quota|exceeded|429|permission|not found|404|403|not enabled|not supported/i.test(m))return"Image generation is not available on this project yet. It may need billing (Blaze plan) or model access in Firebase AI Logic. Technical detail: "+m.slice(0,160);return"Something went wrong. "+m.slice(0,160)};
+ function addCard(r,prompt){const c=document.createElement("div");c.className="ms-card";const ext=/jpe?g/.test(r.mime||"")?"jpg":"png";c.innerHTML='<img alt="Generated image"><div class="m"><small></small><div class="ms-row"><a class="ms-ghost" style="text-decoration:none">Download</a><button class="ms-ghost" type="button" data-a="ref">Edit this</button><button class="ms-ghost" type="button" data-a="cp">Copy prompt</button></div></div>';
+  c.querySelector("img").src=r.src;const a=c.querySelector("a");a.href=r.src;a.download="ma22-image-"+Date.now()+"."+ext;c.querySelector("small").textContent=style+" · "+ratio+" · "+r.model;
+  c.querySelector('[data-a="cp"]').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);toast("Prompt copied")}catch(e){toast("Could not copy")}};
+  c.querySelector('[data-a="ref"]').onclick=()=>{ref={b64:r.src.split(",")[1],type:r.mime||"image/png",url:r.src};const box=$("msRef");box.innerHTML='<img alt="Reference"><button class="ms-ghost" type="button">Remove</button>';box.querySelector("img").src=ref.url;box.querySelector("button").onclick=()=>{ref=null;box.innerHTML='<button class="ms-ghost" type="button">Add a photo to edit or restyle</button>';box.querySelector("button").onclick=()=>$("msFile").click()};$("msPrompt").focus();toast("Set as reference. Describe the change.")};
+  return c}
+ $("msGo").onclick=async()=>{
+  if(busy)return;const p=$("msPrompt").value.trim();$("msErr").innerHTML="";
+  if(!p){toast("Describe your image first");return}
+  const n=Math.min(count,left());if(n<1){$("msErr").innerHTML='<div class="ms-err">You have used today\'s free images. Please come back tomorrow. Premium with more images is coming soon.</div>';return}
+  busy=true;$("msGo").disabled=true;$("msGo").textContent="Creating...";$("msEmpty").hidden=true;
+  const full="Generate an image: "+p+" "+STYLES[style]+" Aspect ratio "+ratio+".";
+  const sk=[];for(let i=0;i<n;i++){const s=document.createElement("div");s.className="ms-sk";s.textContent="Creating your image...";$("msGrid").prepend(s);sk.push(s)}
+  let ok=0,err=null;
+  for(const s of sk){try{const r=await window.ma22GenImage(full,ref);s.replaceWith(addCard(r,p));ok++;try{localStorage.setItem("ma22-img-use",JSON.stringify({d:day(),n:used()+1}))}catch(e){}}catch(e){console.error("MA22 image",e);err=e;s.remove()}}
+  if(err&&!ok)$("msErr").innerHTML='<div class="ms-err"></div>',$("msErr").firstChild.textContent=friendly(err);
+  if(!$("msGrid").children.length)$("msEmpty").hidden=false;
+  meter();busy=false;$("msGo").disabled=false;$("msGo").textContent="Create image";
+ };
+ let open=false;
+ function openS(){if(open)return;open=true;root.hidden=false;document.body.style.overflow="hidden";drawChips();meter();history.pushState({msStudio:1},"")}
+ function closeS(back){if(!open)return;open=false;root.hidden=true;document.body.style.overflow="";if(back!==false&&history.state&&history.state.msStudio)history.back();try{if(/#\/tool\/ai-image-studio/.test(location.hash))setRoute("#/cat/"+activeCategory,false)}catch(e){}}
+ $("msBack").onclick=()=>closeS();addEventListener("popstate",()=>{if(open)closeS(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)closeS()});
+ if(!tools.find(t=>t.id==="ai-image-studio"))tools.unshift({id:"ai-image-studio",name:"AI Image Studio",desc:"Create images from a text prompt, with styles, shapes and photo editing.",cat:"ai",tag:"AI"});
+ const _show=window.showTool;window.showTool=function(id){if(id==="ai-image-studio"){openS();return}return _show.apply(this,arguments)};
+ try{renderTools()}catch(e){}
+ if(/#\/tool\/ai-image-studio/.test(location.hash))setTimeout(openS,300);
 })();
 </script>
+
 </body>
 </html>
