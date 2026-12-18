@@ -2593,6 +2593,7 @@ function qrEncode(text){
  try{appCheck=AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider("6Lehj0YuAAAAALpLinimnRzN9uQi8sQ6k7btvdJi"),isTokenAutoRefreshEnabled:true})}
  catch(e){console.error("Firebase App Check initialization failed",e)}
  const auth=Au.getAuth(app),db=Fs.getFirestore(app),$=id=>document.getElementById(id);
+ Au.setPersistence(auth,Au.indexedDBLocalPersistence).catch(()=>Au.setPersistence(auth,Au.browserLocalPersistence).catch(()=>{}));
  /* Firebase AI Logic: Gemini Developer API backend. */
  const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});
  const model=AI.getGenerativeModel(ai,{model:"gemini-3.5-flash-lite"});
@@ -2728,8 +2729,15 @@ function qrEncode(text){
  document.addEventListener("click",async e=>{
   const b=e.target.closest("#googleBtn");if(!b)return;e.stopImmediatePropagation();e.preventDefault();
   const id=$("li-msg")?"li-msg":"su-msg";
-  try{const r=await Au.signInWithPopup(auth,new Au.GoogleAuthProvider());await save(r.user);done()}catch(x){say(id,err(x))}
+  const gp=new Au.GoogleAuthProvider();
+  try{const r=await Au.signInWithPopup(auth,gp);await save(r.user);done()}
+  catch(x){
+   if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported","auth/internal-error"].includes(x&&x.code)){
+    try{await Au.signInWithRedirect(auth,gp)}catch(y){say(id,err(y))}return}
+   say(id,err(x))}
  },true);
+ /* finish a Google sign-in completed by redirect (in-app browsers) */
+ Au.getRedirectResult(auth).then(r=>{if(r&&r.user)save(r.user)}).catch(()=>{});
  /* cloud-saved favourites (merged with this device's favourites) */
  let cur=null,tm;
  const push=()=>{if(!cur)return;clearTimeout(tm);tm=setTimeout(()=>Fs.setDoc(Fs.doc(db,"users",cur.uid),{favorites:getFavs(),updatedAt:Fs.serverTimestamp()},{merge:true}).catch(()=>{}),800)};
@@ -3094,17 +3102,26 @@ function qrEncode(text){
  const $=id=>document.getElementById(id);
  const WORKER="https://ma22-flux-image.adnan6917015.workers.dev";
  const usr=()=>window.ma22Fb&&window.ma22Fb.auth&&window.ma22Fb.auth.currentUser;
+ /* Waits for Firebase to finish loading and restoring the session, then returns the signed-in user or null. */
+ const waitForUser=async()=>{let t=0;while(!(window.ma22Fb&&window.ma22Fb.auth)&&t<5000){await new Promise(r=>setTimeout(r,100));t+=100}
+  const a=window.ma22Fb&&window.ma22Fb.auth;if(!a)return null;try{await a.authStateReady()}catch(e){}return a.currentUser};
  const fail=(m,code)=>{const e=new Error(m);e.code=code;return e};
  let srv=null; /* {limit,remaining} as reported by the server */
  /* Image maker used by the Studio and the AI Assistant. Needs a logged-in user; the server checks the login and the daily limit. */
  window.ma22GenImage=async function(prompt,opt){
-  opt=opt||{};const u=usr();if(!u)throw fail("Please log in to create images.","login");
-  let token;try{token=await u.getIdToken()}catch(e){throw fail("Your session expired. Please log in again.","login")}
-  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),75000);let res;
-  try{res=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({prompt:prompt,width:opt.width||1024,height:opt.height||1024}),signal:ctl.signal})}
-  catch(e){throw fail(e&&e.name==="AbortError"?"The image took too long. Please try again.":"Could not reach the image server. Check your internet and try again.","net")}
-  finally{clearTimeout(to)}
-  let d=null;try{d=await res.json()}catch(e){}
+  opt=opt||{};const u=await waitForUser();if(!u)throw fail("Please log in to create images.","login");
+  const body=JSON.stringify({prompt:prompt,width:opt.width||1024,height:opt.height||1024});
+  const call=async(force)=>{
+   let token;try{token=await u.getIdToken(force)}catch(e){throw fail("Your session expired. Please log in again.","login")}
+   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),75000);let res;
+   try{res=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:body,signal:ctl.signal})}
+   catch(e){throw fail(e&&e.name==="AbortError"?"The image took too long. Please try again.":"Could not reach the image server. Check your internet and try again.","net")}
+   finally{clearTimeout(to)}
+   let d=null;try{d=await res.json()}catch(e){}
+   return{res:res,d:d}};
+  let r1=await call(false);
+  if(r1.res.status===401)r1=await call(true);
+  const res=r1.res,d=r1.d;
   if(d&&typeof d.remaining==="number")srv={limit:d.limit,remaining:d.remaining};
   if(!res.ok||!d||!d.success||typeof d.image!=="string"||!d.image){
    const m=d&&d.error;if(res.status===401)throw fail("Please log in again to continue.","login");
@@ -3150,7 +3167,7 @@ function qrEncode(text){
   c.querySelector('[data-a="again"]').onclick=()=>{$("msPrompt").value=prompt;$("msPrompt").dispatchEvent(new Event("input"));$("msGo").click()};return c}
  $("msGo").onclick=async()=>{
   if(busy)return;
-  if(!usr()){closeS();try{openAuth("login")}catch(e){toast("Please log in first")}return}
+  const u0=await waitForUser();if(!u0){closeS();try{openAuth("login")}catch(e){toast("Sign in with Google to create images")}return}
   const p=$("msPrompt").value.trim();$("msErr").innerHTML="";
   if(p.length<3){showErr("Please describe your image in at least a few words.");return}
   const l=left();if(l===0){showErr("You have used today's free images. Please come back tomorrow. Premium with more images is coming soon.");return}
