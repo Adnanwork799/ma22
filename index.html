@@ -2581,19 +2581,26 @@ function qrEncode(text){
 </script>
 <script>
 /* ===== MA22 Firebase layer: real signup/login, Google sign-in, cloud-saved favourites ===== */
+/* Holds sign-in submits and Google clicks until Firebase is ready, so old placeholder handlers never answer them. */
+(function(){
+ const holdMsg=()=>window.ma22FbFailed?"Sign-in could not load. Check your connection and refresh the page.":"Connecting to sign-in. Please wait a second and try again.";
+ const showHold=(e)=>{e.stopImmediatePropagation();e.preventDefault();const m=document.getElementById("li-msg")||document.getElementById("su-msg");if(m)m.textContent=holdMsg()};
+ document.addEventListener("submit",e=>{const f=e.target;if(!window.ma22FbLive&&f&&(f.id==="loginForm"||f.id==="signupForm"))showHold(e)},true);
+ document.addEventListener("click",e=>{if(!window.ma22FbLive&&e.target&&e.target.closest&&e.target.closest("#googleBtn"))showHold(e)},true);
+})();
 (async function(){
  const C={apiKey:"AIzaSyAkRPYiCcf_lBKG6oRattzZA8YMujUxu-I",authDomain:"ma22-d21cc.firebaseapp.com",projectId:"ma22-d21cc",storageBucket:"ma22-d21cc.firebasestorage.app",messagingSenderId:"976056235213",appId:"1:976056235213:web:36d2fd8ba7979c3adaa584"}; /* PASTE_FIREBASE_CONFIG_HERE */
  if(!C.apiKey||!C.projectId)return; /* until config is pasted, the site behaves exactly as before */
  const B="https://www.gstatic.com/firebasejs/13.4.0/";
  let A,Au,Fs,AC,AI;
- try{[A,Au,Fs,AC,AI]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js"),import(B+"firebase-app-check.js"),import(B+"firebase-ai.js")])}catch(e){console.warn("Firebase services failed to load",e);return}
+ try{[A,Au,Fs,AC,AI]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js"),import(B+"firebase-app-check.js"),import(B+"firebase-ai.js")])}catch(e){window.ma22FbFailed=true;console.warn("Firebase services failed to load",e);return}
  const app=A.initializeApp(C);
  /* App Check must be initialized before Auth, Firestore and AI Logic. */
  let appCheck=null;
  try{appCheck=AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider("6Lehj0YuAAAAALpLinimnRzN9uQi8sQ6k7btvdJi"),isTokenAutoRefreshEnabled:true})}
  catch(e){console.error("Firebase App Check initialization failed",e)}
  const auth=Au.getAuth(app),db=Fs.getFirestore(app),$=id=>document.getElementById(id);
- Au.setPersistence(auth,Au.indexedDBLocalPersistence).catch(()=>Au.setPersistence(auth,Au.browserLocalPersistence).catch(()=>{}));
+ window.ma22Persist=Au.setPersistence(auth,Au.indexedDBLocalPersistence).catch(()=>Au.setPersistence(auth,Au.browserLocalPersistence).catch(()=>{}));
  /* Firebase AI Logic: Gemini Developer API backend. */
  const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});
  const model=AI.getGenerativeModel(ai,{model:"gemini-3.5-flash-lite"});
@@ -2700,11 +2707,12 @@ function qrEncode(text){
   };
  });
  const MSG={"auth/email-already-in-use":"This email already has an account. Try logging in.","auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"Wrong email or password.","auth/weak-password":"Please choose a stronger password.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/popup-closed-by-user":"Sign-in was cancelled.","auth/network-request-failed":"No internet connection.","auth/unauthorized-domain":"This domain is not allowed yet. Add it in Firebase > Authentication > Settings."};
- const err=e=>MSG[e&&e.code]||"Something went wrong. Please try again.";
+ const err=e=>MSG[e&&e.code]||("Sign-in failed ("+((e&&e.code)||"unknown")+"). Please try again.");
  const say=(id,t)=>{const e=$(id);if(e)e.textContent=t};
  const done=()=>{try{closeAuth()}catch(e){}toast("Welcome to MA22")};
  const save=(u,name)=>Fs.setDoc(Fs.doc(db,"users",u.uid),{name:name||u.displayName||"",email:u.email||"",lastLogin:Fs.serverTimestamp()},{merge:true}).catch(()=>{});
- document.addEventListener("submit",async e=>{
+ window.ma22FbLive=true;
+document.addEventListener("submit",async e=>{
   const f=e.target;if(f.id!=="loginForm"&&f.id!=="signupForm")return;
   e.stopImmediatePropagation();e.preventDefault();
   const btn=f.querySelector("button[type=submit]");
@@ -2712,7 +2720,7 @@ function qrEncode(text){
    const em=$("li-email").value.trim(),pw=$("li-pass").value;
    if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6){say("li-msg","Enter a valid email and a password of at least 6 characters.");return}
    btn.disabled=true;say("li-msg","Signing in...");
-   try{const c=await Au.signInWithEmailAndPassword(auth,em,pw);await save(c.user);done()}catch(x){say("li-msg",err(x))}
+   try{await window.ma22Persist;const c=await Au.signInWithEmailAndPassword(auth,em,pw);await save(c.user);done()}catch(x){say("li-msg",err(x))}
    btn.disabled=false;return}
   const nm=$("su-name").value.trim(),em=$("su-email").value.trim(),p1=$("su-pass").value,p2=$("su-pass2").value;
   if(!nm){say("su-msg","Please enter your name.");return}
@@ -2730,7 +2738,7 @@ function qrEncode(text){
   const b=e.target.closest("#googleBtn");if(!b)return;e.stopImmediatePropagation();e.preventDefault();
   const id=$("li-msg")?"li-msg":"su-msg";
   const gp=new Au.GoogleAuthProvider();
-  try{const r=await Au.signInWithPopup(auth,gp);await save(r.user);done()}
+  try{await window.ma22Persist;const r=await Au.signInWithPopup(auth,gp);await save(r.user);done()}
   catch(x){
    if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported","auth/internal-error"].includes(x&&x.code)){
     try{await Au.signInWithRedirect(auth,gp)}catch(y){say(id,err(y))}return}
@@ -2963,7 +2971,7 @@ function qrEncode(text){
  const md=t=>typeof window.ma22Md==="function"?window.ma22Md(t):"<p>"+esc(t).replace(/\n/g,"<br>")+"</p>";
  function add(kind,html){const e=$("maEmpty");if(e&&e.parentNode)e.remove();const m=document.createElement("div");m.className="ma-m "+kind;const b=document.createElement("div");b.className="ma-b";b.innerHTML=html;m.appendChild(b);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return b}
  const SYS=()=>"You are MA22 Assistant, the helper inside MA22, a website of free online tools. Always reply in the same language and script the user writes in (Roman Urdu or Roman Hindi stays in Roman letters). Be clear, accurate, friendly and professional. When one of the MA22 tools can do the job, add a line like [[open:tool-id]] on its own, using only ids from this list: "+tools.map(t=>t.id+"="+t.name).join(", ");
- const IMG_RE=/(\b(create|make|generate|draw|design)\b[^.]{0,40}\b(image|picture|photo|poster|logo|illustration|wallpaper)\b)|(\b(image|picture|tasveer|poster|logo)\b[^.]{0,20}\b(bana|banao|bana do|banado)\b)/i;
+ const IMG_RE=/(\b(create|make|generate|draw|design)\b[^.]{0,40}\b(image|picture|photo|poster|logo|illustration|wallpaper)\b)|(\b(image|picture|photo|tasveer|poster|logo)\b[^.]{0,20}\b(bana|banao|bana do|banado)\b)/i;
  function finish(b,text,extra){const ids=[];text=text.replace(/\[\[open:([a-z0-9-]+)\]\]/gi,(_,id)=>{ids.push(id);return""});b.innerHTML=md(text.trim());const bar=document.createElement("div");bar.className="ma-act";
   const rd=document.createElement("button");rd.type="button";rd.textContent="Read aloud";rd.onclick=()=>{if(!window.speechSynthesis){toast("Not supported here");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.innerText);if($("maVL").value)u.lang=$("maVL").value;speechSynthesis.speak(u)};bar.appendChild(rd);
   const cp=document.createElement("button");cp.type="button";cp.textContent="Copy";cp.onclick=async()=>{try{await navigator.clipboard.writeText(b.innerText);toast("Copied")}catch(e){toast("Could not copy")}};bar.appendChild(cp);
@@ -3199,5 +3207,50 @@ function qrEncode(text){
 </script>
 
 
+
+<style id="ma22-pro-ui">
+/* ===== Professional look for tool pages and the assistant (visual only) ===== */
+.modal-backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(15,23,42,.22);background:var(--surface);max-width:min(720px,calc(100% - 24px))}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);background:var(--surface)}
+.modal-head h2,.modal-head h3,.modal-head .title{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:700;letter-spacing:-.3px;color:var(--text)}
+.modal-body{padding:20px 22px 24px;color:var(--text)}
+.tm-head{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 14%,var(--surface)) 0%,var(--surface) 70%);border:1px solid color-mix(in srgb,var(--tc) 22%,var(--line));margin-bottom:16px}
+.tm-cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--tc);margin-bottom:4px}
+.tm-desc{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.tm-panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.tm-section{margin-bottom:16px}
+.tm-section h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.tm-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tm-steps li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.tm-steps li span{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--tc,var(--primary))}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;transition:border-color .15s,color .15s,background .15s}
+.rel button:hover{border-color:var(--primary);color:var(--primary);background:var(--soft)}
+.tm-trust{margin:14px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.tm-soon{text-align:center;padding:26px 18px;border-radius:16px;background:var(--surface2);border:1px dashed var(--line);margin-bottom:16px}
+.tm-soon h3{margin:8px 0 6px;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.tm-soon p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.tm-soon-ic{width:52px;height:52px;margin:0 auto;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--primary)}
+.tm-soon-ic svg{width:26px;height:26px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.field input,.field textarea,.field select{font-size:15px;transition:border-color .15s,box-shadow .15s,background .15s}
+.field input:focus,.field textarea:focus,.field select:focus{background:var(--surface)}
+.field{margin-bottom:14px}
+.result{border-radius:14px;padding:14px 16px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-size:14px;line-height:1.6}
+.hint{color:var(--muted);font-size:13px;line-height:1.55}
+.btn.small{border-radius:11px;font-weight:700;letter-spacing:.1px}
+.tu-row{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px}
+.tm-actions .btn{min-width:0}
+/* Assistant: cleaner bubbles and input */
+.ma-b{border-radius:18px;line-height:1.6;font-size:15px}
+.ma-b p{margin:0 0 8px}
+.ma-b p:last-child{margin-bottom:0}
+.ma-th{border-radius:12px}
+.ma-act a{display:inline-block;padding:8px 14px;border-radius:11px;background:var(--primary);color:#fff;font-weight:700;font-size:13px}
+img.gen{max-width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.14);margin:6px 0;display:block}
+@media (max-width:600px){.modal{border-radius:18px}.modal-head,.modal-body{padding-left:16px;padding-right:16px}.tm-head{padding:14px}}
+</style>
 </body>
 </html>
