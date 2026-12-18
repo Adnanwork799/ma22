@@ -2939,7 +2939,7 @@ document.addEventListener("submit",async e=>{
  addEventListener("resize",clamp);
  function openA(){if(open)return;open=true;root.hidden=false;fab.style.display="none";document.body.style.overflow="hidden";history.pushState({maAsst:1},"");setTimeout(()=>inp.focus(),50)}
  function closeA(back){if(!open)return;open=false;root.hidden=true;fab.style.display="";document.body.style.overflow="";if(back!==false&&history.state&&history.state.maAsst)history.back()}
- addEventListener("popstate",()=>{if(open)closeA(false)});
+ addEventListener("popstate",e=>{if(open){closeA(false);e.stopImmediatePropagation()}},true);
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)closeA()});
  $("maBack").onclick=()=>closeA();
  /* the AI Chat Assistant tool opens this full screen assistant */
@@ -2975,7 +2975,7 @@ document.addEventListener("submit",async e=>{
  function finish(b,text,extra){const ids=[];text=text.replace(/\[\[open:([a-z0-9-]+)\]\]/gi,(_,id)=>{ids.push(id);return""});b.innerHTML=md(text.trim());const bar=document.createElement("div");bar.className="ma-act";
   const rd=document.createElement("button");rd.type="button";rd.textContent="Read aloud";rd.onclick=()=>{if(!window.speechSynthesis){toast("Not supported here");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.innerText);if($("maVL").value)u.lang=$("maVL").value;speechSynthesis.speak(u)};bar.appendChild(rd);
   const cp=document.createElement("button");cp.type="button";cp.textContent="Copy";cp.onclick=async()=>{try{await navigator.clipboard.writeText(b.innerText);toast("Copied")}catch(e){toast("Could not copy")}};bar.appendChild(cp);
-  ids.forEach(id=>{const t=tools.find(x=>x.id===id);if(!t)return;const o=document.createElement("button");o.type="button";o.textContent="Open "+t.name;o.onclick=()=>{closeA();showTool(id)};bar.insertBefore(o,bar.firstChild)});
+  ids.forEach(id=>{const t=tools.find(x=>x.id===id);if(!t)return;const o=document.createElement("button");o.type="button";o.textContent="Open "+t.name;o.onclick=()=>{closeA(false);try{history.replaceState(null,"",location.href)}catch(e){}showTool(id)};bar.insertBefore(o,bar.firstChild)});
   b.appendChild(bar);if(extra)extra(b);msgs.scrollTop=msgs.scrollHeight}
  async function send(forced){
   if(busy)return;const text=(forced||inp.value).trim();if(!text&&!att.length)return;
@@ -3198,7 +3198,7 @@ document.addEventListener("submit",async e=>{
  let timer=null;
  function openS(){if(open)return;open=true;root.hidden=false;document.body.style.overflow="hidden";frame();refresh();usage();timer=setInterval(refresh,1500);history.pushState({msStudio:1},"")}
  function closeS(back){if(!open)return;open=false;root.hidden=true;clearInterval(timer);document.body.style.overflow="";if(back!==false&&history.state&&history.state.msStudio)history.back();try{if(/#\/tool\/ai-image-studio/.test(location.hash))setRoute("#/cat/"+activeCategory,false)}catch(e){}}
- $("msBack").onclick=()=>closeS();addEventListener("popstate",()=>{if(open)closeS(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)closeS()});
+ $("msBack").onclick=()=>closeS();addEventListener("popstate",e=>{if(open){closeS(false);e.stopImmediatePropagation()}},true);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)closeS()});
  if(!tools.find(t=>t.id==="ai-image-studio"))tools.unshift({id:"ai-image-studio",name:"AI Image Studio",desc:"Create images from a text prompt, with styles and shapes.",cat:"ai",tag:"AI"});
  const _show=window.showTool;window.showTool=function(id){if(id==="ai-image-studio"){openS();return}return _show.apply(this,arguments)};
  try{renderTools()}catch(e){}
@@ -3251,6 +3251,28 @@ document.addEventListener("submit",async e=>{
 .ma-act a{display:inline-block;padding:8px 14px;border-radius:11px;background:var(--primary);color:#fff;font-weight:700;font-size:13px}
 img.gen{max-width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.14);margin:6px 0;display:block}
 @media (max-width:600px){.modal{border-radius:18px}.modal-head,.modal-body{padding-left:16px;padding-right:16px}.tm-head{padding:14px}}
+/* Desktop mode and wide screens (680px to 1280px): keep header, dialogs and content inside the screen */
+@media (min-width:681px) and (max-width:1280px){
+  .topbar{height:auto;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}
+  .nav{flex-wrap:wrap;gap:14px;font-size:13px}
+  .actions{flex-wrap:wrap;justify-content:flex-end}
+  .modal{max-width:min(720px,calc(100% - 32px))}
+  .auth-shell{max-width:min(860px,calc(100% - 32px))}
+  img{max-width:100%;height:auto}
+  pre,table{max-width:100%;overflow-x:auto;display:block}
+}
+@media (min-width:681px){#maFab{right:28px;bottom:28px}}
 </style>
+<script>
+/* Back-button safety: opening a tool always adds one history entry, so Back closes the tool first */
+(function(){
+ const base=window.showTool;
+ if(typeof base!=="function")return;
+ window.showTool=function(id){
+  try{const h="#/tool/"+encodeURIComponent(id);if(location.hash!==h)history.pushState(null,"",h)}catch(e){}
+  return base.apply(this,arguments);
+ };
+})();
+</script>
 </body>
 </html>
